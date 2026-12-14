@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fabiodmg-suporte-v2026-12-11-r13';
+const CACHE_NAME = 'fabiodmg-suporte-v2026-12-14-r14';
 const URLS_TO_CACHE = [
   './',
   './index.html',

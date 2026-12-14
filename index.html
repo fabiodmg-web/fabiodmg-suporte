@@ -1931,7 +1931,7 @@
                             <label class="form-label" for="agendaModalidade">Modalidade</label>
                             <select id="agendaModalidade" class="input-control">
                                 <option value="Suporte Remoto (AnyDesk)">Suporte Remoto (AnyDesk)</option>
-                                <option value="Visita Presencial (São Gonçalo / Niterói)">Visita Presencial (São Gonçalo / Niterói)</option>
+                                <option value="Presencial (Niterói / São Gonçalo / Rio de Janeiro)">Presencial (Niterói / São Gonçalo / Rio de Janeiro)</option>
                                 <option value="Formatação / Imagem Windows">Formatação / Imagem Windows</option>
                             </select>
                         </div>
@@ -2270,7 +2270,7 @@
                             <select id="tecModalidade" class="input-control" required>
                                 <option value="Remoto (AnyDesk) e Presencial">Remoto (AnyDesk) e Presencial</option>
                                 <option value="Somente Atendimento Remoto (AnyDesk)">Somente Atendimento Remoto (AnyDesk)</option>
-                                <option value="Presencial (São Gonçalo / Niterói / RJ)">Presencial (São Gonçalo / Niterói / RJ)</option>
+                                <option value="Presencial (Niterói / São Gonçalo / Rio de Janeiro)">Presencial (Niterói / São Gonçalo / Rio de Janeiro)</option>
                             </select>
                         </div>
                     </div>
@@ -2315,7 +2315,7 @@
                 </div>
                 <div class="install-instructions">
                     <div><strong>Responsável Técnico:</strong> Fábio de Magalhães Gonçalves (Analista de Suporte de TI)</div>
-                    <div><strong>Área de Atendimento:</strong> Remoto (Todo o Brasil via AnyDesk) • Presencial (São Gonçalo &amp; Niterói - RJ)</div>
+                    <div><strong>Área de Atendimento:</strong> Remoto (Todo o Brasil via AnyDesk) • Presencial (Niterói / São Gonçalo / Rio de Janeiro)</div>
                     <div><strong>Horário:</strong> Seg a Sex: 18:30 às 22:00 | Sáb e Dom: 09:00 às 18:00</div>
                 </div>
                 <div class="action-stack">
@@ -2353,7 +2353,7 @@
     </main>
 
     <footer class="app-footer">
-        &copy; 2026 FABIODMG $UPORT&amp; — Central de Suporte Técnico • São Gonçalo &amp; Niterói
+        &copy; 2026 FABIODMG $UPORT&amp; — Central de Suporte Técnico • São Gonçalo, Niterói &amp; Rio de Janeiro
     </footer>
 </div>
 
@@ -2379,7 +2379,7 @@
 
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js?v=20261211r13').then((reg) => {
+            navigator.serviceWorker.register('./sw.js?v=20261214r14').then((reg) => {
                 reg.update();
             }).catch(() => {});
         });
