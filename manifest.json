@@ -1,25 +1,65 @@
 {
-  "name": "FABIODMG $UPORT& • Central de Atendimento TI",
+  "id": "/fabiodmg-suporte/",
+  "name": "FABIODMG $UPORT& - Central de Suporte TI",
   "short_name": "FABIODMG TI",
-  "description": "Abertura de chamados, suporte remoto e atendimento técnico de TI.",
+  "description": "Central de Atendimento, Abertura de Chamados, Agendamentos, Acesso Remoto via AnyDesk e Pagamentos - São Gonçalo & Niterói.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
-  "icons": [
+  "orientation": "portrait-primary",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": [
+    "business",
+    "utilities",
+    "productivity"
+  ],
+  "shortcuts": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "name": "Abrir Chamado",
+      "short_name": "Chamado",
+      "description": "Registrar novo chamado técnico via WhatsApp",
+      "url": "./index.html#chamado"
     },
     {
-      "src": "icon-512.png",
+      "name": "Acesso Remoto AnyDesk",
+      "short_name": "Remoto",
+      "description": "Enviar ID AnyDesk para conexão remota",
+      "url": "./index.html#remoto"
+    },
+    {
+      "name": "Pagamento & PIX",
+      "short_name": "Pagamento",
+      "description": "Chave PIX e opções de pagamento",
+      "url": "./index.html#pagamento"
+    }
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
