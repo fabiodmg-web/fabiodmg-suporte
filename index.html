@@ -1612,6 +1612,113 @@
             color: #15803d;
         }
 
+
+        /* NOVAS SEÇÕES: CADASTRO CLIENTES + LOGIN/TRIAL 30 DIAS PARCEIROS */
+        .trial-banner-box {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.16) 0%, rgba(16, 185, 129, 0.12) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+        .trial-banner-box strong { color: #60a5fa; }
+        body.light-theme .trial-banner-box {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: #1e293b;
+        }
+        body.light-theme .trial-banner-box strong { color: #1d4ed8; }
+
+        .trial-status-bar {
+            background-color: #0b1324;
+            border: 1px solid #26334d;
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        body.light-theme .trial-status-bar {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+        }
+
+        .saved-client-chip {
+            background-color: rgba(22, 163, 74, 0.14);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 0.95rem;
+            font-size: 0.82rem;
+            color: #bbf7d0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+        body.light-theme .saved-client-chip {
+            background-color: #f0fdf4;
+            border-color: #86efac;
+            color: #166534;
+        }
+
+        .sub-switch-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.55rem;
+            background-color: #0b1324;
+            padding: 0.35rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid #26334d;
+        }
+        body.light-theme .sub-switch-bar {
+            background-color: #e2e8f0;
+            border-color: #cbd5e1;
+        }
+        .sub-switch-btn {
+            min-height: 40px;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .sub-switch-btn.active {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+        }
+
+        .inscription-fee-card {
+            background-color: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 0.82rem;
+            color: #fef3c7;
+            line-height: 1.5;
+        }
+        .inscription-fee-card strong { color: #fbbf24; }
+        body.light-theme .inscription-fee-card {
+            background-color: #fffbeb;
+            border-color: #fcd34d;
+            color: #1e293b;
+        }
+        body.light-theme .inscription-fee-card strong { color: #b45309; }
+
         /* RESPONSIVIDADE CELULAR E TABLET */
         @media (max-width: 640px) {
             body {
@@ -1655,9 +1762,12 @@
                 padding: 0.55rem;
             }
 
-            /* Grade 3x2 perfeita no celular: todas as 6 abas visíveis sem precisar arrastar */
+            /* Grade responsiva no celular para todas as 7 abas */
             .nav-tabs {
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+            .nav-tabs .nav-tab:last-child {
+                grid-column: span 3;
             }
 
             .nav-tab {
@@ -1720,13 +1830,14 @@
         <button type="button" class="btn-install-top" onclick="instalarPWA()">Instalar App</button>
     </div>
 
-    <nav class="nav-tabs" aria-label="Menu Principal">
+    <nav class="nav-tabs" aria-label="Menu Principal" style="grid-template-columns: repeat(7, 1fr);">
         <button type="button" class="nav-tab active" onclick="selecionarAba('tab-inicio', this)">🏠 1. Início</button>
-        <button type="button" class="nav-tab" onclick="selecionarAba('tab-chamado', this)">📋 2. Chamado</button>
-        <button type="button" class="nav-tab" onclick="selecionarAba('tab-agenda', this)">📅 3. Agenda</button>
-        <button type="button" class="nav-tab" onclick="selecionarAba('tab-remoto', this)">🖥️ 4. Remoto</button>
-        <button type="button" class="nav-tab" onclick="selecionarAba('tab-pagamento', this)">💳 5. Pagamento</button>
-        <button type="button" class="nav-tab" onclick="selecionarAba('tab-mais', this)">🤝 6. Equipe</button>
+        <button type="button" class="nav-tab" onclick="selecionarAba('tab-clientes', this)">👤 2. Clientes</button>
+        <button type="button" class="nav-tab" onclick="selecionarAba('tab-chamado', this)">📋 3. Chamado</button>
+        <button type="button" class="nav-tab" onclick="selecionarAba('tab-agenda', this)">📅 4. Agenda</button>
+        <button type="button" class="nav-tab" onclick="selecionarAba('tab-remoto', this)">🖥️ 5. Remoto</button>
+        <button type="button" class="nav-tab" onclick="selecionarAba('tab-pagamento', this)">💳 6. Pagamento</button>
+        <button type="button" class="nav-tab" onclick="selecionarAba('tab-mais', this)">🤝 7. Parceiros</button>
     </nav>
 
     <main class="main-content">
@@ -1762,12 +1873,98 @@
                     <li>Manutenção Preventiva, Limpeza e Upgrade de SSD/RAM</li>
                     <li>Configuração de Redes, Roteadores, Wi-Fi e Impressoras</li>
                 </ul>
-                <button type="button" class="btn-block btn-amber" onclick="irParaAbaIndex(2)">📅 Ir para Agenda de Atendimento</button>
-                <button type="button" class="btn-block btn-dark-outline" onclick="irParaAbaIndex(5)">🤝 Área do Técnico / Analista TI (Cadastro &amp; Repasse)</button>
+                <button type="button" class="btn-block btn-amber" onclick="irParaAbaIndex(3)">📅 Ir para Agenda de Atendimento</button>
+                <button type="button" class="btn-block btn-dark-outline" onclick="irParaAbaIndex(1)">👤 Cadastro de Usuário / Cliente para Atendimento</button>
+                <button type="button" class="btn-block btn-dark-outline" onclick="irParaAbaIndex(6)">🤝 Área de Técnicos &amp; Analistas Parceiros (Login 30 Dias / Inscrição)</button>
             </div>
         </section>
 
-        <!-- ABA 2: CHAMADO -->
+
+        <!-- ABA 2: CADASTRO DE USUÁRIOS / CLIENTES PARA ATENDIMENTO -->
+        <section id="tab-clientes" class="tab-pane">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">👤 Cadastro de Usuários / Clientes para Atendimento</h2>
+                    <p class="panel-subtitle">Cadastre seus dados uma única vez. Seu contato ficará salvo no aplicativo e na base de atendimento para agilizar chamados e agendamentos futuros.</p>
+                </div>
+
+                <div id="clienteSalvoBanner" class="saved-client-chip" style="display: none;">
+                    <div>
+                        <strong>✅ Cadastro Ativo Salvo:</strong> <span id="clienteSalvoResumo">—</span>
+                    </div>
+                    <button type="button" class="btn-proto-sm btn-proto-copy" onclick="preencherFormulariosComCliente()">
+                        ⚡ Preencher Chamado / Agenda
+                    </button>
+                </div>
+
+                <form id="formCadastroCliente" class="form-stack" onsubmit="salvarCadastroCliente(event)">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="cliNome">Nome Completo / Razão Social *</label>
+                            <input type="text" id="cliNome" class="input-control" required placeholder="Ex: João da Silva / Empresa XYZ">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="cliWhatsApp">WhatsApp / Telefone Principal *</label>
+                            <input type="tel" id="cliWhatsApp" class="input-control" required placeholder="(21) 99999-9999">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="cliEmail">E-mail de Contato *</label>
+                            <input type="email" id="cliEmail" class="input-control" required placeholder="cliente@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="cliCidade">Cidade / Bairro (Atendimento Presencial)</label>
+                            <select id="cliCidade" class="input-control">
+                                <option value="São Gonçalo - RJ">São Gonçalo - RJ</option>
+                                <option value="Niterói - RJ">Niterói - RJ</option>
+                                <option value="Rio de Janeiro - RJ">Rio de Janeiro - RJ</option>
+                                <option value="Outra Cidade (Somente Remoto)">Outra Cidade (Somente Remoto)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="cliEquipamento">Equipamento / Sistema Principal</label>
+                            <input type="text" id="cliEquipamento" class="input-control" placeholder="Ex: Notebook Dell Windows 11 / PC Escritório">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="cliAnydesk">ID AnyDesk Habitual (Opcional)</label>
+                            <input type="text" id="cliAnydesk" class="input-control" placeholder="Ex: 123 456 789">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="cliObs">Observações / Endereço (Opcional)</label>
+                        <textarea id="cliObs" rows="2" class="input-control" placeholder="Ex: Bairro, referência ou detalhes do ambiente de TI..."></textarea>
+                    </div>
+
+                    <div class="action-stack">
+                        <button type="submit" class="btn-block btn-green">
+                            💾 Salvar Cadastro de Cliente &amp; Registrar Contato
+                        </button>
+                        <button type="button" class="btn-block btn-blue" onclick="enviarCadastroClienteWpp()">
+                            📲 Enviar Ficha de Cadastro para o Suporte (WhatsApp)
+                        </button>
+                    </div>
+                </form>
+
+                <!-- HISTÓRICO LOCAL DE CLIENTES SALVOS PARA FUTUROS ATENDIMENTOS -->
+                <div class="panel-card" style="background-color: #0b1324; border-color: #26334d; margin-top: 0.35rem;">
+                    <div class="panel-header">
+                        <h3 class="panel-title">📇 Agenda de Clientes Cadastrados (Atendimento Rápido)</h3>
+                        <p class="panel-subtitle">Contatos salvos localmente para facilitar futuros chamados e retornos:</p>
+                    </div>
+                    <div id="listaClientesSalvos" style="display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.82rem; color: var(--text-secondary);">
+                        Nenhum cliente cadastrado neste dispositivo ainda.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 3: CHAMADO -->
         <section id="tab-chamado" class="tab-pane">
             <div class="panel-card">
                 <div class="panel-header">
@@ -1794,7 +1991,7 @@
                     <div>
                         <strong>💳 Taxa de Atendimento Remoto:</strong> Caso o acesso remoto seja aceito e aprovado por você, será cobrada uma taxa antecipada de <strong>R$ 50,00</strong> (sujeita à conclusão com sucesso da demanda; devolução imediata caso o problema não seja resolvido).
                     </div>
-                    <button type="button" class="remote-fee-link" onclick="irParaAbaIndex(4)">
+                    <button type="button" class="remote-fee-link" onclick="irParaAbaIndex(5)">
                         Ver opções de pagamento e termos completos →
                     </button>
                 </div>
@@ -2006,7 +2203,7 @@
                         <button type="button" class="btn-block btn-green" onclick="enviarAcessoRemotoWpp()">
                             Enviar ID AnyDesk no WhatsApp
                         </button>
-                        <button type="button" class="btn-block btn-blue" onclick="irParaAbaIndex(4)">
+                        <button type="button" class="btn-block btn-blue" onclick="irParaAbaIndex(5)">
                             Ir para Opções de Pagamento (R$ 50,00)
                         </button>
                         <button type="button" class="btn-block btn-orange" onclick="enviarAcessoRemotoEmail()">
@@ -2156,107 +2353,72 @@
             </div>
         </section>
 
-        <!-- ABA 6: EQUIPE PARCEIRA, REPASSE & CONTATO -->
+        <!-- ABA 7: PARCEIROS TÉCNICOS & ANALISTAS (LOGIN, TRIAL 30 DIAS, INSCRIÇÃO R$ 100,00 & REPASSE) -->
         <section id="tab-mais" class="tab-pane">
-            <!-- MÓDULO 1: CADASTRO DE TÉCNICO / ANALISTA EM TI & REGRA DE REPASSE -->
             <div class="partner-card">
                 <div class="panel-header">
-                    <h2 class="panel-title">🤝 Cadastro de Técnico / Analista em TI (Equipe Parceira)</h2>
-                    <p class="panel-subtitle">Cadastre-se para utilizar o aplicativo e trabalhar em conjunto nos atendimentos técnicos da <strong>FABIODMG $UPORT&amp;</strong>.</p>
+                    <h2 class="panel-title">🤝 Portal de Técnicos &amp; Analistas Parceiros</h2>
+                    <p class="panel-subtitle">Área exclusiva para profissionais de TI interessados em atuar em parceria no aplicativo <strong>FABIODMG $UPORT&amp;</strong>.</p>
                 </div>
 
-                <div class="partner-rule-box" role="note">
-                    <strong>⚠️ Condição Obrigatória de Parceria &amp; Continuidade:</strong> Para utilizar o aplicativo e dar continuidade nos atendimentos em equipe, o técnico ou analista parceiro obrigatoriamente compromete-se a <strong>repassar a porcentagem combinada</strong> sobre cada serviço concluído via PIX para a administração (<strong>FABIODMG $UPORT&amp;</strong>). Enquanto houver repasse pendente de um atendimento realizado, a liberação para <strong>próximos atendimentos fica bloqueada</strong> até a confirmação do repasse.
+                <div class="trial-banner-box" role="note">
+                    <div><strong>⏱️ Período de Testes Gratuito (30 Dias):</strong> Ao criar seu cadastro e login de parceiro, você terá <strong>30 dias de acesso de avaliação</strong> ao aplicativo.</div>
+                    <div><strong>🔒 Expiração após 30 Dias:</strong> Após o prazo de 30 dias expirar, o login será <strong>automaticamente desabilitado e desativado</strong>, porém <strong>seu cadastro e os contatos de clientes atendidos permanecerão salvos</strong> para facilitar futuros atendimentos.</div>
+                    <div><strong>💼 Cadastro Fixo de Parceria (Taxa de Inscrição R$ 100,00 + Repasse %):</strong> Caso tenha interesse em efetivar a parceria fixa no aplicativo, será cobrada uma <strong>taxa única de inscrição de R$ 100,00</strong> e, posteriormente, <strong>porcentagens sobre os atendimentos realizados</strong> a serem repassadas via PIX ao administrador do aplicativo.</div>
                 </div>
 
-                <!-- PAINEL DO PARCEIRO CADASTRADO (EXIBIDO APÓS O CADASTRO) -->
-                <div id="partnerActivePanel" class="partner-status-panel" style="display: none;">
-                    <div class="partner-status-header">
-                        <div>
-                            <div class="protocol-label">Técnico / Analista Credenciado</div>
-                            <div id="partnerDisplayNome" style="font-weight: 800; font-size: 1rem;">—</div>
-                            <div id="partnerDisplayInfo" style="font-size: 0.78rem; color: var(--text-secondary);">—</div>
-                        </div>
-                        <span id="partnerStatusBadge" class="badge-partner-ok">✅ Liberado para Atendimentos</span>
-                    </div>
+                <!-- SELETOR: ACESSAR LOGIN EXISTENTE OU NOVO CADASTRO PARCEIRO -->
+                <div id="partnerAuthSwitch" class="sub-switch-bar">
+                    <button type="button" id="btnSubNovoParceiro" class="sub-switch-btn active" onclick="alternarSubAbaParceiro('cadastro')">
+                        📝 Criar Cadastro &amp; Login (30 Dias)
+                    </button>
+                    <button type="button" id="btnSubLoginParceiro" class="sub-switch-btn" onclick="alternarSubAbaParceiro('login')">
+                        🔑 Entrar no Login Parceiro
+                    </button>
+                </div>
 
-                    <div id="partnerBlockedWarning" class="partner-rule-box" style="display: none; border-left-color: #ef4444; background-color: rgba(220, 38, 38, 0.14);">
-                        <strong>🔒 Próximos Atendimentos Bloqueados:</strong> Existe um repasse pendente de serviço concluído. Efetue o repasse via PIX e envie o comprovante para liberar sua fila de novos chamados.
-                    </div>
-
-                    <!-- REGISTRAR ATENDIMENTO CONCLUÍDO & CALCULAR REPASSE -->
-                    <div class="form-stack" style="border-top: 1px solid var(--border-color); padding-top: 0.85rem;">
-                        <div style="font-size: 0.86rem; font-weight: 700;">💰 Registrar Atendimento Realizado &amp; Repasse Obrigatório</div>
-
-                        <div class="form-grid-2">
-                            <div class="form-group">
-                                <label class="form-label" for="repasseProtocolo">Protocolo / Cliente Atendido</label>
-                                <input type="text" id="repasseProtocolo" class="input-control" placeholder="Ex: #TI-2026-830 - João">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="repasseValorServico">Valor Total Cobrado (R$)</label>
-                                <input type="number" id="repasseValorServico" class="input-control" min="1" step="0.01" value="50.00" oninput="calcularRepasseParceiro()">
-                            </div>
-                        </div>
-
+                <!-- SUB-PAINEL A: LOGIN DE PARCEIRO EXISTENTE -->
+                <form id="partnerLoginForm" class="form-stack" style="display: none;" onsubmit="realizarLoginParceiro(event)">
+                    <div class="form-grid-2">
                         <div class="form-group">
-                            <label class="form-label" for="repassePercentual">Percentual de Repasse Combinado (%)</label>
-                            <select id="repassePercentual" class="input-control" onchange="calcularRepasseParceiro()">
-                                <option value="20">20% — Repasse Padrão (Indicação / Uso do App)</option>
-                                <option value="30" selected>30% — Repasse Equipe (Suporte + Captação)</option>
-                                <option value="40">40% — Repasse Especial (Demanda Integral)</option>
-                                <option value="50">50% — Parceria Meio a Meio (50% / 50%)</option>
-                            </select>
+                            <label class="form-label" for="loginTecEmail">E-mail ou Usuário de Login *</label>
+                            <input type="text" id="loginTecEmail" class="input-control" required placeholder="seu.email@dominio.com">
                         </div>
-
-                        <div class="partner-calc-summary">
-                            <div class="partner-calc-row">
-                                <span>Valor do Serviço Realizado:</span>
-                                <strong id="calcServicoTotal">R$ 50,00</strong>
-                            </div>
-                            <div class="partner-calc-row">
-                                <span>Parte do Técnico / Analista (<span id="calcPctTecnico">70%</span>):</span>
-                                <strong id="calcValorTecnico">R$ 35,00</strong>
-                            </div>
-                            <div class="partner-calc-row" style="border-top: 1px solid rgba(148, 163, 184, 0.25); padding-top: 0.35rem; margin-top: 0.15rem;">
-                                <span>Repasse Obrigatório FABIODMG (<span id="calcPctAdmin">30%</span>):</span>
-                                <span id="calcValorRepasse" class="partner-calc-highlight">R$ 15,00</span>
-                            </div>
-                        </div>
-
-                        <div class="action-stack">
-                            <button type="button" class="btn-block btn-amber" onclick="registrarAtendimentoPendenteRepasse()">
-                                📌 Registrar Serviço Concluído (Aguardando Repasse)
-                            </button>
-                            <button type="button" class="btn-block btn-dark-outline" onclick="copiarChavePix('21995042184', 'Repasse Equipe TI', this)">
-                                📋 Copiar Chave PIX para Repasse (21995042184)
-                            </button>
-                            <button type="button" class="btn-block btn-green" onclick="enviarComprovanteRepasseWpp()">
-                                ✅ Enviar Comprovante de Repasse &amp; Liberar Próximos
-                            </button>
-                            <button type="button" class="btn-block btn-dark-outline" style="font-size: 0.78rem; min-height: 38px;" onclick="editarCadastroParceiro()">
-                                ✏️ Editar Dados do Cadastro Técnico
-                            </button>
+                        <div class="form-group">
+                            <label class="form-label" for="loginTecSenha">Senha de Acesso *</label>
+                            <input type="password" id="loginTecSenha" class="input-control" required placeholder="••••••••">
                         </div>
                     </div>
-                </div>
+                    <button type="submit" class="btn-block btn-blue">🔓 Acessar Painel do Parceiro</button>
+                </form>
 
-                <!-- FORMULÁRIO DE CADASTRO DO TÉCNICO / ANALISTA -->
+                <!-- SUB-PAINEL B: NOVO CADASTRO + CRIAÇÃO DE LOGIN (TRIAL 30 DIAS) -->
                 <form id="partnerRegisterForm" class="form-stack" onsubmit="cadastrarTecnicoParceiro(event)">
                     <div class="form-grid-2">
                         <div class="form-group">
-                            <label class="form-label" for="tecNome">Nome Completo do Técnico / Analista</label>
+                            <label class="form-label" for="tecNome">Nome Completo do Técnico / Analista *</label>
                             <input type="text" id="tecNome" class="input-control" required placeholder="Ex: Carlos Eduardo Santos">
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="tecWhatsApp">WhatsApp Profissional</label>
+                            <label class="form-label" for="tecWhatsApp">WhatsApp Profissional *</label>
                             <input type="tel" id="tecWhatsApp" class="input-control" required placeholder="(21) 99999-9999">
                         </div>
                     </div>
 
                     <div class="form-grid-2">
                         <div class="form-group">
-                            <label class="form-label" for="tecCargo">Nível / Cargo Técnico</label>
+                            <label class="form-label" for="tecLoginEmail">E-mail para Login no App *</label>
+                            <input type="email" id="tecLoginEmail" class="input-control" required placeholder="tecnico@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="tecLoginSenha">Criar Senha de Login *</label>
+                            <input type="password" id="tecLoginSenha" class="input-control" minlength="4" required placeholder="Mínimo 4 caracteres">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="tecCargo">Nível / Cargo Técnico *</label>
                             <select id="tecCargo" class="input-control" required>
                                 <option value="Técnico de Suporte em TI">Técnico de Suporte em TI</option>
                                 <option value="Analista de Suporte Júnior">Analista de Suporte Júnior</option>
@@ -2266,7 +2428,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="tecModalidade">Modalidade de Atuação</label>
+                            <label class="form-label" for="tecModalidade">Modalidade de Atuação *</label>
                             <select id="tecModalidade" class="input-control" required>
                                 <option value="Remoto (AnyDesk) e Presencial">Remoto (AnyDesk) e Presencial</option>
                                 <option value="Somente Atendimento Remoto (AnyDesk)">Somente Atendimento Remoto (AnyDesk)</option>
@@ -2277,37 +2439,168 @@
 
                     <div class="form-grid-2">
                         <div class="form-group">
-                            <label class="form-label" for="tecEspecialidade">Especialidades Principais</label>
+                            <label class="form-label" for="tecEspecialidade">Especialidades Principais *</label>
                             <input type="text" id="tecEspecialidade" class="input-control" required placeholder="Ex: Windows, Redes, Impressoras, Office">
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="tecPixChave">Sua Chave PIX (Para Recebimentos)</label>
+                            <label class="form-label" for="tecPixChave">Sua Chave PIX (Recebimentos) *</label>
                             <input type="text" id="tecPixChave" class="input-control" required placeholder="CPF, Celular ou E-mail PIX">
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label class="form-label" for="tecPercentualAcordo">Percentual de Repasse Obrigatório por Atendimento</label>
-                        <select id="tecPercentualAcordo" class="input-control" required>
-                            <option value="20">20% por atendimento concluído</option>
-                            <option value="30" selected>30% por atendimento concluído (Padrão Equipe)</option>
-                            <option value="40">40% por atendimento concluído</option>
-                            <option value="50">50% por atendimento concluído</option>
-                        </select>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="tecModalidadeAdesao">Modalidade de Entrada *</label>
+                            <select id="tecModalidadeAdesao" class="input-control" required>
+                                <option value="trial_30">Período de Testes Gratuito (30 Dias)</option>
+                                <option value="fixo_100">Cadastro Fixo Imediato (Taxa Inscrição R$ 100,00 + Repasse %)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="tecPercentualAcordo">Porcentagem de Repasse ao Administrador *</label>
+                            <select id="tecPercentualAcordo" class="input-control" required>
+                                <option value="20">20% por atendimento concluído</option>
+                                <option value="30" selected>30% por atendimento concluído (Padrão Equipe)</option>
+                                <option value="40">40% por atendimento concluído</option>
+                                <option value="50">50% por atendimento concluído</option>
+                            </select>
+                        </div>
                     </div>
 
                     <label class="auth-consent-box" for="tecTermoRepasseCheck" style="background-color: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.45);">
                         <input type="checkbox" id="tecTermoRepasseCheck" required>
                         <span class="auth-consent-text">
-                            <strong>Termo Obrigatório de Repasse:</strong> Declaro que sou profissional de TI e concordo que, para utilizar o aplicativo <strong>FABIODMG $UPORT&amp;</strong> e trabalhar em conjunto nos atendimentos, <strong>devo obrigatoriamente realizar o repasse da porcentagem acordada</strong> sobre cada serviço realizado via PIX antes de dar continuidade aos próximos atendimentos.
+                            <strong>Termo de Adesão, Testes (30 Dias) e Parceria Fixa:</strong> Declaro ciência de que o login de avaliação dura <strong>30 dias</strong> (sendo desabilitado e desativado após o vencimento, mas mantendo meu cadastro e contatos de clientes salvos). Caso opte pelo <strong>cadastro fixo no app</strong>, concordo com a <strong>taxa de inscrição de R$ 100,00</strong> e o <strong>repasse obrigatório da porcentagem combinada</strong> sobre cada atendimento ao administrador.
                         </span>
                     </label>
 
                     <button type="submit" class="btn-block btn-blue">
-                        🚀 Concluir Cadastro &amp; Enviar Solicitação de Credenciamento
+                        🚀 Criar Login &amp; Enviar Solicitação de Parceria
                     </button>
                 </form>
+
+                <!-- PAINEL DO PARCEIRO LOGADO / CADASTRADO -->
+                <div id="partnerActivePanel" class="partner-status-panel" style="display: none;">
+                    <div class="partner-status-header">
+                        <div>
+                            <div class="protocol-label">Parceiro Técnico / Analista TI</div>
+                            <div id="partnerDisplayNome" style="font-weight: 800; font-size: 1rem;">—</div>
+                            <div id="partnerDisplayInfo" style="font-size: 0.78rem; color: var(--text-secondary);">—</div>
+                        </div>
+                        <span id="partnerStatusBadge" class="badge-partner-ok">✅ Teste 30 Dias Ativo</span>
+                    </div>
+
+                    <!-- STATUS DO PERÍODO DE TESTES (30 DIAS) / CADASTRO FIXO -->
+                    <div id="partnerTrialStatusBox" class="trial-status-bar">
+                        <div>
+                            <div class="protocol-label">Status da Conta &amp; Licença</div>
+                            <div id="partnerTrialText" style="font-size: 0.84rem; font-weight: 700;">Período de Testes: 30 dias restantes</div>
+                            <div id="partnerSavedDataNote" style="font-size: 0.76rem; color: var(--text-secondary);">Cadastro e contatos de clientes salvos com segurança.</div>
+                        </div>
+                        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                            <button type="button" class="btn-proto-sm btn-proto-copy" onclick="simularExpiracao30Dias()" title="Simular comportamento após 30 dias">
+                                ⏳ Simular 30 Dias Expirados
+                            </button>
+                            <button type="button" class="btn-proto-sm btn-proto-new" onclick="sairLoginParceiro()">
+                                🚪 Sair do Login
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ALERTA QUANDO OS 30 DIAS EXPIRAM (LOGIN DESABILITADO, DADOS MANTIDOS SALVOS) -->
+                    <div id="partnerExpiredAlert" class="inscription-fee-card" style="display: none;">
+                        <div>
+                            <strong>🔒 Login Desabilitado e Desativado (Prazo de 30 Dias Expirado):</strong> Seu período de avaliação de 30 dias chegou ao fim. Seu login de atendimento está temporariamente desativado, mas <strong>todo o seu cadastro profissional e os contatos dos clientes atendidos permanecem salvos</strong> no sistema.
+                        </div>
+                        <div>
+                            <strong>💼 Ativar Cadastro Fixo no App (Taxa de Inscrição: R$ 100,00):</strong> Para reativar seu acesso definitivo e continuar atendendo como parceiro fixo (com repasse percentual por atendimento), efetue o pagamento da <strong>taxa única de inscrição de R$ 100,00</strong> via PIX abaixo e envie o comprovante.
+                        </div>
+                        <div class="action-stack" style="margin-top: 0.35rem;">
+                            <button type="button" class="btn-block btn-dark-outline" onclick="copiarChavePix('21995042184', 'Taxa Inscrição Parceiro R$ 100,00', this)">
+                                📋 Copiar Chave PIX Inscrição R$ 100,00 (21995042184)
+                            </button>
+                            <button type="button" class="btn-block btn-green" onclick="ativarCadastroFixo100Wpp()">
+                                💳 Enviar Comprovante Taxa R$ 100,00 &amp; Reativar Cadastro Fixo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ÁREA OPERACIONAL (LIBERADA ENQUANTO TRIAL ATIVO OU CADASTRO FIXO ATIVO) -->
+                    <div id="partnerOperationalArea" class="form-stack">
+                        <div id="partnerBlockedWarning" class="partner-rule-box" style="display: none; border-left-color: #ef4444; background-color: rgba(220, 38, 38, 0.14);">
+                            <strong>🔒 Próximos Atendimentos Bloqueados:</strong> Existe um repasse pendente de serviço concluído. Efetue o repasse via PIX e envie o comprovante para liberar novos atendimentos.
+                        </div>
+
+                        <!-- BOTÃO PARA QUEM ESTÁ NO TRIAL E JÁ QUER EFETIVAR O CADASTRO FIXO DE R$ 100,00 -->
+                        <div id="partnerUpgradeBox" class="inscription-fee-card">
+                            <div>
+                                <strong>⭐ Deseja efetivar seu Cadastro Fixo no App agora?</strong> Garanta sua vaga permanente na equipe de parceiros pagando a <strong>taxa única de inscrição de R$ 100,00</strong> (além das porcentagens combinadas por atendimento concluído).
+                            </div>
+                            <button type="button" class="btn-block btn-amber" onclick="ativarCadastroFixo100Wpp()">
+                                💼 Solicitar Ativação de Cadastro Fixo (Taxa R$ 100,00)
+                            </button>
+                        </div>
+
+                        <!-- REGISTRAR ATENDIMENTO CONCLUÍDO & CALCULAR REPASSE -->
+                        <div class="form-stack" style="border-top: 1px solid var(--border-color); padding-top: 0.85rem;">
+                            <div style="font-size: 0.86rem; font-weight: 700;">💰 Registrar Atendimento Realizado &amp; Repasse ao Administrador</div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="repasseProtocolo">Protocolo / Cliente Atendido</label>
+                                    <input type="text" id="repasseProtocolo" class="input-control" placeholder="Ex: #TI-2026-830 - João">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="repasseValorServico">Valor Total Cobrado (R$)</label>
+                                    <input type="number" id="repasseValorServico" class="input-control" min="1" step="0.01" value="50.00" oninput="calcularRepasseParceiro()">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="repassePercentual">Porcentagem de Repasse ao Administrador (%)</label>
+                                <select id="repassePercentual" class="input-control" onchange="calcularRepasseParceiro()">
+                                    <option value="20">20% — Repasse Padrão (Indicação / Uso do App)</option>
+                                    <option value="30" selected>30% — Repasse Equipe (Suporte + Captação)</option>
+                                    <option value="40">40% — Repasse Especial (Demanda Integral)</option>
+                                    <option value="50">50% — Parceria Meio a Meio (50% / 50%)</option>
+                                </select>
+                            </div>
+
+                            <div class="partner-calc-summary">
+                                <div class="partner-calc-row">
+                                    <span>Valor do Serviço Realizado:</span>
+                                    <strong id="calcServicoTotal">R$ 50,00</strong>
+                                </div>
+                                <div class="partner-calc-row">
+                                    <span>Parte do Técnico / Analista (<span id="calcPctTecnico">70%</span>):</span>
+                                    <strong id="calcValorTecnico">R$ 35,00</strong>
+                                </div>
+                                <div class="partner-calc-row" style="border-top: 1px solid rgba(148, 163, 184, 0.25); padding-top: 0.35rem; margin-top: 0.15rem;">
+                                    <span>Repasse ao Administrador FABIODMG (<span id="calcPctAdmin">30%</span>):</span>
+                                    <span id="calcValorRepasse" class="partner-calc-highlight">R$ 15,00</span>
+                                </div>
+                            </div>
+
+                            <div class="action-stack">
+                                <button type="button" class="btn-block btn-amber" onclick="registrarAtendimentoPendenteRepasse()">
+                                    📌 Registrar Serviço Concluído (Aguardando Repasse)
+                                </button>
+                                <button type="button" class="btn-block btn-dark-outline" onclick="copiarChavePix('21995042184', 'Repasse Equipe TI', this)">
+                                    📋 Copiar Chave PIX do Administrador (21995042184)
+                                </button>
+                                <button type="button" class="btn-block btn-green" onclick="enviarComprovanteRepasseWpp()">
+                                    ✅ Enviar Comprovante de Repasse &amp; Liberar Próximos
+                                </button>
+                                <button type="button" class="btn-block btn-dark-outline" style="font-size: 0.78rem; min-height: 38px;" onclick="editarCadastroParceiro()">
+                                    ✏️ Editar Dados do Cadastro Técnico
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
+
+            <!-- CANAIS DIRETOS & VCARD -->
             <div class="panel-card">
                 <div class="panel-header">
                     <h2 class="panel-title">📞 Canais Diretos &amp; Salvar Contato</h2>
@@ -2336,20 +2629,7 @@
                     </button>
                 </div>
             </div>
-
-            <div class="panel-card">
-                <div class="panel-header">
-                    <h2 class="panel-title">📲 Instalar Atalho na Tela Inicial (Web App)</h2>
-                    <p class="panel-subtitle">Tenha o ícone exclusivo da <strong>FABIODMG $UPORT&amp;</strong> direto na tela inicial do seu celular:</p>
-                </div>
-                <div class="install-instructions">
-                    <div><strong>Android (Chrome):</strong> Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito &gt; <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</div>
-                    <div><strong>iPhone / iPad (Safari):</strong> Toque no botão <strong>Compartilhar (⍐)</strong> na barra inferior &gt; <strong>Adicionar à Tela de Início</strong>.</div>
-                </div>
-                <button type="button" class="btn-block btn-blue" onclick="instalarPWA()">Instalar Aplicativo Agora</button>
-            </div>
         </section>
-
     </main>
 
     <footer class="app-footer">
@@ -2379,7 +2659,7 @@
 
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js?v=20261214r14').then((reg) => {
+            navigator.serviceWorker.register('./sw.js?v=20261215r15').then((reg) => {
                 reg.update();
             }).catch(() => {});
         });
@@ -2555,21 +2835,177 @@
 
 
     // =========================================================
-    // GESTÃO DE TÉCNICO / ANALISTA TI PARCEIRO & REPASSE
+    // 1. CADASTRO DE USUÁRIOS / CLIENTES PARA ATENDIMENTO (SALVO)
     // =========================================================
+    function carregarClientesSalvos() {
+        const listaRaw = localStorage.getItem('fabiodmg_clientes_salvos');
+        const lista = listaRaw ? JSON.parse(listaRaw) : [];
+        const banner = document.getElementById('clienteSalvoBanner');
+        const resumo = document.getElementById('clienteSalvoResumo');
+        const container = document.getElementById('listaClientesSalvos');
+
+        if (lista.length > 0) {
+            const ultimo = lista[0];
+            if (banner) banner.style.display = 'flex';
+            if (resumo) resumo.textContent = `${ultimo.nome} (${ultimo.whatsapp})`;
+
+            const cNome = document.getElementById('chamadoNome');
+            const cTel = document.getElementById('chamadoTel');
+            const cAny = document.getElementById('chamadoAnydesk');
+            const aNome = document.getElementById('agendaNome');
+            if (cNome && !cNome.value) cNome.value = ultimo.nome;
+            if (cTel && !cTel.value) cTel.value = ultimo.whatsapp;
+            if (cAny && !cAny.value && ultimo.anydesk) cAny.value = ultimo.anydesk;
+            if (aNome && !aNome.value) aNome.value = ultimo.nome;
+        } else {
+            if (banner) banner.style.display = 'none';
+        }
+
+        if (container) {
+            if (lista.length === 0) {
+                container.innerHTML = 'Nenhum cliente cadastrado neste dispositivo ainda.';
+            } else {
+                container.innerHTML = lista.map((c, idx) => `
+                    <div style="background-color: var(--bg-input); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                        <div>
+                            <div style="font-weight: 700; color: var(--text-primary);">${c.nome}</div>
+                            <div style="font-size: 0.76rem;">📱 ${c.whatsapp} • 📍 ${c.cidade} ${c.anydesk ? '• 🖥️ AnyDesk: ' + c.anydesk : ''}</div>
+                            <div style="font-size: 0.72rem; opacity: 0.8;">Salvo em: ${c.dataCadastro}</div>
+                        </div>
+                        <button type="button" class="btn-proto-sm btn-proto-new" onclick="usarClienteParaAtendimento(${idx})">
+                            ⚡ Usar no Chamado
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+    }
+
+    function salvarCadastroCliente(e) {
+        e.preventDefault();
+        const novoCliente = {
+            nome: document.getElementById('cliNome').value.trim(),
+            whatsapp: document.getElementById('cliWhatsApp').value.trim(),
+            email: document.getElementById('cliEmail').value.trim(),
+            cidade: document.getElementById('cliCidade').value,
+            equipamento: document.getElementById('cliEquipamento').value.trim(),
+            anydesk: document.getElementById('cliAnydesk').value.trim(),
+            obs: document.getElementById('cliObs').value.trim(),
+            dataCadastro: new Date().toLocaleDateString('pt-BR')
+        };
+
+        const listaRaw = localStorage.getItem('fabiodmg_clientes_salvos');
+        let lista = listaRaw ? JSON.parse(listaRaw) : [];
+        lista = lista.filter(item => item.whatsapp !== novoCliente.whatsapp);
+        lista.unshift(novoCliente);
+        localStorage.setItem('fabiodmg_clientes_salvos', JSON.stringify(lista));
+
+        carregarClientesSalvos();
+        alert(`Cadastro de "${novoCliente.nome}" salvo com sucesso! Seus dados ficarão disponíveis para facilitar futuros atendimentos.`);
+    }
+
+    function usarClienteParaAtendimento(idx) {
+        const listaRaw = localStorage.getItem('fabiodmg_clientes_salvos');
+        const lista = listaRaw ? JSON.parse(listaRaw) : [];
+        const c = lista[idx];
+        if (!c) return;
+
+        document.getElementById('chamadoNome').value = c.nome;
+        document.getElementById('chamadoTel').value = c.whatsapp;
+        if (c.anydesk) document.getElementById('chamadoAnydesk').value = c.anydesk;
+        document.getElementById('agendaNome').value = c.nome;
+
+        irParaAbaIndex(2);
+    }
+
+    function preencherFormulariosComCliente() {
+        usarClienteParaAtendimento(0);
+    }
+
+    function enviarCadastroClienteWpp() {
+        const nome = document.getElementById('cliNome').value.trim();
+        const wpp = document.getElementById('cliWhatsApp').value.trim();
+        if (!nome || !wpp) {
+            alert('Preencha ao menos o Nome e o WhatsApp do cliente antes de enviar.');
+            return;
+        }
+        const email = document.getElementById('cliEmail').value.trim() || 'Não informado';
+        const cidade = document.getElementById('cliCidade').value;
+        const equip = document.getElementById('cliEquipamento').value.trim() || 'Não informado';
+        const anydesk = document.getElementById('cliAnydesk').value.trim() || 'Não informado';
+        const obs = document.getElementById('cliObs').value.trim() || 'Nenhuma';
+
+        const msg = encodeURIComponent(
+            `*CADASTRO DE CLIENTE / USUÁRIO - FABIODMG $UPORT&*
+` +
+            `*Nome / Empresa:* ${nome}
+` +
+            `*WhatsApp:* ${wpp}
+` +
+            `*E-mail:* ${email}
+` +
+            `*Localidade:* ${cidade}
+` +
+            `*Equipamento:* ${equip}
+` +
+            `*ID AnyDesk:* ${anydesk}
+` +
+            `*Observações:* ${obs}`
+        );
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
+    }
+
+    // =========================================================
+    // 2. GESTÃO DE TÉCNICOS & ANALISTAS PARCEIROS (LOGIN, TRIAL 30 DIAS, R$ 100,00 & REPASSE)
+    // =========================================================
+    function alternarSubAbaParceiro(modo) {
+        const regForm = document.getElementById('partnerRegisterForm');
+        const logForm = document.getElementById('partnerLoginForm');
+        const btnReg = document.getElementById('btnSubNovoParceiro');
+        const btnLog = document.getElementById('btnSubLoginParceiro');
+
+        if (modo === 'login') {
+            if (regForm) regForm.style.display = 'none';
+            if (logForm) logForm.style.display = 'flex';
+            if (btnReg) btnReg.classList.remove('active');
+            if (btnLog) btnLog.classList.add('active');
+        } else {
+            if (regForm) regForm.style.display = 'flex';
+            if (logForm) logForm.style.display = 'none';
+            if (btnReg) btnReg.classList.add('active');
+            if (btnLog) btnLog.classList.remove('active');
+        }
+    }
+
+    function calcularDiasRestantesTrial(dados) {
+        if (dados.cadastroFixoAtivo) return 999;
+        if (!dados.dataInicioTrial) return 30;
+        const inicio = new Date(dados.dataInicioTrial).getTime();
+        const agora = Date.now();
+        const diffDias = Math.floor((agora - inicio) / (1000 * 60 * 60 * 24));
+        return Math.max(0, 30 - diffDias);
+    }
+
     function carregarDadosParceiro() {
         const salvo = localStorage.getItem('fabiodmg_parceiro_ti');
-        const form = document.getElementById('partnerRegisterForm');
+        const logado = localStorage.getItem('fabiodmg_parceiro_logado') === 'true';
+        const authSwitch = document.getElementById('partnerAuthSwitch');
+        const regForm = document.getElementById('partnerRegisterForm');
+        const logForm = document.getElementById('partnerLoginForm');
         const panel = document.getElementById('partnerActivePanel');
-        if (!salvo) {
-            if (form) form.style.display = 'flex';
+
+        if (!salvo || !logado) {
+            if (authSwitch) authSwitch.style.display = 'grid';
             if (panel) panel.style.display = 'none';
+            alternarSubAbaParceiro(salvo ? 'login' : 'cadastro');
             return;
         }
 
         try {
             const dados = JSON.parse(salvo);
-            if (form) form.style.display = 'none';
+            if (authSwitch) authSwitch.style.display = 'none';
+            if (regForm) regForm.style.display = 'none';
+            if (logForm) logForm.style.display = 'none';
             if (panel) panel.style.display = 'flex';
 
             const nomeEl = document.getElementById('partnerDisplayNome');
@@ -2577,17 +3013,119 @@
             const pctSelect = document.getElementById('repassePercentual');
 
             if (nomeEl) nomeEl.textContent = `${dados.nome} (${dados.cargo})`;
-            if (infoEl) infoEl.textContent = `WhatsApp: ${dados.whatsapp} • ${dados.modalidade} • Repasse acordado: ${dados.percentual}%`;
+            if (infoEl) infoEl.textContent = `Login: ${dados.loginEmail || dados.whatsapp} • ${dados.modalidade} • Repasse: ${dados.percentual}%`;
             if (pctSelect && dados.percentual) {
                 pctSelect.value = String(dados.percentual);
             }
 
-            atualizarEstadoBloqueioRepasse(dados);
+            const diasRestantes = calcularDiasRestantesTrial(dados);
+            const expirado = !dados.cadastroFixoAtivo && (dados.trialExpiradoForcado || diasRestantes <= 0);
+
+            const badge = document.getElementById('partnerStatusBadge');
+            const trialText = document.getElementById('partnerTrialText');
+            const expiredAlert = document.getElementById('partnerExpiredAlert');
+            const opArea = document.getElementById('partnerOperationalArea');
+            const upgradeBox = document.getElementById('partnerUpgradeBox');
+
+            if (expirado) {
+                if (badge) {
+                    badge.className = 'badge-partner-blocked';
+                    badge.textContent = '🔒 Login Desativado (30 Dias Expirados)';
+                }
+                if (trialText) {
+                    trialText.textContent = 'Prazo de 30 dias expirado — Login desabilitado (Cadastro e contatos mantidos salvos)';
+                    trialText.style.color = '#f87171';
+                }
+                if (expiredAlert) expiredAlert.style.display = 'flex';
+                if (opArea) opArea.style.display = 'none';
+            } else {
+                if (expiredAlert) expiredAlert.style.display = 'none';
+                if (opArea) opArea.style.display = 'flex';
+
+                if (dados.cadastroFixoAtivo) {
+                    if (badge) {
+                        badge.className = 'badge-partner-ok';
+                        badge.textContent = '⭐ Cadastro Fixo Ativo';
+                    }
+                    if (trialText) {
+                        trialText.textContent = 'Parceria Fixa Ativa (Taxa de inscrição R$ 100,00 quitada)';
+                        trialText.style.color = '#4ade80';
+                    }
+                    if (upgradeBox) upgradeBox.style.display = 'none';
+                } else {
+                    if (trialText) {
+                        trialText.textContent = `Período de Testes (30 dias): ${diasRestantes} dia(s) restante(s)`;
+                        trialText.style.color = '';
+                    }
+                    if (upgradeBox) upgradeBox.style.display = 'flex';
+                    atualizarEstadoBloqueioRepasse(dados);
+                }
+            }
+
             calcularRepasseParceiro();
         } catch (e) {
-            if (form) form.style.display = 'flex';
+            if (authSwitch) authSwitch.style.display = 'grid';
             if (panel) panel.style.display = 'none';
         }
+    }
+
+    function realizarLoginParceiro(e) {
+        e.preventDefault();
+        const salvo = localStorage.getItem('fabiodmg_parceiro_ti');
+        if (!salvo) {
+            alert('Nenhum cadastro de parceiro encontrado neste dispositivo. Crie seu cadastro e login primeiro.');
+            alternarSubAbaParceiro('cadastro');
+            return;
+        }
+        const dados = JSON.parse(salvo);
+        const userIn = document.getElementById('loginTecEmail').value.trim().toLowerCase();
+        const passIn = document.getElementById('loginTecSenha').value;
+
+        if ((userIn === (dados.loginEmail || '').toLowerCase() || userIn === (dados.whatsapp || '').toLowerCase()) && passIn === dados.loginSenha) {
+            localStorage.setItem('fabiodmg_parceiro_logado', 'true');
+            carregarClientesSalvos();
+        carregarDadosParceiro();
+        } else {
+            alert('E-mail/usuário ou senha incorretos. Verifique os dados informados no cadastro.');
+        }
+    }
+
+    function sairLoginParceiro() {
+        localStorage.setItem('fabiodmg_parceiro_logado', 'false');
+        carregarClientesSalvos();
+        carregarDadosParceiro();
+    }
+
+    function simularExpiracao30Dias() {
+        const salvo = localStorage.getItem('fabiodmg_parceiro_ti');
+        if (!salvo) return;
+        const dados = JSON.parse(salvo);
+        dados.trialExpiradoForcado = true;
+        dados.cadastroFixoAtivo = false;
+        localStorage.setItem('fabiodmg_parceiro_ti', JSON.stringify(dados));
+        carregarClientesSalvos();
+        carregarDadosParceiro();
+    }
+
+    function ativarCadastroFixo100Wpp() {
+        const salvo = localStorage.getItem('fabiodmg_parceiro_ti');
+        const dados = salvo ? JSON.parse(salvo) : { nome: 'Parceiro TI', cargo: 'Técnico/Analista', percentual: '30' };
+
+        const msg = encodeURIComponent(
+            `*ATIVAÇÃO DE CADASTRO FIXO PARCEIRO - FABIODMG $UPORT&*
+` +
+            `*Profissional:* ${dados.nome} (${dados.cargo})
+` +
+            `*Login / E-mail:* ${dados.loginEmail || 'Não informado'}
+` +
+            `*Taxa Única de Inscrição:* R$ 100,00 (via PIX)
+` +
+            `*Repasse Combinado:* ${dados.percentual}% sobre os atendimentos realizados
+
+` +
+            `Segue o comprovante de pagamento da taxa de inscrição de R$ 100,00 para ativação definitiva do meu cadastro fixo no app:`
+        );
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
     }
 
     function atualizarEstadoBloqueioRepasse(dados) {
@@ -2602,7 +3140,7 @@
             warn.innerHTML = `<strong>🔒 Próximos Atendimentos Bloqueados:</strong> Existe um repasse pendente referente ao serviço <strong>${dados.ultimoServico || 'concluído'}</strong> no valor de <strong>R$ ${dados.valorRepassePendente || '0,00'}</strong>. Envie o PIX e o comprovante abaixo para liberar novos atendimentos.`;
         } else {
             badge.className = 'badge-partner-ok';
-            badge.textContent = '✅ Liberado para Atendimentos';
+            badge.textContent = dados.cadastroFixoAtivo ? '⭐ Cadastro Fixo Ativo' : '✅ Teste 30 Dias Ativo';
             warn.style.display = 'none';
         }
     }
@@ -2611,28 +3149,41 @@
         e.preventDefault();
         const check = document.getElementById('tecTermoRepasseCheck');
         if (!check || !check.checked) {
-            alert('Você precisa aceitar o Termo Obrigatório de Repasse para concluir o cadastro na equipe.');
+            alert('Você precisa aceitar o Termo de Adesão, Testes (30 Dias) e Parceria Fixa para concluir.');
             return;
         }
 
+        const modalidadeAdesao = document.getElementById('tecModalidadeAdesao').value;
         const dados = {
             nome: document.getElementById('tecNome').value.trim(),
             whatsapp: document.getElementById('tecWhatsApp').value.trim(),
+            loginEmail: document.getElementById('tecLoginEmail').value.trim(),
+            loginSenha: document.getElementById('tecLoginSenha').value,
             cargo: document.getElementById('tecCargo').value,
             modalidade: document.getElementById('tecModalidade').value,
             especialidade: document.getElementById('tecEspecialidade').value.trim(),
             pix: document.getElementById('tecPixChave').value.trim(),
+            modalidadeAdesao: modalidadeAdesao,
             percentual: document.getElementById('tecPercentualAcordo').value,
+            dataInicioTrial: new Date().toISOString(),
+            trialExpiradoForcado: false,
+            cadastroFixoAtivo: false,
             repassePendente: false,
             ultimoServico: '',
             valorRepassePendente: '0,00'
         };
 
         localStorage.setItem('fabiodmg_parceiro_ti', JSON.stringify(dados));
+        localStorage.setItem('fabiodmg_parceiro_logado', 'true');
+        carregarClientesSalvos();
         carregarDadosParceiro();
 
+        const descAdesao = modalidadeAdesao === 'fixo_100'
+            ? 'Cadastro Fixo Imediato (Taxa de Inscrição R$ 100,00 + Repasse %)'
+            : 'Período de Testes Gratuito (30 Dias)';
+
         const msg = encodeURIComponent(
-            `*CADASTRO DE TÉCNICO / ANALISTA TI PARCEIRO - FABIODMG $UPORT&*
+            `*CADASTRO & LOGIN DE PARCEIRO TI - FABIODMG $UPORT&*
 ` +
             `*Profissional:* ${dados.nome}
 ` +
@@ -2640,15 +3191,17 @@
 ` +
             `*WhatsApp:* ${dados.whatsapp}
 ` +
+            `*E-mail / Login:* ${dados.loginEmail}
+` +
             `*Modalidade:* ${dados.modalidade}
 ` +
             `*Especialidades:* ${dados.especialidade}
 ` +
             `*Chave PIX do Técnico:* ${dados.pix}
 ` +
-            `*Repasse Acordado:* ${dados.percentual}% por atendimento concluído
+            `*Opção Escolhida:* ${descAdesao}
 ` +
-            `*Compromisso Aceito:* Concordo obrigatoriamente em realizar o repasse de ${dados.percentual}% via PIX após cada atendimento concluído para ter continuidade e liberação nos próximos atendimentos.`
+            `*Repasse ao Administrador:* ${dados.percentual}% por atendimento concluído`
         );
 
         window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
@@ -2661,6 +3214,8 @@
                 const d = JSON.parse(salvo);
                 document.getElementById('tecNome').value = d.nome || '';
                 document.getElementById('tecWhatsApp').value = d.whatsapp || '';
+                document.getElementById('tecLoginEmail').value = d.loginEmail || '';
+                document.getElementById('tecLoginSenha').value = d.loginSenha || '';
                 document.getElementById('tecCargo').value = d.cargo || 'Técnico de Suporte em TI';
                 document.getElementById('tecModalidade').value = d.modalidade || 'Remoto (AnyDesk) e Presencial';
                 document.getElementById('tecEspecialidade').value = d.especialidade || '';
@@ -2668,7 +3223,8 @@
                 document.getElementById('tecPercentualAcordo').value = d.percentual || '30';
             } catch (e) {}
         }
-        document.getElementById('partnerRegisterForm').style.display = 'flex';
+        document.getElementById('partnerAuthSwitch').style.display = 'grid';
+        alternarSubAbaParceiro('cadastro');
         document.getElementById('partnerActivePanel').style.display = 'none';
     }
 
@@ -2710,7 +3266,7 @@
         atualizarEstadoBloqueioRepasse(dados);
         alert(`Atendimento "${proto}" registrado!
 
-Repasse obrigatório pendente: R$ ${dados.valorRepassePendente} (${calc.pctAdmin}%).
+Repasse obrigatório ao administrador: R$ ${dados.valorRepassePendente} (${calc.pctAdmin}%).
 Novos atendimentos ficam bloqueados até o envio do comprovante PIX.`);
     }
 
@@ -2729,7 +3285,7 @@ Novos atendimentos ficam bloqueados até o envio do comprovante PIX.`);
         atualizarEstadoBloqueioRepasse(dados);
 
         const msg = encodeURIComponent(
-            `*COMPROVANTE DE REPASSE DE EQUIPE - FABIODMG $UPORT&*
+            `*COMPROVANTE DE REPASSE AO ADMINISTRADOR - FABIODMG $UPORT&*
 ` +
             `*Técnico / Analista:* ${dados.nome} (${dados.cargo})
 ` +
@@ -2737,7 +3293,7 @@ Novos atendimentos ficam bloqueados até o envio do comprovante PIX.`);
 ` +
             `*Valor Total do Serviço:* ${fmt(calc.total)}
 ` +
-            `*Percentual de Repasse (${calc.pctAdmin}%):* ${fmt(calc.valAdmin)}
+            `*Porcentagem de Repasse (${calc.pctAdmin}%):* ${fmt(calc.valAdmin)}
 ` +
             `*Status:* Repasse realizado via PIX — Solicito liberação para continuidade nos próximos atendimentos.
 
@@ -2749,6 +3305,7 @@ Novos atendimentos ficam bloqueados até o envio do comprovante PIX.`);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+        carregarClientesSalvos();
         carregarDadosParceiro();
         aplicarTemaSalvo();
         atualizarBotaoLinkCartao('Cartão de Crédito');
@@ -2760,13 +3317,16 @@ Novos atendimentos ficam bloqueados até o envio do comprovante PIX.`);
         }
         const hashMap = {
             '#inicio': 0,
-            '#chamado': 1,
-            '#agenda': 2,
-            '#remoto': 3,
-            '#pagamento': 4,
-            '#equipe': 5,
-            '#contato': 5,
-            '#mais': 5
+            '#clientes': 1,
+            '#cadastro': 1,
+            '#chamado': 2,
+            '#agenda': 3,
+            '#remoto': 4,
+            '#pagamento': 5,
+            '#parceiros': 6,
+            '#equipe': 6,
+            '#contato': 6,
+            '#mais': 6
         };
         if (window.location.hash && hashMap[window.location.hash] !== undefined) {
             irParaAbaIndex(hashMap[window.location.hash]);
