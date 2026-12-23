@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#081B33">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FABIODMG TI">
+
+    <!-- Logotipo / Ícones do App (aba do navegador e tela inicial) -->
+    <link rel="icon" type="image/png" href="./logo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./logo.png">
+    <link rel="shortcut icon" type="image/png" href="./logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./logo.png">
+
+    <meta property="og:title" content="FABIODMG $UPORT& | Central de Atendimento & Suporte TI">
+    <meta property="og:description" content="Suporte Técnico Remoto via AnyDesk, Chamados, Agendamento e Pagamento PIX.">
+    <meta property="og:image" content="https://fabinhonit-web.github.io/fabiodmg-suporte/logo.png">
+    <title>FABIODMG $UPORT& | Central de Atendimento & Suporte TI</title>
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Fontes Oficiais -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Paleta Oficial */
+            --bg-body: #081B33;
+            --bg-wrapper: #0b223f;
+            --bg-card: rgba(18, 75, 138, 0.28);
+            --bg-input: #0d2748;
+            --border-color: rgba(25, 195, 251, 0.26);
+            --text-primary: #FFFFFF;
+            --text-secondary: #b6cbe3;
+            --accent-blue: #124B8A;
+            --accent-blue-hover: #195eac;
+            --accent-cyan: #19C3FB;
+            --accent-amber: #f59e0b;
+            --accent-amber-hover: #d97706;
+            --accent-red: #dc2626;
+            --accent-red-hover: #b91c1c;
+            --accent-green: #2ECC71;
+            --accent-green-hover: #25a85b;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        body.light-theme {
+            --bg-body: #eef4fa;
+            --bg-wrapper: #FFFFFF;
+            --bg-card: #f5f9fe;
+            --bg-input: #FFFFFF;
+            --border-color: #bfd4ea;
+            --text-primary: #081B33;
+            --text-secondary: #415a77;
+        }
+
+        body.light-theme .brand-info h1,
+        body.light-theme .panel-title,
+        body.light-theme .install-instructions strong {
+            color: #081B33;
+        }
+
+        body.light-theme .form-label,
+        body.light-theme .service-list,
+        body.light-theme .install-instructions {
+            color: #1e3a5f;
+        }
+
+        body.light-theme .input-control {
+            color: #081B33;
+            border-color: #93b5d8;
+            background-color: #FFFFFF;
+        }
+
+        body.light-theme .input-control optgroup,
+        body.light-theme .input-control option {
+            background-color: #FFFFFF;
+            color: #081B33;
+        }
+
+        body.light-theme input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0);
+        }
+
+        body.light-theme .install-instructions,
+        body.light-theme .pix-box,
+        body.light-theme .file-upload-box {
+            background-color: #eef6ff;
+            border-color: #19C3FB;
+            color: #081B33;
+        }
+
+        body.light-theme .pix-box.secondary {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        body.light-theme .pix-key {
+            color: #124B8A;
+        }
+
+        body.light-theme .pix-box.secondary .pix-key {
+            color: #081B33;
+        }
+
+        body.light-theme .btn-dark-outline {
+            background-color: #e6eff8;
+            border-color: #93b5d8;
+            color: #081B33;
+        }
+
+        body.light-theme .btn-dark-outline:hover {
+            background-color: #d4e3f3;
+        }
+
+        body.light-theme .nav-tab:hover {
+            color: #081B33;
+            background-color: rgba(18, 75, 138, 0.06);
+        }
+
+        body.light-theme .nav-tab.active {
+            color: #124B8A;
+            border-bottom-color: #124B8A;
+            background-color: rgba(25, 195, 251, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .nav-tab, .btn-block, .btn-install-top, .pay-method-title {
+            font-family: 'Montserrat', 'Inter', sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background: radial-gradient(circle at top center, #124B8A 0%, #081B33 65%);
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        body.light-theme {
+            background: var(--bg-body);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: max(1rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+            transition: background-color 0.25s ease;
+        }
+
+        .app-wrapper {
+            width: 100%;
+            max-width: 760px;
+            background-color: var(--bg-wrapper);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER COM LOGOTIPO */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.15rem 1.35rem;
+            background: linear-gradient(180deg, rgba(8, 27, 51, 0.95) 0%, rgba(11, 34, 63, 0.9) 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        body.light-theme .app-header {
+            background: #FFFFFF;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .brand-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--accent-cyan);
+            box-shadow: 0 0 14px rgba(25, 195, 251, 0.4);
+            flex-shrink: 0;
+            background-color: #081B33;
+        }
+
+        .brand-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .brand-info h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #FFFFFF;
+            line-height: 1.2;
+        }
+
+        .brand-info p {
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            font-weight: 500;
+            margin-top: 2px;
+            line-height: 1.35;
+        }
+
+        body.light-theme .brand-info p {
+            color: #124B8A;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-shrink: 0;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: rgba(46, 204, 113, 0.16);
+            border: 1px solid rgba(46, 204, 113, 0.5);
+            color: #2ECC71;
+            font-size: 0.78rem;
+            font-weight: 700;
+            height: 34px;
+            padding: 0 0.8rem;
+            border-radius: 999px;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #2ECC71;
+            box-shadow: 0 0 8px #2ECC71;
+            flex-shrink: 0;
+        }
+
+        .status-badge.offline {
+            background-color: rgba(239, 68, 68, 0.16);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #f87171;
+        }
+
+        .status-badge.offline .status-dot {
+            background-color: #ef4444;
+            box-shadow: 0 0 6px #ef4444;
+        }
+
+        .theme-btn {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: #fbbf24;
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        /* BANNER INSTALAÇÃO */
+        .install-banner {
+            background: linear-gradient(90deg, #124B8A 0%, #19C3FB 100%);
+            padding: 0.75rem 1.35rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .install-banner-text {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            line-height: 1.35;
+        }
+
+        .btn-install-top {
+            background-color: #FFFFFF;
+            color: #081B33;
+            border: none;
+            border-radius: 7px;
+            padding: 0.45rem 0.95rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-install-top:hover {
+            background-color: #e6f7ff;
+        }
+
+        /* NAVEGAÇÃO POR ABAS */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            background-color: var(--bg-body);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .nav-tab {
+            width: 100%;
+            min-height: 46px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-secondary);
+            padding: 0.65rem 0.4rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            text-align: center;
+            transition: all 0.2s ease;
+            line-height: 1.2;
+        }
+
+        .nav-tab:hover {
+            color: #FFFFFF;
+            background-color: rgba(25, 195, 251, 0.06);
+        }
+
+        .nav-tab.active {
+            color: var(--accent-cyan);
+            border-bottom-color: var(--accent-cyan);
+            background-color: rgba(25, 195, 251, 0.12);
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        .main-content {
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .tab-pane {
+            display: none;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .tab-pane.active {
+            display: flex;
+            animation: fadeIn 0.22s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARDS PADRONIZADOS */
+        .panel-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin: 0;
+            backdrop-filter: blur(6px);
+        }
+
+        .panel-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .panel-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .panel-subtitle {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        /* LISTA DE SERVIÇOS */
+        .service-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 0.84rem;
+            color: #e2ecf7;
+        }
+
+        .service-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+            line-height: 1.4;
+        }
+
+        .service-list li::before {
+            content: "✓";
+            color: var(--accent-cyan);
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* FORMULÁRIOS */
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            width: 100%;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #d6e4f2;
+        }
+
+        .input-control {
+            width: 100%;
+            min-height: 44px;
+            background-color: var(--bg-input);
+            border: 1px solid rgba(25, 195, 251, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 0.65rem 0.85rem;
+            color: #FFFFFF;
+            font-size: 16px;
+            line-height: 1.4;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea.input-control {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .input-control optgroup {
+            background-color: #081B33;
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .input-control option {
+            background-color: #0d2748;
+            color: #FFFFFF;
+            padding: 0.45rem;
+        }
+
+        .input-control::placeholder {
+            color: #8aa5c4;
+            font-size: 0.88rem;
+        }
+
+        .input-control:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(25, 195, 251, 0.2);
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        /* ABA REMOTO */
+        .device-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: rgba(25, 195, 251, 0.14);
+            border: 1px solid rgba(25, 195, 251, 0.45);
+            color: var(--accent-cyan);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            align-self: flex-start;
+        }
+
+        body.light-theme .device-pill {
+            background-color: #e0f2fe;
+            border-color: #7dd3fc;
+            color: #124B8A;
+        }
+
+        .device-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.65rem;
+        }
+
+        .device-btn {
+            min-height: 44px;
+            background-color: var(--bg-input);
+            border: 1px solid rgba(25, 195, 251, 0.3);
+            border-radius: var(--radius-sm);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.6rem;
+            transition: all 0.18s ease;
+        }
+
+        .device-btn:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        .device-btn.active {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-cyan);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(25, 195, 251, 0.28);
+        }
+
+        body.light-theme .device-btn {
+            background-color: #f1f5f9;
+            border-color: #93b5d8;
+            color: #081B33;
+        }
+
+        body.light-theme .device-btn.active {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: #FFFFFF;
+        }
+
+        .anydesk-card-box {
+            background-color: rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.38);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        body.light-theme .anydesk-card-box {
+            background-color: #fff5f5;
+            border-color: #fca5a5;
+        }
+
+        .anydesk-card-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #f87171;
+            line-height: 1.3;
+        }
+
+        body.light-theme .anydesk-card-title {
+            color: #dc2626;
+        }
+
+        .anydesk-digits-display {
+            background-color: #081B33;
+            border: 1px solid rgba(25, 195, 251, 0.35);
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1rem;
+            text-align: center;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #f87171;
+            user-select: all;
+        }
+
+        body.light-theme .anydesk-digits-display {
+            background-color: #FFFFFF;
+            border-color: #cbd5e1;
+            color: #dc2626;
+        }
+
+        .payment-guarantee-box {
+            background-color: rgba(46, 204, 113, 0.12);
+            border: 1px solid rgba(46, 204, 113, 0.45);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1rem;
+            font-size: 0.82rem;
+            color: #e8f5ee;
+            line-height: 1.55;
+        }
+
+        .payment-guarantee-box strong {
+            color: var(--accent-green);
+        }
+
+        body.light-theme .payment-guarantee-box {
+            background-color: #f0fdf4;
+            border-color: #86efac;
+            color: #1e293b;
+        }
+
+        body.light-theme .payment-guarantee-box strong {
+            color: #15803d;
+        }
+
+        .auth-consent-box {
+            background-color: rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .auth-consent-box:hover {
+            border-color: #f87171;
+        }
+
+        .auth-consent-box input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--accent-cyan);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .auth-consent-text {
+            font-size: 0.81rem;
+            color: #f1f5f9;
+            line-height: 1.5;
+        }
+
+        body.light-theme .auth-consent-box {
+            background-color: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        body.light-theme .auth-consent-text {
+            color: #1e293b;
+        }
+
+        @media (max-width: 480px) {
+            .device-selector-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* AVISO TAXA REMOTA */
+        .remote-fee-notice {
+            background-color: rgba(18, 75, 138, 0.35);
+            border: 1px solid rgba(25, 195, 251, 0.4);
+            border-left: 4px solid var(--accent-cyan);
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1rem;
+            font-size: 0.82rem;
+            color: #e6f0fa;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .remote-fee-notice strong {
+            color: var(--accent-cyan);
+        }
+
+        .remote-fee-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--accent-cyan);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: underline;
+            align-self: flex-start;
+            transition: color 0.15s ease;
+        }
+
+        .remote-fee-link:hover {
+            color: #7de2ff;
+        }
+
+        body.light-theme .remote-fee-notice {
+            background-color: #eff6ff;
+            border-color: #93c5fd;
+            border-left-color: #124B8A;
+            color: #081B33;
+        }
+
+        body.light-theme .remote-fee-notice strong,
+        body.light-theme .remote-fee-link {
+            color: #124B8A;
+        }
+
+        /* UPLOAD DE FOTO / PRINT */
+        .file-upload-box {
+            background-color: #081B33;
+            border: 1px dashed var(--accent-cyan);
+            border-radius: var(--radius-sm);
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .file-upload-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .file-upload-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background-color: var(--accent-blue);
+            border: 1px solid rgba(25, 195, 251, 0.45);
+            color: #FFFFFF;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.5rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .file-upload-btn:hover {
+            background-color: var(--accent-blue-hover);
+        }
+
+        .file-upload-status {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            flex: 1;
+            min-width: 160px;
+            word-break: break-word;
+        }
+
+        .file-preview-container {
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(25, 195, 251, 0.25);
+        }
+
+        .file-preview-container.has-file {
+            display: flex;
+        }
+
+        .file-preview-thumb {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--accent-cyan);
+            flex-shrink: 0;
+        }
+
+        .file-preview-info {
+            flex: 1;
+            min-width: 0;
+            font-size: 0.78rem;
+            color: #d6e4f2;
+        }
+
+        body.light-theme .file-preview-info {
+            color: #1e3a5f;
+        }
+
+        .btn-remove-file {
+            background-color: rgba(220, 38, 38, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #f87171;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .file-hint {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            line-height: 1.35;
+        }
+
+        /* BOTÕES */
+        .action-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            width: 100%;
+        }
+
+        .btn-block {
+            width: 100%;
+            min-height: 46px;
+            padding: 0.72rem 1rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            text-align: center;
+            line-height: 1.25;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn-block:active {
+            transform: scale(0.99);
+        }
+
+        .btn-amber { background-color: var(--accent-amber); color: #FFFFFF; }
+        .btn-amber:hover { background-color: var(--accent-amber-hover); }
+
+        .btn-red { background-color: var(--accent-red); color: #FFFFFF; }
+        .btn-red:hover { background-color: var(--accent-red-hover); }
+
+        .btn-green { background-color: var(--accent-green); color: #081B33; }
+        .btn-green:hover { background-color: var(--accent-green-hover); color: #FFFFFF; }
+
+        .btn-blue { background-color: var(--accent-cyan); color: #081B33; }
+        .btn-blue:hover { background-color: #0eb0e6; }
+
+        .btn-orange { background-color: #ea580c; color: #FFFFFF; }
+        .btn-orange:hover { background-color: #c2410c; }
+
+        .btn-dark-outline {
+            background-color: #081B33;
+            border: 1px solid rgba(25, 195, 251, 0.4);
+            color: #FFFFFF;
+        }
+        .btn-dark-outline:hover {
+            background-color: #124B8A;
+            border-color: var(--accent-cyan);
+        }
+
+        /* CAIXAS DE INSTRUÇÃO */
+        .install-instructions {
+            background-color: #081B33;
+            border: 1px solid rgba(25, 195, 251, 0.25);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem;
+            font-size: 0.82rem;
+            color: #d6e4f2;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .install-instructions strong {
+            color: #FFFFFF;
+        }
+
+        /* PROTOCOLO ATIVO */
+        .protocol-active-bar {
+            background-color: #081B33;
+            border: 1px solid rgba(25, 195, 251, 0.35);
+            border-left: 4px solid var(--accent-cyan);
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .protocol-info-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .protocol-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+
+        .protocol-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            letter-spacing: 0.4px;
+        }
+
+        .protocol-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-proto-sm {
+            min-height: 36px;
+            padding: 0.4rem 0.75rem;
+            border-radius: 7px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+        }
+
+        .btn-proto-copy {
+            background-color: var(--bg-input);
+            border: 1px solid rgba(25, 195, 251, 0.35);
+            color: #FFFFFF;
+        }
+
+        .btn-proto-new {
+            background-color: rgba(25, 195, 251, 0.16);
+            border: 1px solid rgba(25, 195, 251, 0.5);
+            color: var(--accent-cyan);
+        }
+
+        body.light-theme .protocol-active-bar {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+            border-left-color: #124B8A;
+        }
+
+        body.light-theme .protocol-code {
+            color: #124B8A;
+        }
+
+        body.light-theme .btn-proto-copy {
+            background-color: #FFFFFF;
+            border-color: #94a3b8;
+            color: #081B33;
+        }
+
+        body.light-theme .btn-proto-new {
+            background-color: #e0f2fe;
+            border-color: #7dd3fc;
+            color: #124B8A;
+        }
+
+        /* QR CODE PIX & PAGAMENTO */
+        .pix-qr-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            margin: 0.6rem auto;
+            text-align: center;
+        }
+
+        .pix-qr-frame {
+            width: 276px;
+            height: 276px;
+            max-width: 100%;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            padding: 10px;
+            border-radius: 16px;
+            border: 3px solid var(--accent-green);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pix-qr-frame img {
+            width: 252px;
+            height: 252px;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        .pix-qr-caption {
+            font-size: 0.82rem;
+            color: var(--accent-green);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .card-link-box {
+            background-color: #081B33;
+            border: 1px solid rgba(25, 195, 251, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        body.light-theme .card-link-box {
+            background-color: #FFFFFF;
+            border-color: #cbd5e1;
+        }
+
+        .pay-guarantee-card {
+            background: linear-gradient(180deg, rgba(46, 204, 113, 0.12) 0%, rgba(18, 75, 138, 0.25) 100%);
+            border: 1px solid rgba(46, 204, 113, 0.5);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        body.light-theme .pay-guarantee-card {
+            background: linear-gradient(180deg, #ecfdf5 0%, #f8fafc 100%);
+            border-color: #6ee7b7;
+        }
+
+        .pay-fee-banner {
+            background-color: #081B33;
+            border: 1px solid rgba(25, 195, 251, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .pay-fee-banner-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e2ecf7;
+        }
+
+        .pay-fee-banner-value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            white-space: nowrap;
+        }
+
+        body.light-theme .pay-fee-banner {
+            background-color: #FFFFFF;
+            border-color: #cbd5e1;
+        }
+
+        body.light-theme .pay-fee-banner-label {
+            color: #081B33;
+        }
+
+        body.light-theme .pay-fee-banner-value {
+            color: #16a34a;
+        }
+
+        .pay-info-box {
+            background-color: #081B33;
+            border: 1px solid rgba(25, 195, 251, 0.25);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1.05rem;
+            font-size: 0.83rem;
+            color: #d6e4f2;
+            line-height: 1.55;
+        }
+
+        .pay-info-box strong { color: #FFFFFF; }
+
+        body.light-theme .pay-info-box {
+            background-color: #FFFFFF;
+            border-color: #cbd5e1;
+            color: #1e3a5f;
+        }
+
+        body.light-theme .pay-info-box strong { color: #081B33; }
+
+        .pay-methods-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .pay-method-btn {
+            background-color: #081B33;
+            border: 1px solid rgba(25, 195, 251, 0.28);
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .pay-method-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .pay-method-sub { font-size: 0.74rem; color: var(--text-secondary); }
+
+        .pay-method-btn.active {
+            background-color: rgba(46, 204, 113, 0.16);
+            border: 1.5px solid var(--accent-green);
+        }
+
+        .pay-method-btn.active .pay-method-title { color: var(--accent-green); }
+
+        body.light-theme .pay-method-btn { background-color: #f8fafc; border-color: #cbd5e1; }
+        body.light-theme .pay-method-title { color: #081B33; }
+        body.light-theme .pay-method-btn.active { background-color: #dcfce7; border-color: #16a34a; }
+        body.light-theme .pay-method-btn.active .pay-method-title { color: #15803d; }
+
+        .pay-detail-panel {
+            background-color: rgba(46, 204, 113, 0.08);
+            border: 1px dashed var(--accent-green);
+            border-radius: var(--radius-sm);
+            padding: 1.05rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .pay-detail-label { font-size: 0.84rem; font-weight: 700; color: #FFFFFF; }
+        body.light-theme .pay-detail-label { color: #081B33; }
+
+        .pay-detail-key {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            text-align: center;
+            padding: 0.3rem 0;
+            letter-spacing: 0.5px;
+        }
+
+        .pay-detail-owner {
+            font-size: 0.78rem;
+            color: #d6e4f2;
+            text-align: center;
+            line-height: 1.45;
+        }
+        body.light-theme .pay-detail-owner { color: #1e3a5f; }
+
+        .btn-copy-dark {
+            width: 100%;
+            min-height: 42px;
+            background-color: #081B33;
+            border: 1px solid rgba(25, 195, 251, 0.35);
+            border-radius: var(--radius-sm);
+            color: #FFFFFF;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+        }
+
+        .btn-copy-dark:hover {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-cyan);
+        }
+
+        body.light-theme .btn-copy-dark {
+            background-color: #FFFFFF;
+            border-color: #93b5d8;
+            color: #081B33;
+        }
+
+        .pay-consent-box {
+            background-color: rgba(46, 204, 113, 0.12);
+            border: 1px solid rgba(46, 204, 113, 0.45);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .pay-consent-box input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            margin-top: 2px;
+            accent-color: var(--accent-green);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .pay-consent-text {
+            font-size: 0.81rem;
+            color: #f1f5f9;
+            line-height: 1.5;
+        }
+
+        body.light-theme .pay-consent-box { background-color: #ecfdf5; border-color: #6ee7b7; }
+        body.light-theme .pay-consent-text { color: #1e293b; }
+
+        /* FOOTER */
+        .app-footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.76rem;
+            color: #8aa5c4;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-body);
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 640px) {
+            body { padding: 0; }
+            .app-wrapper {
+                border-radius: 0;
+                border-left: none;
+                border-right: none;
+                border-top: none;
+                min-height: 100vh;
+            }
+            .app-header { padding: 1rem; }
+            .brand-logo { width: 44px; height: 44px; border-radius: 10px; }
+            .brand-info h1 { font-size: 1.05rem; }
+            .brand-info p { font-size: 0.72rem; }
+            .install-banner {
+                padding: 0.7rem 1rem;
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .install-banner-text { justify-content: center; font-size: 0.8rem; }
+            .btn-install-top { width: 100%; padding: 0.55rem; }
+            .nav-tabs { grid-template-columns: repeat(3, 1fr); }
+            .nav-tab {
+                font-size: 0.74rem;
+                padding: 0.6rem 0.25rem;
+                border-right: 1px solid rgba(25, 195, 251, 0.16);
+                border-bottom: 1px solid rgba(25, 195, 251, 0.16);
+            }
+            .nav-tab:nth-child(3n) { border-right: none; }
+            .nav-tab.active { border-bottom: 2px solid var(--accent-cyan); }
+            .main-content { padding: 1rem; gap: 1rem; }
+            .panel-card { padding: 1rem; }
+            .form-grid-2, .pay-methods-grid { grid-template-columns: 1fr; }
+            .app-footer { margin-top: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <header class="app-header">
+        <div class="brand-group">
+            <img src="./logo.png" alt="Logo FABIODMG TI" class="brand-logo">
+            <div class="brand-info">
+                <h1>FABIODMG $UPORT&amp;</h1>
+                <p>Atendimento &amp; Manutenção em Suporte TI</p>
+            </div>
+        </div>
+        <div class="header-controls">
+            <div id="statusToggle" class="status-badge" onclick="alternarStatus()" title="Clique para alternar Online/Offline">
+                <span class="status-dot"></span>
+                <span id="statusText">Online</span>
+            </div>
+            <button type="button" id="themeBtn" class="theme-btn" onclick="alternarTema()" title="Alternar entre Modo Claro e Escuro" aria-label="Alternar tema">☀️</button>
+        </div>
+    </header>
+
+    <div class="install-banner">
+        <div class="install-banner-text">
+            <span>💻</span>
+            <span>Instale o App de Suporte no seu computador ou celular</span>
+        </div>
+        <button type="button" class="btn-install-top" onclick="instalarPWA()">Instalar App</button>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Menu Principal">
+        <button type="button" class="nav-tab active" onclick="selecionarAba('tab-inicio', this)">🏠 1. Início</button>
+        <button type="button" class="nav-tab" onclick="selecionarAba('tab-chamado', this)">📋 2. Chamado</button>
+        <button type="button" class="nav-tab" onclick="selecionarAba('tab-agenda', this)">📅 3. Agenda</button>
+        <button type="button" class="nav-tab" onclick="selecionarAba('tab-remoto', this)">🖥️ 4. Remoto</button>
+        <button type="button" class="nav-tab" onclick="selecionarAba('tab-pagamento', this)">💳 5. Pagamento</button>
+        <button type="button" class="nav-tab" onclick="selecionarAba('tab-mais', this)">➕ 6. Contato</button>
+    </nav>
+
+    <main class="main-content">
+
+        <!-- ABA 1: INÍCIO -->
+        <section id="tab-inicio" class="tab-pane active">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">⚡ Atendimento Imediato &amp; Sessão Remota</h2>
+                    <p class="panel-subtitle">Conecte-se rapidamente ou fale direto pelo WhatsApp e E-mail.</p>
+                </div>
+                <div class="action-stack">
+                    <a href="anydesk:" onclick="abrirAnyDesk(event)" class="btn-block btn-red">
+                        🖥️ Iniciar Sessão Remota (AnyDesk)
+                    </a>
+                    <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20preciso%20de%20suporte%20t%C3%A9cnico!" target="_blank" rel="noopener" class="btn-block btn-green">
+                        💬 Suporte Imediato via WhatsApp (21) 99504-2184
+                    </a>
+                    <a href="mailto:fabio.goncalves@outlook.com?subject=Solicita%C3%A7%C3%A3o%20de%20Suporte%20TI" class="btn-block btn-blue">
+                        ✉️ E-mail: fabio.goncalves@outlook.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">🛠️ Serviços Especializados</h2>
+                    <p class="panel-subtitle">Soluções completas em suporte técnico remoto e presencial:</p>
+                </div>
+                <ul class="service-list">
+                    <li>Suporte Técnico Remoto ágil e seguro via AnyDesk</li>
+                    <li>Formatação com Imagem Windows Customizada e Otimizada</li>
+                    <li>Manutenção Preventiva, Limpeza e Upgrade de SSD/RAM</li>
+                    <li>Configuração de Redes, Roteadores, Wi-Fi e Impressoras</li>
+                </ul>
+                <button type="button" class="btn-block btn-amber" onclick="irParaAbaIndex(2)">📅 Ir para Agenda de Atendimento</button>
+            </div>
+        </section>
+
+        <!-- ABA 2: CHAMADO -->
+        <section id="tab-chamado" class="tab-pane">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">📋 Abrir Novo Chamado Técnico</h2>
+                    <p class="panel-subtitle">Preencha os dados abaixo para enviar sua solicitação diretamente para o atendimento.</p>
+                </div>
+
+                <div class="protocol-active-bar" role="region" aria-label="Protocolo Ativo do Chamado">
+                    <div class="protocol-info-group">
+                        <span class="protocol-label">Protocolo Ativo</span>
+                        <span id="protocoloAtivoTexto" class="protocol-code">#TI-2026-830</span>
+                    </div>
+                    <div class="protocol-actions">
+                        <button type="button" id="btnCopiarProtocolo" class="btn-proto-sm btn-proto-copy" onclick="copiarProtocoloAtivo()">
+                            📋 Copiar
+                        </button>
+                        <button type="button" class="btn-proto-sm btn-proto-new" onclick="gerarNovoProtocolo()">
+                            🔄 Novo ID
+                        </button>
+                    </div>
+                </div>
+
+                <div class="remote-fee-notice" role="note">
+                    <div>
+                        <strong>💳 Taxa de Atendimento Remoto:</strong> Caso o acesso remoto seja aceito e aprovado por você, será cobrada uma taxa antecipada de <strong>R$ 50,00</strong> (sujeita à conclusão com sucesso da demanda; devolução imediata caso o problema não seja resolvido).
+                    </div>
+                    <button type="button" class="remote-fee-link" onclick="irParaAbaIndex(4)">
+                        Ver opções de pagamento e termos completos →
+                    </button>
+                </div>
+
+                <form class="form-stack" onsubmit="enviarChamadoWpp(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="chamadoNome">Nome / Empresa</label>
+                        <input type="text" id="chamadoNome" class="input-control" required placeholder="Ex: João Silva">
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="chamadoTel">WhatsApp de Contato</label>
+                            <input type="tel" id="chamadoTel" class="input-control" required placeholder="(21) 99504-2184">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="chamadoAnydesk">ID AnyDesk (Opcional)</label>
+                            <input type="text" id="chamadoAnydesk" class="input-control" placeholder="Ex: 123 456 789">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="chamadoTipo">Tipo de Atendimento (Incidente ou Solicitação)</label>
+                            <select id="chamadoTipo" class="input-control" required>
+                                <optgroup label="🔴 INCIDENTES (Falhas e Erros)">
+                                    <option value="[Incidente] Acesso Remoto Urgente (AnyDesk)">Acesso Remoto Urgente (AnyDesk)</option>
+                                    <option value="[Incidente] Computador não liga / Tela azul / Travando">Computador não liga / Tela azul / Travando</option>
+                                    <option value="[Incidente] Lentidão extrema no sistema ou navegador">Lentidão extrema no sistema ou navegador</option>
+                                    <option value="[Incidente] Sem acesso à Internet / Wi-Fi / Rede">Sem acesso à Internet / Wi-Fi / Rede</option>
+                                    <option value="[Incidente] Falha em VPN ou Acesso Externo">Falha em VPN ou Acesso Externo</option>
+                                    <option value="[Incidente] Impressora ou Scanner não imprime / Offline">Impressora ou Scanner não imprime / Offline</option>
+                                    <option value="[Incidente] Erro no E-mail (Outlook / Webmail)">Erro no E-mail (Outlook / Webmail)</option>
+                                    <option value="[Incidente] Erro em Pacote Office (Word, Excel, Teams)">Erro em Pacote Office (Word, Excel, Teams)</option>
+                                    <option value="[Incidente] Erro em Sistema Interno / ERP / Certificado Digital">Erro em Sistema Interno / ERP / Certificado Digital</option>
+                                    <option value="[Incidente] Suspeita de Vírus / Phishing / Tela suspeita">Suspeita de Vírus / Phishing / Tela suspeita</option>
+                                    <option value="[Incidente] Falha em Periféricos (Teclado, Mouse, Monitor, Áudio)">Falha em Periféricos (Teclado, Mouse, Monitor, Áudio)</option>
+                                </optgroup>
+                                <optgroup label="🔵 SOLICITAÇÕES DE SERVIÇO (Pedidos e Ajustes)">
+                                    <option value="[Solicitação] Instalação ou Atualização de Software">Instalação ou Atualização de Software</option>
+                                    <option value="[Solicitação] Reset de Senha / Desbloqueio de Conta">Reset de Senha / Desbloqueio de Conta</option>
+                                    <option value="[Solicitação] Criação ou Alteração de E-mail / Usuário">Criação ou Alteração de E-mail / Usuário</option>
+                                    <option value="[Solicitação] Liberação de Acesso a Pastas / Rede / Sistemas">Liberação de Acesso a Pastas / Rede / Sistemas</option>
+                                    <option value="[Solicitação] Configuração de Impressora ou Scanner">Configuração de Impressora ou Scanner</option>
+                                    <option value="[Solicitação] Configuração de E-mail no Celular (iOS / Android)">Configuração de E-mail no Celular (iOS / Android)</option>
+                                    <option value="[Solicitação] Backup / Restauração de Arquivos">Backup / Restauração de Arquivos</option>
+                                    <option value="[Solicitação] Formatação / Imagem Windows Otimizada">Formatação / Imagem Windows Otimizada</option>
+                                    <option value="[Solicitação] Manutenção Preventiva / Limpeza / Upgrade">Manutenção Preventiva / Limpeza / Upgrade</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="chamadoUrgencia">Nível de Urgência / Impacto</label>
+                            <select id="chamadoUrgencia" class="input-control" required>
+                                <option value="🟢 Baixa — Dúvida, ajuste simples ou sem impacto imediato">🟢 Baixa — Sem impacto imediato</option>
+                                <option value="🟡 Média — Falha parcial, consigo continuar trabalhando" selected>🟡 Média — Impacto parcial na rotina</option>
+                                <option value="🟠 Alta — Serviço essencial lento ou indisponível">🟠 Alta — Serviço essencial afetado</option>
+                                <option value="🔴 Crítica — Trabalho totalmente parado / Urgente">🔴 Crítica — Trabalho totalmente parado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="chamadoDesc">Descrição do Problema ou Solicitação</label>
+                        <textarea id="chamadoDesc" rows="3" class="input-control" required placeholder="Descreva o que está acontecendo ou o que precisa..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="chamadoAnexo">Anexar Foto / Print da Tela (Opcional)</label>
+                        <div class="file-upload-box">
+                            <div class="file-upload-header">
+                                <label for="chamadoAnexo" class="file-upload-btn">
+                                    📎 Escolher Imagem / Print
+                                </label>
+                                <span id="fileStatusText" class="file-upload-status">Nenhum arquivo selecionado</span>
+                            </div>
+                            <input type="file" id="chamadoAnexo" accept="image/*" style="display: none;" onchange="processarAnexo(this)">
+
+                            <div id="filePreviewBox" class="file-preview-container">
+                                <img id="filePreviewImg" class="file-preview-thumb" src="" alt="Pré-visualização do print">
+                                <div class="file-preview-info">
+                                    <div id="filePreviewName" style="font-weight: 600;"></div>
+                                    <div id="filePreviewSize" style="opacity: 0.8;"></div>
+                                </div>
+                                <button type="button" class="btn-remove-file" onclick="removerAnexo()">✕ Remover</button>
+                            </div>
+
+                            <div class="file-hint">
+                                💡 Em celulares compatíveis, a imagem será anexada diretamente; no computador, o chamado abrirá no WhatsApp pronto para você colar (Ctrl + V) ou enviar o print.
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-block btn-blue">🚀 Enviar Chamado via WhatsApp</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ABA 3: AGENDA -->
+        <section id="tab-agenda" class="tab-pane">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">📅 Agenda de Atendimento &amp; Agendamentos</h2>
+                    <p class="panel-subtitle">Segunda a Sexta: 18:30 às 22:00 | Sábados e Domingos: 09:00 às 18:00</p>
+                </div>
+                <form class="form-stack" onsubmit="enviarAgendamentoWpp(event)">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="agendaNome">Nome / Empresa</label>
+                            <input type="text" id="agendaNome" class="input-control" required placeholder="Ex: Maria Souza">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="agendaData">Data Desejada</label>
+                            <input type="date" id="agendaData" class="input-control" required>
+                        </div>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="agendaHora">Horário</label>
+                            <select id="agendaHora" class="input-control" required>
+                                <option value="" disabled selected>Selecione o horário</option>
+                                <option value="09:00">09:00 (Sáb/Dom)</option>
+                                <option value="10:30">10:30 (Sáb/Dom)</option>
+                                <option value="14:00">14:00 (Sáb/Dom)</option>
+                                <option value="16:00">16:00 (Sáb/Dom)</option>
+                                <option value="18:30">18:30 (Seg a Sex)</option>
+                                <option value="19:30">19:30 (Seg a Sex)</option>
+                                <option value="20:30">20:30 (Seg a Sex)</option>
+                                <option value="21:00">21:00 (Seg a Sex)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="agendaModalidade">Modalidade</label>
+                            <select id="agendaModalidade" class="input-control">
+                                <option value="Suporte Remoto (AnyDesk)">Suporte Remoto (AnyDesk)</option>
+                                <option value="Visita Presencial (São Gonçalo / Niterói)">Visita Presencial (São Gonçalo / Niterói)</option>
+                                <option value="Formatação / Imagem Windows">Formatação / Imagem Windows</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-block btn-amber">📅 Solicitar Agendamento via WhatsApp</button>
+                </form>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">⚡ Atendimento Imediato &amp; Sessão Remota</h2>
+                    <p class="panel-subtitle">Precisa de ajuda agora? Use os canais rápidos abaixo:</p>
+                </div>
+                <div class="action-stack">
+                    <a href="anydesk:" onclick="abrirAnyDesk(event)" class="btn-block btn-red">
+                        🖥️ Iniciar Sessão Remota (AnyDesk)
+                    </a>
+                    <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20preciso%20de%20suporte%20imediato!" target="_blank" rel="noopener" class="btn-block btn-green">
+                        💬 Suporte Imediato via WhatsApp (21) 99504-2184
+                    </a>
+                    <a href="mailto:fabio.goncalves@outlook.com?subject=Suporte%20TI%20-%20FABIODMG" class="btn-block btn-blue">
+                        ✉️ E-mail: fabio.goncalves@outlook.com
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 4: REMOTO -->
+        <section id="tab-remoto" class="tab-pane">
+            <div class="panel-card">
+                <div id="deviceDetectedBadge" class="device-pill">Dispositivo detectado: Computador (PC / Mac)</div>
+                <div class="panel-header">
+                    <h2 class="panel-title">Onde você precisa de suporte?</h2>
+                </div>
+                <div class="device-selector-grid" role="group" aria-label="Selecionar dispositivo para suporte">
+                    <button type="button" id="btnDevPC" class="device-btn active" onclick="selecionarDispositivo('PC / Mac', this)">
+                        💻 PC / Mac
+                    </button>
+                    <button type="button" id="btnDevAndroid" class="device-btn" onclick="selecionarDispositivo('Android', this)">
+                        🤖 Android
+                    </button>
+                    <button type="button" id="btnDevIOS" class="device-btn" onclick="selecionarDispositivo('iPhone / iPad', this)">
+                        🍎 iPhone / iPad
+                    </button>
+                </div>
+
+                <div class="anydesk-card-box">
+                    <div>
+                        <div class="anydesk-card-title">Suporte Remoto via AnyDesk</div>
+                        <p class="panel-subtitle" style="margin-top: 0.25rem;">Informe o número exibido em <strong>"Este posto de trabalho"</strong> no seu AnyDesk:</p>
+                    </div>
+
+                    <div id="anydeskDigitsDisplay" class="anydesk-digits-display">--- --- ---</div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="remotoAnydeskInput">Endereço AnyDesk (9 ou 10 dígitos):</label>
+                        <input type="text" id="remotoAnydeskInput" class="input-control" inputmode="numeric" maxlength="14" placeholder="Ex: 482 910 374" oninput="atualizarVisorAnyDesk(this)">
+                    </div>
+
+                    <div class="payment-guarantee-box" role="note">
+                        <strong>🛡️ Garantia de Pagamento (R$ 50,00):</strong> A taxa antecipada de <strong>R$ 50,00</strong> só se aplica mediante sua aprovação do acesso remoto e conclusão com sucesso da solicitação. Caso a demanda não seja realizada, a <strong>devolução é imediata</strong>.
+                    </div>
+
+                    <label class="auth-consent-box" for="remotoAutorizacaoCheck">
+                        <input type="checkbox" id="remotoAutorizacaoCheck">
+                        <span class="auth-consent-text">
+                            Autorizo o técnico responsável (<strong>FABIODMG $UPORT&amp;</strong>) a realizar acesso remoto temporário neste dispositivo e declaro ciência da taxa antecipada de <strong>R$ 50,00</strong> (com devolução imediata caso a demanda não seja concluída com sucesso).
+                        </span>
+                    </label>
+
+                    <div class="action-stack">
+                        <button type="button" class="btn-block btn-green" onclick="enviarAcessoRemotoWpp()">
+                            Enviar ID AnyDesk no WhatsApp
+                        </button>
+                        <button type="button" class="btn-block btn-blue" onclick="irParaAbaIndex(4)">
+                            Ir para Opções de Pagamento (R$ 50,00)
+                        </button>
+                        <button type="button" class="btn-block btn-orange" onclick="enviarAcessoRemotoEmail()">
+                            Enviar ID AnyDesk por E-mail
+                        </button>
+                        <a href="anydesk:" onclick="abrirAnyDesk(event)" class="btn-block btn-dark-outline">
+                            Abrir Aplicativo AnyDesk
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PASSO A PASSO DINÂMICO -->
+                <div class="panel-card" style="background-color: #081B33; border-color: rgba(25, 195, 251, 0.25);">
+                    <div class="panel-header">
+                        <h3 id="remotoStepsTitle" class="panel-title">Passo a passo no Computador (Windows / Mac)</h3>
+                    </div>
+                    <ol id="remotoStepsList" style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.84rem; color: #d6e4f2; line-height: 1.5;">
+                        <li>Abra o <strong>AnyDesk</strong> no seu computador.</li>
+                        <li>Digite os 9 ou 10 números em vermelho acima e marque a autorização.</li>
+                        <li>Clique em <strong>Aceitar</strong> quando o pedido de conexão aparecer.</li>
+                    </ol>
+                    <a id="btnBaixarAnydesk" href="https://anydesk.com/pt/downloads" target="_blank" rel="noopener" class="remote-fee-link" style="margin-top: 0.2rem;">
+                        ⬇️ Não tem o AnyDesk? Clique aqui para baixar
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 5: PAGAMENTO -->
+        <section id="tab-pagamento" class="tab-pane">
+            <div class="pay-guarantee-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">💳 Pagamento &amp; Garantia de Atendimento</h2>
+                    <p class="panel-subtitle">Transparência total antes de iniciar a sessão de suporte remoto:</p>
+                </div>
+
+                <div class="pay-fee-banner">
+                    <span class="pay-fee-banner-label">Taxa Antecipada de Suporte Remoto</span>
+                    <span class="pay-fee-banner-value">R$ 50,00</span>
+                </div>
+
+                <div class="pay-info-box">
+                    ✅ <strong>Condição de Cobrança:</strong> Será cobrada uma taxa antecipada de pagamento no valor de <strong>R$ 50,00</strong> somente após o acesso remoto ser <strong>aceito e aprovado por você (usuário)</strong>, vinculada à realização da demanda com sucesso.
+                </div>
+
+                <div class="pay-info-box">
+                    🔄 <strong>Reembolso Garantido e Imediato:</strong> Caso a demanda solicitada por você <strong>não seja realizada com sucesso</strong>, a <strong>devolução integral do pagamento (R$ 50,00) será imediata</strong>, sem burocracia.
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">Escolha a Forma de Pagamento</h2>
+                    <p class="panel-subtitle">Selecione como deseja efetuar o pagamento antecipado de <strong>R$ 50,00</strong>:</p>
+                </div>
+
+                <div class="pay-methods-grid" role="group" aria-label="Formas de pagamento">
+                    <button type="button" id="payOptPix" class="pay-method-btn active" onclick="selecionarFormaPagamento('PIX Instantâneo', this)">
+                        <span class="pay-method-title">⚡ PIX Instantâneo</span>
+                        <span class="pay-method-sub">Liberação na hora</span>
+                    </button>
+
+                    <button type="button" id="payOptCredito" class="pay-method-btn" onclick="selecionarFormaPagamento('Cartão de Crédito', this)">
+                        <span class="pay-method-title">💳 Cartão de Crédito</span>
+                        <span class="pay-method-sub">Solicitar link seguro</span>
+                    </button>
+
+                    <button type="button" id="payOptDebito" class="pay-method-btn" onclick="selecionarFormaPagamento('Cartão de Débito', this)">
+                        <span class="pay-method-title">🏧 Cartão de Débito</span>
+                        <span class="pay-method-sub">Solicitar link seguro</span>
+                    </button>
+
+                    <button type="button" id="payOptTransf" class="pay-method-btn" onclick="selecionarFormaPagamento('Transferência', this)">
+                        <span class="pay-method-title">🏦 Transferência</span>
+                        <span class="pay-method-sub">Dados bancários no WhatsApp</span>
+                    </button>
+                </div>
+
+                <div id="payDetailPix" class="pay-detail-panel">
+                    <div class="pay-detail-label">QR Code PIX &amp; Chave (Celular / WhatsApp):</div>
+
+                    <div class="pix-qr-wrapper">
+                        <div class="pix-qr-frame">
+                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAIAAABC8jL9AAALa0lEQVR4nO3d0XLjOA4F0PHW/v8vZ1+2prqixJIogOR1n/Nsy7LsG7nRIPj6+vr6B8j0n9UnAIwTYAgmwBBMgCGYAEMwAYZgAgzBBBiCCTAEE2AIJsAQTIAhmABDMAGGYAIMwQQYggkwBBNgCCbAEOy/T578er2qzuOW4xyv0zOZ85TjswYu0ZUpZU1X/u6AtONpXLlop5eoY07b2KnO8eT9ugNDMAGGYAIMwQQYggkwBHtUhT6aUz8scXqqc1534FVKar9jSq7Jt4MsrLqf2v/77A4MwQQYggkwBBNgCCbAEKy4Cn3U1AzccZCByu3xKafvt6TsfOUBf5786/W6++5Oj/njY0qu4fEpA+3THYXrVV/mN9yBIZgAQzABhmACDMHai1irnPbrdRSTSlS9yt3jNL27502dq/ooI3xIgJ83GJ8ec6GSGmzH2yn5szhwYmPvZZ8PtJCf0BBMgCGYAEMwAYZgH1LEmlOonDMztak9s6S8VDKL9+6C/rES3UeWrI7cgSGYAEMwAYZgAgzBBBiCtVeh5xQDTwuV0xaaP+9ALjmxsZcecLeGvG3H9RUbVrbdgSGYAEMwAYZgAgzBiotYq9Zed+zZc+UBJbMvrzzg+SL4jlM9Pmag+3KgHXXA2AXZf5bAh/RCH5V8CZ4fpKR9eppvk2jfP+C3x9x6lbGDzBkiG8FPaAgmwBBMgCGYAEOw14bdYSVKlp6fPmVAR7llWivl83EFVyxsL43jDgzBBBiCCTAEE2AIJsAQ7FErZUm1cI45uwf11ULfNznu00hYMmd3zn8QdNS6S3pLb3EHhmACDMEEGIIJMAT7kAX923JBSjZ2GniVgfJSUFH2Xzsu6G+aHfH8VQaOeeXE9lnQ/9y0AQa5F632i+cnNAQTYAgmwBBMgCFY+4L+OdWFjua7OVsHXal8zlngPlBvu6KkuXJOK+WpplfRSgl/KQGGYAIMwQQYggkwBJs9Vra7KPfEklXjJb2WVWNln2+hdsWc2bTf7PN/CrXcgSGYAEMwAYZgAgzBBBiCFVehO4rMTfXDTerDJVesquH8/fDaK2dytM8g4VMlbdt3j/mQOzAEE2AIJsAQTIAhWPHeSKsOssomM1Onif6wBnR8vq9XZeV4x7GyR0vG806bEfv83V35Qty9RF9fXx31/2kTSDqMfSVa+QkNwQQYggkwBBNgCLZ+rOycwatNW6fPWRPf9F6WnPyVZzU95W45ran4X3tYd2AIJsAQTIAhmABDMAGGYMW90Md6Wse66oGDzClsnp7GlaeUlDqPBdUrFeM5F+3uaYw95fQKNJWU359GOXdgCCbAEEyAIZgAQ7Di9cAlu61fOewmOlauloyDXHXFtv2krmhavj96Opc8CvA+65sHan1zhlpMa9seOJNvpn12KX+M/umZNFzLT2gIJsAQTIAhmABDsEcL+qdND5wz6nHJRjgdfaMXPS/jjZ383fbDhZfo7uvO/yDcgSGYAEMwAYZgAgzBBBiCFVehjzbZ072k63NO9+VpL3RTw/npq9w9wm/HWTXxt/wIV3RM8/2TOzAEE2AIJsAQTIAh2PoNvqOXgH/T917eH3mfazjtTDpeKOWYfype0N+kozm2uzzY6koh92Gx98f33tFAvmGDceFBur9UfkJDMAGGYAIMwQQYgrXvjVSyeczdMkZV5eDubjpjLY0DFakrHl75qtO4cti7moqLq7ZT0koJfykBhmACDMEEGIIJMARr39xsWyWnOq37cpM23U1293q9vg+iKOnx7NjcrFv7YoaO8Qsl/zU1x6ot1K7YZCe6DVPxr45T1QsN/J8AQzABhmDtUyk/ScnIxX022l4l6N/AczzJ4PqJHPvYpPRVNSN2zpl0zFo4PZOmUbUDlv859hMaggkwBBNgCCbAEGxBEWvO/uvPqxol28+v2oDniue7Qx2XvF95ledzKksmK3TMSJhfbnQHhmACDMEEGIIJMAQTYAi2oAq9akbswAt90qt01PbHdNRyS/pPgzbH+ldxgJe3hv5mnwbjo20v2qmvr69tz22J+V8zP6EhmABDMAGGYB87lbJjV5sm+1y0u/Y5803OZP5pPArwnH+yz9nJquQgfZ/fny80sGHaVu6e25xJpsenlOj+IPyEhmACDMEEGIIJMAQTYAj2aC50zRn0VG6fFyFLnrJqNMQ0c+arnB5zn0Gz70/jxzN5kkF3YAgmwBBMgCGYAEOwR62U02o2f5Ufyy0fc9FKiklXDrJPna9VxuZmHUveS2YLD5jWg33aPj2nPlxiTkl54Gu2vNbtJzQEE2AIJsAQLGAq5fEpA3sUXXnAkkLRxasx5wp8M2fh7tojpyte0H/6mFUtjSWiS8ElNbk5S95L/rJs8ge6m5/QEEyAIZgAQzABhmACDMEeLegv6YUeqBY2dbR9UpVyzhUo+eyuKBmccPqU0yNs2OrvDgzBBBiCCTAEE2AIFrC52bTV2yW1sec1jLHFveWqXmXOCv7nDfYLn/LkO7N+c7OBsw+aKrqP+ZvHD+v47ErK1BteMT+hIZgAQzABhmACDMGKq9Al/+7vaE8rGWFxxd3SyLSd46/U+eYMnVzSKvt6nXcNb1I8u8UdGIIJMAQTYAgmwBBMgCHYowX9Pxxuv16z38xZnF0yz2CsKrtkqnNJtb+p7fH5sIENt8tyB4ZgAgzBBBiCCTAE+3uLWAM6dsSepmle5JJXKbHPct9lC/qv6Gj9bRpNuq2OoaoDr3LxMRNsNdHh/bAUvdDArwQYggkwBBNgCFa8N9JRR+V2Tt/cgJI3O20DnjnL9+f0J84pfF45bMdT3nAHhmACDMEEGIIJMAQTYAjW3gs9bf366WFzTetYPN1CbeDTPDWtPnz3CAOa3ssb7sAQTIAhmABDMAGGYI/WA1/5J/ucDYdKnjJhBuWPjyk/ja3MqcBtsgXXfAs2N0u8TJsbu6TPo9X0UXbUuufM35g/5cNPaAgmwBBMgCGYAEOwBWNlO4q9V2yyOHtOt9388YjXzfkCrBqg2VGBe8MdGIIJMAQTYAgmwBBMgCHY7AX9YweZcMwrL9RRY9+njt20bVVQh/nzCzt/SLA7MAQTYAgmwBBMgCGYAEOwyir0/JmarUq6Z6uG5r6/Sk2Nvh2F64Ul9I5X6ZiafIs7MAQTYAgmwBBMgCFY+1jZ56Ztgt7xdjom765aiD9m1VzhTV6l+8yLx8pesW3Z+WhCW3L02N2SP4v7jApJ5Cc0BBNgCCbAEEyAIVjxgv5VOrYy22d4bfkRrhxnWmPsqubKklOdPET2yB0YggkwBBNgCCbAEEyAIVhAL/TRlcrekiXgr9frbvFz4ClXNHWDdyzx717yfl3HiN/u7f7cgSGYAEMwAYZgAgzBFqwHXqKp3jZw2LGnbNLx2rH31bTuy49UHOCO79k+n1ZJvXTO21kV+E3e/vFMmqrBy9+vn9AQTIAhmABDMAGGYI/KmyVbpx+V7Ddz+pS7R7hy2KYJuEsKPwNbNP34rDkbDp0es8m0LtffuANDMAGGYAIMwQQYggkwBNML/auSbsSmcujzSbRXHlZSD39edK0qyw80V56eyTfz237dgSGYAEMwAYZgAgzB/pYi1oCtmhzf22dcQclhN7mqRxvuxv4hAe4Ydzptd6857k4jqHr7HWksaYYfGM/QMYr4IT+hIZgAQzABhmACDMHaF/Q/N63017Qc//QpTe6uzm96Lx172Dcd5PSYmzTG/skdGIIJMAQTYAgmwBBMgCFYcSvlqi7WoHr4WGl3oMnxecvxwPuds31USRfknP8v6C5luwNDMAGGYAIMwQQYggkwBHvUCw2s5Q4MwQQYggkwBBNgCCbAEEyAIZgAQzABhmACDMEEGIIJMAQTYAgmwBBMgCGYAEMwAYZgAgzBBBiCCTAE+x/0K/DLHfeE6QAAAABJRU5ErkJggg==" alt="QR Code PIX R$ 50,00 - FABIODMG $UPORT&amp;">
+                        </div>
+                        <div class="pix-qr-caption">📱 Aponte a câmera do app do seu banco (R$ 50,00)</div>
+                    </div>
+
+                    <div class="pay-detail-key">21995042184</div>
+                    <div class="pay-detail-owner">
+                        Favorecido: <strong>Fábio de Magalhães Gonçalves (FABIODMG $UPORT&amp;)</strong> • Valor: <strong>R$ 50,00</strong>
+                    </div>
+
+                    <div class="action-stack">
+                        <button type="button" class="btn-copy-dark" onclick="copiarChavePix('21995042184', 'Celular / WhatsApp', this)">
+                            📋 Copiar Chave PIX (21995042184)
+                        </button>
+                        <button type="button" class="btn-copy-dark" onclick="copiarPixCopiaECola(this)">
+                            💠 Copiar Código PIX Copia e Cola (R$ 50,00)
+                        </button>
+                    </div>
+                </div>
+
+                <div id="payDetailOutro" class="pay-detail-panel" style="display: none;">
+                    <div id="payOutroTitulo" class="pay-detail-label">Cartão de Crédito — Valor: R$ 50,00</div>
+                    <div id="payOutroDesc" class="pay-detail-owner" style="text-align: left;">
+                        Clique no botão abaixo para abrir ou solicitar o <strong>link de pagamento seguro por cartão</strong> no valor de <strong>R$ 50,00</strong>.
+                    </div>
+                    <div id="payCardLinkContainer" class="card-link-box">
+                        <div class="form-group" style="margin-bottom: 0.25rem;">
+                            <label class="form-label" for="customCardLinkInput">🔗 Link Próprio de Checkout / Maquininha Online (Opcional):</label>
+                            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                                <input type="url" id="customCardLinkInput" class="input-control" style="flex: 1; min-width: 200px; font-size: 0.85rem;" placeholder="Cole aqui seu link (ex: https://link.mercadopago.com.br/...)" oninput="salvarLinkCartaoProprio(this.value)">
+                                <button type="button" class="btn-proto-sm btn-proto-copy" style="min-height: 44px; padding: 0 0.85rem;" onclick="limparLinkCartaoProprio()">Limpar</button>
+                            </div>
+                            <span id="cardLinkStatusHint" class="file-hint">Usando solicitação via WhatsApp por padrão. Cole acima seu link próprio (Mercado Pago, InfinitePay, PagBank, SumUp, etc.) para ativá-lo automaticamente.</span>
+                        </div>
+                        <a id="btnAbrirLinkCartao" href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20gostaria%20do%20link%20seguro%20de%20pagamento%20no%20cart%C3%A3o%20no%20valor%20de%20R%24%2050%2C00%20para%20o%20Suporte%20Remoto." target="_blank" rel="noopener" class="btn-block btn-blue">
+                            🔗 Acessar / Solicitar Link de Pagamento no Cartão (R$ 50,00)
+                        </a>
+                        <button type="button" class="btn-copy-dark" onclick="copiarLinkCartao(this)">
+                            📋 Copiar Link de Pagamento (Cartão)
+                        </button>
+                    </div>
+                </div>
+
+                <label class="pay-consent-box" for="payConcordanciaCheck">
+                    <input type="checkbox" id="payConcordanciaCheck">
+                    <span class="pay-consent-text">
+                        <strong>Concordo com o pagamento antecipado de R$ 50,00 mediante aceitação/aprovação do acesso remoto e conclusão com sucesso da demanda, ciente de que, caso a demanda não seja realizada, terei devolução imediata do valor pago.</strong>
+                    </span>
+                </label>
+
+                <div class="action-stack">
+                    <button type="button" class="btn-block btn-green" onclick="confirmarPagamentoWpp()">
+                        Confirmar Opção e Enviar Comprovante no WhatsApp
+                    </button>
+                    <button type="button" class="btn-block btn-orange" onclick="confirmarPagamentoEmail()">
+                        Confirmar Opção de Pagamento por E-mail
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 6: CONTATO / APP -->
+        <section id="tab-mais" class="tab-pane">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">📞 Canais Diretos &amp; Salvar Contato</h2>
+                    <p class="panel-subtitle">Adicione o cartão de contato oficial de <strong>FABIODMG $UPORT&amp;</strong> na agenda do seu celular ou fale diretamente:</p>
+                </div>
+                <div class="install-instructions">
+                    <div><strong>Responsável Técnico:</strong> Fábio de Magalhães Gonçalves (Analista de Suporte de TI)</div>
+                    <div><strong>Área de Atendimento:</strong> Remoto (Todo o Brasil via AnyDesk) • Presencial (São Gonçalo &amp; Niterói - RJ)</div>
+                    <div><strong>Horário:</strong> Seg a Sex: 18:30 às 22:00 | Sáb e Dom: 09:00 às 18:00</div>
+                </div>
+                <div class="action-stack">
+                    <button type="button" class="btn-block btn-amber" onclick="baixarVCard()">
+                        💾 Salvar Contato na Agenda (.vcf)
+                    </button>
+                    <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20vim%20pelo%20App%20FABIODMG%20%24UPORT%26!" target="_blank" rel="noopener" class="btn-block btn-green">
+                        💬 WhatsApp: (21) 99504-2184
+                    </a>
+                    <a href="tel:+5521995042184" class="btn-block btn-dark-outline">
+                        📱 Ligar Agora: (21) 99504-2184
+                    </a>
+                    <a href="mailto:fabio.goncalves@outlook.com?subject=Contato%20Suporte%20TI%20-%20FABIODMG" class="btn-block btn-blue">
+                        ✉️ E-mail: fabio.goncalves@outlook.com
+                    </a>
+                    <button type="button" class="btn-block btn-dark-outline" onclick="compartilharApp()">
+                        🔗 Compartilhar Link do App de Suporte
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">📲 Instalar Atalho na Tela Inicial (Web App)</h2>
+                    <p class="panel-subtitle">Tenha o ícone exclusivo da <strong>FABIODMG $UPORT&amp;</strong> direto na tela inicial do seu celular:</p>
+                </div>
+                <div class="install-instructions">
+                    <div><strong>Android (Chrome):</strong> Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito &gt; <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</div>
+                    <div><strong>iPhone / iPad (Safari):</strong> Toque no botão <strong>Compartilhar (⍐)</strong> na barra inferior &gt; <strong>Adicionar à Tela de Início</strong>.</div>
+                </div>
+                <button type="button" class="btn-block btn-blue" onclick="instalarPWA()">Instalar Aplicativo Agora</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        &copy; 2026 FABIODMG $UPORT&amp; — Central de Suporte Técnico • São Gonçalo &amp; Niterói
+    </footer>
+</div>
+
+<script>
+    let deferredPrompt = null;
+    let arquivoAnexado = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+    });
+
+    function instalarPWA() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(() => {
+                deferredPrompt = null;
+            });
+        } else {
+            alert("Para instalar o App:\n\n• No Android/Chrome: Toque nos 3 pontinhos (⋮) > 'Instalar aplicativo'.\n• No iPhone/Safari: Toque em 'Compartilhar' (⍐) > 'Adicionar à Tela de Início'.");
+        }
+    }
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js?v=20261211r12').then((reg) => {
+                reg.update();
+            }).catch(() => {});
+        });
+    }
+
+    function aplicarTemaSalvo() {
+        const temaSalvo = localStorage.getItem('fabiodmg_tema');
+        const btn = document.getElementById('themeBtn');
+        if (temaSalvo === 'claro') {
+            document.body.classList.add('light-theme');
+            if (btn) btn.textContent = '🌙';
+        } else {
+            document.body.classList.remove('light-theme');
+            if (btn) btn.textContent = '☀️';
+        }
+    }
+
+    function alternarTema() {
+        const isClaro = document.body.classList.toggle('light-theme');
+        const btn = document.getElementById('themeBtn');
+        if (btn) {
+            btn.textContent = isClaro ? '🌙' : '☀️';
+        }
+        localStorage.setItem('fabiodmg_tema', isClaro ? 'claro' : 'escuro');
+    }
+
+    let dispositivoSelecionado = 'PC / Mac';
+
+    function detectarDispositivoInicial() {
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+        if (/android/i.test(ua)) {
+            selecionarDispositivo('Android', document.getElementById('btnDevAndroid'), true);
+        } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+            selecionarDispositivo('iPhone / iPad', document.getElementById('btnDevIOS'), true);
+        } else {
+            selecionarDispositivo('PC / Mac', document.getElementById('btnDevPC'), true);
+        }
+    }
+
+    function selecionarDispositivo(nomeDispositivo, btn, isAuto = false) {
+        dispositivoSelecionado = nomeDispositivo;
+        document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+
+        const badge = document.getElementById('deviceDetectedBadge');
+        if (badge) {
+            const labelTipo = nomeDispositivo === 'PC / Mac' ? 'Computador (PC / Mac)' : nomeDispositivo;
+            badge.textContent = isAuto
+                ? `Dispositivo detectado: ${labelTipo}`
+                : `Dispositivo selecionado: ${labelTipo}`;
+        }
+
+        const btnBaixar = document.getElementById('btnBaixarAnydesk');
+        const stepsTitle = document.getElementById('remotoStepsTitle');
+        const stepsList = document.getElementById('remotoStepsList');
+
+        if (nomeDispositivo === 'Android') {
+            if (btnBaixar) btnBaixar.href = 'https://play.google.com/store/apps/details?id=com.anydesk.anydeskandroid';
+            if (stepsTitle) stepsTitle.textContent = 'Passo a passo no Celular / Tablet Android';
+            if (stepsList) {
+                stepsList.innerHTML = `
+                    <li>Abra o app <strong>AnyDesk</strong> (e o plugin de controle, se solicitado).</li>
+                    <li>Digite os 9 ou 10 números em vermelho acima e marque a autorização.</li>
+                    <li>Toque em <strong>Aceitar</strong> e ative a permissão de acessibilidade quando solicitado.</li>
+                `;
+            }
+        } else if (nomeDispositivo === 'iPhone / iPad') {
+            if (btnBaixar) btnBaixar.href = 'https://apps.apple.com/br/app/anydesk-remote-desktop/id1176131273';
+            if (stepsTitle) stepsTitle.textContent = 'Passo a passo no iPhone / iPad (iOS)';
+            if (stepsList) {
+                stepsList.innerHTML = `
+                    <li>Abra o aplicativo <strong>AnyDesk</strong> no seu iPhone ou iPad.</li>
+                    <li>Digite os 9 ou 10 números em vermelho acima e marque a autorização.</li>
+                    <li>Toque em <strong>Aceitar</strong> e inicie a transmissão de tela para suporte visual.</li>
+                `;
+            }
+        } else {
+            if (btnBaixar) btnBaixar.href = 'https://anydesk.com/pt/downloads';
+            if (stepsTitle) stepsTitle.textContent = 'Passo a passo no Computador (Windows / Mac)';
+            if (stepsList) {
+                stepsList.innerHTML = `
+                    <li>Abra o <strong>AnyDesk</strong> no seu computador.</li>
+                    <li>Digite os 9 ou 10 números em vermelho acima e marque a autorização.</li>
+                    <li>Clique em <strong>Aceitar</strong> quando o pedido de conexão aparecer.</li>
+                `;
+            }
+        }
+    }
+
+    function enviarAcessoRemotoEmail() {
+        const input = document.getElementById('remotoAnydeskInput');
+        const check = document.getElementById('remotoAutorizacaoCheck');
+        const codigo = input ? input.value.trim() : '';
+        const apenasNumeros = codigo.replace(/\D/g, '');
+
+        if (apenasNumeros.length < 9) {
+            alert('Por favor, informe o endereço AnyDesk completo (9 ou 10 dígitos) exibido em "Este posto de trabalho".');
+            if (input) input.focus();
+            return;
+        }
+
+        if (!check || !check.checked) {
+            alert('Por favor, marque a caixa de autorização de acesso remoto e ciência da taxa antecipada de R$ 50,00.');
+            if (check) check.focus();
+            return;
+        }
+
+        const assunto = encodeURIComponent(`Solicitação de Acesso Remoto AnyDesk (${codigo}) - FABIODMG $UPORT&`);
+        const corpo = encodeURIComponent(
+            `Olá Fábio,\n\n` +
+            `Solicito conexão de suporte remoto com os dados abaixo:\n` +
+            `- Dispositivo: ${dispositivoSelecionado}\n` +
+            `- Endereço AnyDesk: ${codigo}\n` +
+            `- Autorização e Ciência: Autorizo o acesso remoto temporário neste dispositivo e declaro ciência da taxa antecipada de R$ 50,00 (com devolução imediata caso a demanda não seja concluída com sucesso).\n\n` +
+            `Atenciosamente,`
+        );
+
+        window.location.href = `mailto:fabio.goncalves@outlook.com?subject=${assunto}&body=${corpo}`;
+    }
+
+    function atualizarVisorAnyDesk(input) {
+        const digits = input.value.replace(/\D/g, '').slice(0, 10);
+        let formatado = digits;
+        if (digits.length > 3 && digits.length <= 6) {
+            formatado = `${digits.slice(0, 3)} ${digits.slice(3)}`;
+        } else if (digits.length > 6 && digits.length <= 9) {
+            formatado = `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
+        } else if (digits.length === 10) {
+            formatado = `${digits.slice(0, 1)} ${digits.slice(1, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
+        }
+        input.value = formatado;
+
+        const visor = document.getElementById('anydeskDigitsDisplay');
+        if (visor) {
+            visor.textContent = formatado ? formatado : '--- --- ---';
+        }
+    }
+
+    function enviarAcessoRemotoWpp() {
+        const input = document.getElementById('remotoAnydeskInput');
+        const check = document.getElementById('remotoAutorizacaoCheck');
+        const codigo = input ? input.value.trim() : '';
+        const apenasNumeros = codigo.replace(/\D/g, '');
+
+        if (apenasNumeros.length < 9) {
+            alert('Por favor, informe o endereço AnyDesk completo (9 ou 10 dígitos) exibido em "Este posto de trabalho".');
+            if (input) input.focus();
+            return;
+        }
+
+        if (!check || !check.checked) {
+            alert('Por favor, marque a caixa de autorização de acesso remoto e ciência da taxa antecipada de R$ 50,00.');
+            if (check) check.focus();
+            return;
+        }
+
+        const msg = encodeURIComponent(
+            `*SOLICITAÇÃO DE ACESSO REMOTO - FABIODMG $UPORT&*\n` +
+            `*Dispositivo:* ${dispositivoSelecionado}\n` +
+            `*Endereço AnyDesk:* ${codigo}\n` +
+            `*Autorização e Ciência:* Autorizo o acesso remoto temporário neste dispositivo e declaro ciência da taxa antecipada de R$ 50,00 (com devolução imediata caso a demanda não seja concluída com sucesso).`
+        );
+
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        aplicarTemaSalvo();
+        atualizarBotaoLinkCartao('Cartão de Crédito');
+        detectarDispositivoInicial();
+        const hoje = new Date().toISOString().split('T')[0];
+        const campoData = document.getElementById('agendaData');
+        if (campoData) {
+            campoData.min = hoje;
+        }
+        const hashMap = {
+            '#inicio': 0,
+            '#chamado': 1,
+            '#agenda': 2,
+            '#remoto': 3,
+            '#pagamento': 4,
+            '#contato': 5,
+            '#mais': 5
+        };
+        if (window.location.hash && hashMap[window.location.hash] !== undefined) {
+            irParaAbaIndex(hashMap[window.location.hash]);
+        }
+    });
+
+    function selecionarAba(tabId, btn) {
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        if (btn) btn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function irParaAbaIndex(idx) {
+        const tabs = document.querySelectorAll('.nav-tab');
+        if (tabs[idx]) {
+            tabs[idx].click();
+        }
+    }
+
+    function alternarStatus() {
+        const badge = document.getElementById('statusToggle');
+        const text = document.getElementById('statusText');
+        if (badge.classList.contains('offline')) {
+            badge.classList.remove('offline');
+            text.textContent = 'Online';
+        } else {
+            badge.classList.add('offline');
+            text.textContent = 'Em Atendimento';
+        }
+    }
+
+    function abrirAnyDesk(e) {
+        setTimeout(() => {
+            if (confirm("Não possui o AnyDesk instalado? Clique em OK para baixar agora.")) {
+                window.open("https://anydesk.com/pt/downloads", "_blank");
+            }
+        }, 1500);
+    }
+
+    function processarAnexo(input) {
+        const file = input.files && input.files[0];
+        const statusText = document.getElementById('fileStatusText');
+        const previewBox = document.getElementById('filePreviewBox');
+        const previewImg = document.getElementById('filePreviewImg');
+        const previewName = document.getElementById('filePreviewName');
+        const previewSize = document.getElementById('filePreviewSize');
+
+        if (!file) {
+            removerAnexo();
+            return;
+        }
+
+        arquivoAnexado = file;
+        const tamanhoKb = Math.max(1, Math.round(file.size / 1024));
+        const tamanhoFmt = tamanhoKb >= 1024
+            ? `${(tamanhoKb / 1024).toFixed(1)} MB`
+            : `${tamanhoKb} KB`;
+
+        statusText.textContent = 'Imagem selecionada pronta para envio';
+        previewName.textContent = file.name;
+        previewSize.textContent = `Tamanho: ${tamanhoFmt}`;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            previewImg.src = ev.target.result;
+            previewBox.classList.add('has-file');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function removerAnexo() {
+        arquivoAnexado = null;
+        const input = document.getElementById('chamadoAnexo');
+        const statusText = document.getElementById('fileStatusText');
+        const previewBox = document.getElementById('filePreviewBox');
+        const previewImg = document.getElementById('filePreviewImg');
+
+        if (input) input.value = '';
+        if (statusText) statusText.textContent = 'Nenhum arquivo selecionado';
+        if (previewImg) previewImg.src = '';
+        if (previewBox) previewBox.classList.remove('has-file');
+    }
+
+    function enviarAgendamentoWpp(e) {
+        e.preventDefault();
+        const nome = document.getElementById('agendaNome').value;
+        const dataRaw = document.getElementById('agendaData').value;
+        const hora = document.getElementById('agendaHora').value;
+        const modalidade = document.getElementById('agendaModalidade').value;
+
+        const partes = dataRaw.split('-');
+        const dataBr = partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : dataRaw;
+
+        const msg = encodeURIComponent(
+            `*SOLICITAÇÃO DE AGENDAMENTO - FABIODMG $UPORT&*\n` +
+            `*Cliente:* ${nome}\n` +
+            `*Data:* ${dataBr}\n` +
+            `*Horário:* ${hora}\n` +
+            `*Modalidade:* ${modalidade}`
+        );
+
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
+    }
+
+    async function enviarChamadoWpp(e) {
+        e.preventDefault();
+        const nome = document.getElementById('chamadoNome').value;
+        const tel = document.getElementById('chamadoTel').value;
+        const anydesk = document.getElementById('chamadoAnydesk').value || 'Não informado';
+        const tipo = document.getElementById('chamadoTipo').value;
+        const urgencia = document.getElementById('chamadoUrgencia').value;
+        const desc = document.getElementById('chamadoDesc').value;
+
+        const anexoInfo = arquivoAnexado
+            ? `Sim (${arquivoAnexado.name} — enviarei a imagem na sequência)`
+            : 'Não anexado';
+
+        const protocoloAtual = document.getElementById('protocoloAtivoTexto')
+            ? document.getElementById('protocoloAtivoTexto').textContent.trim()
+            : '#TI-2026-830';
+
+        const textoPuro =
+            `*NOVO CHAMADO - FABIODMG $UPORT&*\n` +
+            `*Protocolo:* ${protocoloAtual}\n` +
+            `*Cliente:* ${nome}\n` +
+            `*WhatsApp:* ${tel}\n` +
+            `*ID AnyDesk:* ${anydesk}\n` +
+            `*Tipo:* ${tipo}\n` +
+            `*Urgência / Impacto:* ${urgencia}\n` +
+            `*Print / Foto:* ${anexoInfo}\n` +
+            `*Descrição:* ${desc}`;
+
+        if (arquivoAnexado && navigator.canShare && navigator.canShare({ files: [arquivoAnexado] })) {
+            try {
+                await navigator.share({
+                    title: 'Novo Chamado - FABIODMG $UPORT&',
+                    text: textoPuro,
+                    files: [arquivoAnexado]
+                });
+                return;
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+        }
+
+        if (arquivoAnexado) {
+            alert("Seu chamado será aberto no WhatsApp agora.\n\nNão se esqueça de anexar a foto/print selecionada diretamente na conversa!");
+        }
+
+        const msg = encodeURIComponent(textoPuro);
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
+    }
+
+    let formaPagamentoSelecionada = 'PIX Instantâneo';
+
+    function selecionarFormaPagamento(forma, btn) {
+        formaPagamentoSelecionada = forma;
+        document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+
+        const panelPix = document.getElementById('payDetailPix');
+        const panelOutro = document.getElementById('payDetailOutro');
+        const outroTitulo = document.getElementById('payOutroTitulo');
+        const outroDesc = document.getElementById('payOutroDesc');
+
+        if (forma === 'PIX Instantâneo') {
+            if (panelPix) panelPix.style.display = 'flex';
+            if (panelOutro) panelOutro.style.display = 'none';
+        } else {
+            if (panelPix) panelPix.style.display = 'none';
+            if (panelOutro) panelOutro.style.display = 'flex';
+            if (outroTitulo) outroTitulo.textContent = `${forma} — Valor: R$ 50,00`;
+            const cardBox = document.getElementById('payCardLinkContainer');
+            if (outroDesc) {
+                if (forma === 'Transferência') {
+                    if (cardBox) cardBox.style.display = 'none';
+                    outroDesc.innerHTML = 'Clique abaixo para receber os <strong>dados bancários</strong> para transferência no valor de <strong>R$ 50,00</strong> (Favorecido: Fábio de Magalhães Gonçalves).';
+                } else {
+                    if (cardBox) cardBox.style.display = 'flex';
+                    atualizarBotaoLinkCartao(forma);
+                    outroDesc.innerHTML = `Use o link direto abaixo ou informe seu link próprio de checkout para pagamento via <strong>${forma}</strong> no valor de <strong>R$ 50,00</strong>.`;
+                }
+            }
+        }
+    }
+
+    function validarConcordanciaPagamento() {
+        const check = document.getElementById('payConcordanciaCheck');
+        if (!check || !check.checked) {
+            alert('Por favor, marque a caixa de concordância com o pagamento antecipado de R$ 50,00 antes de confirmar.');
+            if (check) check.focus();
+            return false;
+        }
+        return true;
+    }
+
+    function confirmarPagamentoWpp() {
+        if (!validarConcordanciaPagamento()) return;
+
+        const msg = encodeURIComponent(
+            `*CONFIRMAÇÃO DE PAGAMENTO - FABIODMG $UPORT&*\n` +
+            `*Forma Escolhida:* ${formaPagamentoSelecionada}\n` +
+            `*Valor:* R$ 50,00 (Taxa Antecipada de Suporte Remoto)\n` +
+            `*Termo Aceito:* Concordo com o pagamento antecipado de R$ 50,00 mediante aceitação/aprovação do acesso remoto e conclusão com sucesso da demanda, ciente da devolução imediata caso a demanda não seja realizada.\n\n` +
+            `Segue o comprovante / solicitação abaixo:`
+        );
+
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
+    }
+
+    function confirmarPagamentoEmail() {
+        if (!validarConcordanciaPagamento()) return;
+
+        const assunto = encodeURIComponent(`Confirmação de Pagamento (${formaPagamentoSelecionada}) - FABIODMG $UPORT&`);
+        const corpo = encodeURIComponent(
+            `Olá Fábio,\n\n` +
+            `Confirmo minha opção de pagamento para o Suporte Remoto:\n` +
+            `- Forma de Pagamento: ${formaPagamentoSelecionada}\n` +
+            `- Valor: R$ 50,00 (Taxa Antecipada de Suporte Remoto)\n` +
+            `- Aceite dos Termos: Concordo com o pagamento antecipado de R$ 50,00 mediante aceitação/aprovação do acesso remoto e conclusão com sucesso da demanda, ciente de que, caso a demanda não seja realizada, terei devolução imediata do valor pago.\n\n` +
+            `Atenciosamente,`
+        );
+
+        window.location.href = `mailto:fabio.goncalves@outlook.com?subject=${assunto}&body=${corpo}`;
+    }
+
+    function copiarChavePix(valor, tipo, btnEl) {
+        navigator.clipboard.writeText(valor).then(() => {
+            if (btnEl) {
+                const originalText = btnEl.innerHTML;
+                btnEl.innerHTML = '✅ Chave PIX Copiada: ' + valor;
+                btnEl.style.borderColor = '#2ECC71';
+                btnEl.style.color = '#2ECC71';
+                setTimeout(() => {
+                    btnEl.innerHTML = originalText;
+                    btnEl.style.borderColor = '';
+                    btnEl.style.color = '';
+                }, 2600);
+            }
+            alert(`Chave PIX (${tipo}) copiada com sucesso:\n${valor}`);
+        }).catch(() => {
+            prompt('Copie a Chave PIX abaixo:', valor);
+        });
+    }
+
+    async function baixarVCard() {
+        const vcard = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            "N:Gonçalves;Fábio;de Magalhães;;",
+            "FN:FABIODMG $UPORT& - Suporte TI",
+            "ORG:FABIODMG $UPORT&",
+            "TITLE:Analista de Suporte de TI",
+            "TEL;TYPE=CELL,VOICE,WHATSAPP:+5521995042184",
+            "EMAIL;TYPE=PREF,INTERNET:fabio.goncalves@outlook.com",
+            "ADR;TYPE=WORK:;;São Gonçalo & Niterói;Rio de Janeiro;RJ;;Brasil",
+            "URL:https://fabinhonit-web.github.io/fabiodmg-suporte/",
+            "NOTE:Central de Atendimento & Suporte Técnico TI (Remoto via AnyDesk e Presencial).",
+            "END:VCARD"
+        ].join("\r\n");
+
+        const fileName = "FABIODMG_SUPORTE_TI.vcf";
+        const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+
+        try {
+            const vcfFile = new File([blob], fileName, { type: "text/vcard" });
+            if (navigator.canShare && navigator.canShare({ files: [vcfFile] })) {
+                await navigator.share({
+                    title: "Contato FABIODMG $UPORT&",
+                    text: "Salve o contato do Suporte Técnico TI na sua agenda.",
+                    files: [vcfFile]
+                });
+                return;
+            }
+        } catch (err) {
+            if (err && err.name === "AbortError") return;
+        }
+
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        if (isIOS) {
+            const dataUrl = "data:text/vcard;charset=utf-8," + encodeURIComponent(vcard);
+            window.location.href = dataUrl;
+            return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function compartilharApp() {
+        const shareData = {
+            title: "FABIODMG $UPORT& | Suporte TI",
+            text: "Acesse a Central de Atendimento, Chamados e Suporte Remoto TI:",
+            url: "https://fabinhonit-web.github.io/fabiodmg-suporte/"
+        };
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+                return;
+            } catch (e) {}
+        }
+        navigator.clipboard.writeText(shareData.url).then(() => {
+            alert("Link do App copiado para a área de transferência:\n" + shareData.url);
+        });
+    }
+
+    const PIX_BRCODE_50 = "00020101021126360014br.gov.bcb.pix0114+5521995042184520400005303986540550.005802BR5920FABIO DE M GONCALVES6011SAO GONCALO62150511SUPORTETI506304DE54";
+
+    function copiarProtocoloAtivo() {
+        const el = document.getElementById('protocoloAtivoTexto');
+        const btn = document.getElementById('btnCopiarProtocolo');
+        if (!el) return;
+        const proto = el.textContent.trim();
+        navigator.clipboard.writeText(proto).then(() => {
+            if (btn) {
+                const orig = btn.innerHTML;
+                btn.innerHTML = '✅ Copiado!';
+                setTimeout(() => { btn.innerHTML = orig; }, 2000);
+            }
+        }).catch(() => {
+            prompt('Copie o número de protocolo:', proto);
+        });
+    }
+
+    function gerarNovoProtocolo() {
+        const el = document.getElementById('protocoloAtivoTexto');
+        if (!el) return;
+        const atual = el.textContent.trim();
+        let novoNum = Math.floor(100 + Math.random() * 900);
+        let novoProto = `#TI-2026-${novoNum}`;
+        while (novoProto === atual) {
+            novoNum = Math.floor(100 + Math.random() * 900);
+            novoProto = `#TI-2026-${novoNum}`;
+        }
+        el.textContent = novoProto;
+    }
+
+    function copiarPixCopiaECola(btnEl) {
+        navigator.clipboard.writeText(PIX_BRCODE_50).then(() => {
+            if (btnEl) {
+                const orig = btnEl.innerHTML;
+                btnEl.innerHTML = '✅ Código PIX Copia e Cola Copiado!';
+                btnEl.style.borderColor = '#2ECC71';
+                btnEl.style.color = '#2ECC71';
+                setTimeout(() => {
+                    btnEl.innerHTML = orig;
+                    btnEl.style.borderColor = '';
+                    btnEl.style.color = '';
+                }, 2600);
+            }
+            alert('Código PIX Copia e Cola (R$ 50,00) copiado! Cole na opção "PIX Copia e Cola" do aplicativo do seu banco.');
+        }).catch(() => {
+            prompt('Copie o código PIX Copia e Cola abaixo:', PIX_BRCODE_50);
+        });
+    }
+
+    const LINK_CARTAO_PROPRIO_PADRAO = "";
+
+    function obterLinkCartaoAtivo() {
+        const salvo = localStorage.getItem('fabiodmg_link_cartao');
+        if (salvo && salvo.trim().startsWith('http')) {
+            return salvo.trim();
+        }
+        if (LINK_CARTAO_PROPRIO_PADRAO && LINK_CARTAO_PROPRIO_PADRAO.trim().startsWith('http')) {
+            return LINK_CARTAO_PROPRIO_PADRAO.trim();
+        }
+        return "";
+    }
+
+    function atualizarBotaoLinkCartao(forma = formaPagamentoSelecionada) {
+        const btnLinkCartao = document.getElementById('btnAbrirLinkCartao');
+        const hint = document.getElementById('cardLinkStatusHint');
+        const input = document.getElementById('customCardLinkInput');
+        const linkProprio = obterLinkCartaoAtivo();
+
+        if (input && linkProprio && !input.value) {
+            input.value = linkProprio;
+        }
+
+        if (linkProprio) {
+            if (btnLinkCartao) {
+                btnLinkCartao.href = linkProprio;
+                btnLinkCartao.textContent = `💳 Pagar Agora no Link Próprio (${forma} - R$ 50,00)`;
+            }
+            if (hint) {
+                hint.textContent = `✅ Link próprio ativo: ${linkProprio}`;
+                hint.style.color = '#2ECC71';
+            }
+        } else {
+            const msgCartao = encodeURIComponent(`Olá Fábio, gostaria do link seguro de pagamento via ${forma} no valor de R$ 50,00 para o Suporte Remoto.`);
+            if (btnLinkCartao) {
+                btnLinkCartao.href = `https://wa.me/5521995042184?text=${msgCartao}`;
+                btnLinkCartao.textContent = `🔗 Solicitar Link de Pagamento (${forma} - R$ 50,00)`;
+            }
+            if (hint) {
+                hint.textContent = 'Usando solicitação via WhatsApp por padrão. Cole acima seu link próprio (Mercado Pago, InfinitePay, PagBank, SumUp, etc.) para ativá-lo automaticamente.';
+                hint.style.color = '';
+            }
+        }
+    }
+
+    function salvarLinkCartaoProprio(valor) {
+        const limpo = (valor || '').trim();
+        if (limpo) {
+            localStorage.setItem('fabiodmg_link_cartao', limpo);
+        } else {
+            localStorage.removeItem('fabiodmg_link_cartao');
+        }
+        atualizarBotaoLinkCartao();
+    }
+
+    function limparLinkCartaoProprio() {
+        const input = document.getElementById('customCardLinkInput');
+        if (input) input.value = '';
+        localStorage.removeItem('fabiodmg_link_cartao');
+        atualizarBotaoLinkCartao();
+    }
+
+    function copiarLinkCartao(btnEl) {
+        const btnLink = document.getElementById('btnAbrirLinkCartao');
+        const linkUrl = btnLink ? btnLink.href : 'https://wa.me/5521995042184';
+        navigator.clipboard.writeText(linkUrl).then(() => {
+            if (btnEl) {
+                const orig = btnEl.innerHTML;
+                btnEl.innerHTML = '✅ Link de Pagamento Copiado!';
+                setTimeout(() => { btnEl.innerHTML = orig; }, 2200);
+            }
+        }).catch(() => {
+            prompt('Copie o link abaixo:', linkUrl);
+        });
+    }
+</script>
+
+</body>
+</html>
