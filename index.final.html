@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FABIODMG $UPORT& • Central de Atendimento TI</title>
+
+  <!-- Configurações PWA & Tela Inicial (Android / iOS) com Arquivos Físicos Reais -->
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FABIODMG TI" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="FABIODMG TI" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --card-bg: #f8fafc;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+      --whatsapp: #16a34a;
+      --anydesk: #ef4444;
+      --email: #ea580c;
+      --radius: 14px;
+    }
+
+    body.dark-mode {
+      --bg: #020617;
+      --surface: #0f172a;
+      --card-bg: #1e293b;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --input-bg: #0f172a;
+      --input-border: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Cabeçalho Alinhado */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid #334155;
+    }
+
+    .brand-box {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .badge-online {
+      font-size: 0.7rem;
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #475569;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Banner de Instalação PWA Sempre Visível */
+    .pwa-install-bar {
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .pwa-install-bar.in-app-warning {
+      background: linear-gradient(90deg, #b45309 0%, #d97706 100%);
+    }
+
+    .pwa-install-text {
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    .pwa-install-bar button {
+      background: #fff;
+      color: #1d4ed8;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .pwa-install-bar.in-app-warning button {
+      color: #b45309;
+    }
+
+    /* Modal Visual de Instalação (iOS / WhatsApp / Fallback Android) */
+    .install-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 120;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .install-modal-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .install-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .install-modal-header h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .install-modal-close {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .install-step-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .install-step-box ol {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    /* Navegação por Abas Alinhadas */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 13px 4px;
+      border: none;
+      background: transparent;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--surface);
+    }
+
+    /* Telas */
+    .screen {
+      display: none;
+      padding: 16px;
+      flex: 1;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header-text h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .card-header-text p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Formulários Alinhados */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .row-2-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (max-width: 380px) {
+      .row-2-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .req-star {
+      color: #ef4444;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: var(--input-bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    textarea {
+      height: auto;
+      min-height: 82px;
+      padding: 10px 12px;
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px dashed var(--input-border);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      background: var(--input-bg);
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    input.input-error {
+      border-color: #ef4444 !important;
+      background-color: rgba(239, 68, 68, 0.08) !important;
+    }
+
+    /* Botões Uniformes */
+    .btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      width: auto;
+      min-height: 34px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .btn-primary { background: var(--primary); }
+    .btn-whatsapp { background: var(--whatsapp); }
+    .btn-anydesk { background: var(--anydesk); }
+    .btn-email { background: var(--email); }
+    .btn-dark { background: #334155; color: #fff; }
+    .btn-outline {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--input-border);
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Seletor de Urgência Alinhado */
+    .priority-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .prio-btn {
+      min-height: 42px;
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .prio-btn.active-normal {
+      background: rgba(22, 163, 74, 0.14);
+      border-color: #16a34a;
+      color: #16a34a;
+    }
+
+    .prio-btn.active-alta {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: #f59e0b;
+      color: #d97706;
+    }
+
+    .prio-btn.active-critica {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: #ef4444;
+      color: #dc2626;
+    }
+
+    /* Barra Protocolo Alinhada */
+    .protocol-box {
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px dashed var(--primary);
+      padding: 12px 14px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .protocol-info small {
+      color: var(--muted);
+      display: block;
+      font-size: 0.72rem;
+    }
+
+    .protocol-info strong {
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .protocol-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .saved-user-bar {
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.4);
+      color: #15803d;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    body.dark-mode .saved-user-bar {
+      color: #4ade80;
+    }
+
+    .saved-user-bar button {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-weight: 800;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    /* Preview Foto */
+    .photo-preview-box {
+      margin-top: 6px;
+      position: relative;
+      display: inline-block;
+      align-self: flex-start;
+    }
+
+    .photo-preview-box img {
+      max-width: 100%;
+      max-height: 150px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .remove-photo-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* LGPD Checkbox */
+    .lgpd-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .lgpd-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--anydesk);
+    }
+
+    .lgpd-box label {
+      font-size: 0.78rem;
+      line-height: 1.4;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Chat */
+    .chat-box {
+      flex: 1;
+      min-height: 250px;
+      max-height: 360px;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    .msg.tech {
+      background: var(--border);
+      color: var(--text);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-time {
+      display: block;
+      font-size: 0.66rem;
+      opacity: 0.75;
+      margin-top: 4px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+    }
+
+    .chat-input-row button {
+      width: auto;
+      padding: 0 16px;
+      flex-shrink: 0;
+    }
+
+    /* Acesso Remoto */
+    .device-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .device-btn {
+      min-height: 42px;
+      padding: 8px 4px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .device-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .detected-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .anydesk-banner {
+      background: rgba(239, 68, 68, 0.06);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .anydesk-banner h2 {
+      color: #ef4444;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .ios-banner {
+      background: rgba(22, 163, 74, 0.08);
+      border: 1px solid rgba(22, 163, 74, 0.35);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ios-banner h2 {
+      color: #16a34a;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .anydesk-id-display {
+      background: #0f172a;
+      color: #f87171;
+      font-family: monospace;
+      font-size: 1.45rem;
+      letter-spacing: 2px;
+      text-align: center;
+      padding: 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: 1px solid #334155;
+    }
+
+    .steps-list {
+      font-size: 0.83rem;
+      padding-left: 18px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    /* Histórico & Ferramentas Técnico */
+    .history-item {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .diag-box {
+      font-family: monospace;
+      font-size: 0.76rem;
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 12px;
+      border-radius: 10px;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .pwa-guide-box {
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 99;
+      text-align: center;
+      max-width: 92%;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <header>
+    <div class="brand-box">
+      <span class="brand-title">FABIODMG $UPORT&</span>
+      <span class="brand-sub">Central de Atendimento &amp; Suporte TI</span>
+    </div>
+    <div class="header-controls">
+      <span class="badge-online">● Online</span>
+      <button type="button" class="icon-btn" id="btn-toggle-theme" title="Alternar Tema Claro/Escuro">🌙</button>
+    </div>
+  </header>
+
+  <!-- Barra de Instalação Rápida Sempre Visível (Android, iPhone e Navegador WhatsApp) -->
+  <div id="pwa-install-banner" class="pwa-install-bar">
+    <span id="pwa-install-banner-text" class="pwa-install-text">📲 Instale o App de Suporte na tela inicial do celular</span>
+    <button type="button" id="btn-pwa-install">Instalar App</button>
+  </div>
+
+  <!-- Modal Visual de Instrução de Instalação (para iOS, WhatsApp ou Fallback Android) -->
+  <div id="install-guide-modal" class="install-modal-overlay hidden">
+    <div class="install-modal-card">
+      <div class="install-modal-header">
+        <h3 id="install-modal-title">📲 Instalar App FABIODMG TI</h3>
+        <button type="button" class="install-modal-close" id="btn-close-install-modal">×</button>
+      </div>
+      <div id="install-modal-body" class="install-step-box"></div>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-copy-app-url">Copiar Link do App</button>
+      <button type="button" class="btn btn-primary" id="btn-ok-install-modal">Entendi</button>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button type="button" class="tab-btn active" data-tab="chamado">1. Chamado</button>
+    <button type="button" class="tab-btn" data-tab="chat">2. Chat</button>
+    <button type="button" class="tab-btn" data-tab="remoto">3. Remoto</button>
+    <button type="button" class="tab-btn" data-tab="historico">4. Mais</button>
+  </nav>
+
+  <!-- TELA 1: ABERTURA DE CHAMADO -->
+  <section id="tab-chamado" class="screen active">
+    <div id="saved-profile-banner" class="saved-user-bar hidden">
+      <span id="saved-profile-text">Dados salvos carregados.</span>
+      <button type="button" id="btn-clear-profile">Alterar</button>
+    </div>
+
+    <div class="protocol-box">
+      <div class="protocol-info">
+        <small>Protocolo Ativo</small>
+        <strong id="protocolo-display">#TI-2026-000</strong>
+      </div>
+      <div class="protocol-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-copy-top">Copiar</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-new-protocol">Novo ID</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-text">
+        <h2>Abrir Solicitação de Suporte</h2>
+        <p>Preencha os campos obrigatórios (<span class="req-star">*</span>) para iniciar o atendimento.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="cliente-nome">Seu Nome / Empresa <span class="req-star">*</span></label>
+        <input type="text" id="cliente-nome" placeholder="Ex: Carlos Mendes - Recepção" />
+      </div>
+
+      <div class="row-2-cols">
+        <div class="form-group">
+          <label for="cliente-celular">Celular / WhatsApp <span class="req-star">*</span></label>
+          <input type="tel" id="cliente-celular" maxlength="15" placeholder="(21) 99999-9999" />
+        </div>
+
+        <div class="form-group">
+          <label for="cliente-email">E-mail de Contato</label>
+          <input type="email" id="cliente-email" placeholder="cliente@empresa.com" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Nível de Urgência / Impacto</label>
+        <div class="priority-grid">
+          <button type="button" class="prio-btn active-normal" data-prio="Normal">🟢 Normal</button>
+          <button type="button" class="prio-btn" data-prio="Alta">🟡 Alta</button>
+          <button type="button" class="prio-btn" data-prio="Crítica (Parado)">🔴 Crítica</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="categoria">Tipo de Atendimento (Incidente ou Solicitação)</label>
+        <select id="categoria">
+          <optgroup label="🔴 INCIDENTES (Falhas e Erros)">
+            <option value="[Incidente] Acesso Remoto Urgente (AnyDesk)">Acesso Remoto Urgente (AnyDesk)</option>
+            <option value="[Incidente] Computador não liga / Tela azul / Travando">Computador não liga / Tela azul / Travando</option>
+            <option value="[Incidente] Lentidão extrema no sistema ou navegador">Lentidão extrema no sistema ou navegador</option>
+            <option value="[Incidente] Sem acesso à Internet / Wi-Fi / Rede">Sem acesso à Internet / Wi-Fi / Rede</option>
+            <option value="[Incidente] Falha em VPN ou Acesso Externo">Falha em VPN ou Acesso Externo</option>
+            <option value="[Incidente] Impressora ou Scanner não imprime / Offline">Impressora ou Scanner não imprime / Offline</option>
+            <option value="[Incidente] Erro no E-mail (Outlook / Webmail)">Erro no E-mail (Outlook / Webmail)</option>
+            <option value="[Incidente] Erro em Pacote Office (Word, Excel, Teams)">Erro em Pacote Office (Word, Excel, Teams)</option>
+            <option value="[Incidente] Erro em Sistema Interno / ERP / Certificado Digital">Erro em Sistema Interno / ERP / Certificado Digital</option>
+            <option value="[Incidente] Suspeita de Vírus / Phishing / Tela suspeita">Suspeita de Vírus / Phishing / Tela suspeita</option>
+            <option value="[Incidente] Falha em Periféricos (Teclado, Mouse, Monitor, Áudio)">Falha em Periféricos (Teclado, Mouse, Monitor, Áudio)</option>
+          </optgroup>
+
+          <optgroup label="🔵 SOLICITAÇÕES DE SERVIÇO (Pedidos e Ajustes)">
+            <option value="[Solicitação] Instalação ou Atualização de Software">Instalação ou Atualização de Software</option>
+            <option value="[Solicitação] Reset de Senha / Desbloqueio de Conta">Reset de Senha / Desbloqueio de Conta</option>
+            <option value="[Solicitação] Criação ou Alteração de E-mail / Usuário">Criação ou Alteração de E-mail / Usuário</option>
+            <option value="[Solicitação] Liberação de Acesso a Pastas / Rede / Sistemas">Liberação de Acesso a Pastas / Rede / Sistemas</option>
+            <option value="[Solicitação] Configuração de Impressora ou Scanner">Configuração de Impressora ou Scanner</option>
+            <option value="[Solicitação] Configuração de E-mail no Celular (iOS / Android)">Configuração de E-mail no Celular (iOS / Android)</option>
+            <option value="[Solicitação] Backup / Restauração de Arquivos">Backup / Restauração de Arquivos</option>
+            <option value="[Solicitação] Formatação / Manutenção Preventiva / Otimização">Formatação / Manutenção Preventiva / Otimização</option>
+            <option value="[Solicitação] Remanejamento / Instalação de Equipamento">Remanejamento / Instalação de Equipamento</option>
+            <option value="[Solicitação] Dúvida Operacional / Orientação Técnica">Dúvida Operacional / Orientação Técnica</option>
+          </optgroup>
+
+          <optgroup label="⚪ OUTROS">
+            <option value="[Outro] Outro tipo de atendimento">Outro tipo de atendimento (descrever abaixo)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="descricao">Descrição do Problema</label>
+        <textarea id="descricao" rows="3" placeholder="Descreva brevemente o que está acontecendo..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="foto-erro">Anexar Foto / Print da Tela (Opcional)</label>
+        <input type="file" id="foto-erro" accept="image/*" />
+        <div id="photo-preview-container" class="photo-preview-box hidden">
+          <img id="photo-preview-img" src="" alt="Prévia do erro" />
+          <button type="button" class="remove-photo-btn" id="btn-remove-photo">×</button>
+        </div>
+      </div>
+
+      <div class="actions-stack">
+        <button type="button" class="btn btn-whatsapp" id="btn-send-whatsapp">Enviar Chamado via WhatsApp</button>
+        <button type="button" class="btn btn-email" id="btn-send-email">Enviar Chamado via E-mail</button>
+        <button type="button" class="btn btn-primary" id="btn-start-chat">Registrar no Chat Interno</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 2: CHAT & RESUMO DO CHAMADO -->
+  <section id="tab-chat" class="screen">
+    <div class="protocol-box">
+      <div class="protocol-info">
+        <small>Protocolo</small>
+        <strong id="chat-protocolo-label">#TI-2026-000</strong>
+      </div>
+      <div class="protocol-actions">
+        <button type="button" class="btn btn-whatsapp btn-sm" id="btn-chat-whatsapp">Encaminhar WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="chat-box" id="chat-messages">
+      <div class="msg tech">
+        Olá! Adicione detalhes ou mensagens complementares abaixo e encaminhe todo o resumo ao técnico com um toque.
+      </div>
+    </div>
+
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Adicionar observação..." />
+      <button type="button" class="btn btn-primary" id="btn-chat-add">Adicionar</button>
+    </div>
+
+    <div class="row-2-cols">
+      <button type="button" class="btn btn-anydesk" id="btn-goto-remoto">Acesso Remoto</button>
+      <button type="button" class="btn btn-outline" id="btn-chat-copy">Copiar Relatório</button>
+    </div>
+  </section>
+
+  <!-- TELA 3: ACESSO REMOTO INTELIGENTE -->
+  <section id="tab-remoto" class="screen">
+    <div class="card">
+      <span class="detected-badge" id="device-detected-label">Detectando dispositivo...</span>
+      <div class="card-header-text">
+        <h2>Onde você precisa de suporte?</h2>
+      </div>
+      <div class="device-selector">
+        <button type="button" class="device-btn" data-device="pc">💻 PC / Mac</button>
+        <button type="button" class="device-btn" data-device="android">🤖 Android</button>
+        <button type="button" class="device-btn" data-device="ios">🍎 iPhone / iPad</button>
+      </div>
+    </div>
+
+    <div id="fluxo-anydesk" class="anydesk-banner">
+      <div>
+        <h2 id="anydesk-titulo">Suporte Remoto via AnyDesk</h2>
+        <p style="font-size:0.82rem; color:var(--muted); line-height:1.4;">Informe o número exibido em <strong>"Este posto de trabalho"</strong> no seu AnyDesk:</p>
+      </div>
+
+      <div class="anydesk-id-display" id="anydesk-code">--- --- ---</div>
+
+      <div class="form-group">
+        <label for="custom-anydesk-id">Endereço AnyDesk (9 ou 10 dígitos):</label>
+        <input type="tel" id="custom-anydesk-id" maxlength="15" placeholder="Ex: 482 910 374" />
+      </div>
+
+      <div class="lgpd-box">
+        <input type="checkbox" id="lgpd-consent" />
+        <label for="lgpd-consent">Autorizo o técnico responsável (<strong>FABIODMG $UPORT&amp;</strong>) a realizar acesso remoto temporário neste dispositivo exclusivamente para diagnóstico e suporte técnico.</label>
+      </div>
+
+      <div class="actions-stack">
+        <button type="button" class="btn btn-whatsapp" id="btn-anydesk-whatsapp">Enviar ID AnyDesk no WhatsApp</button>
+        <button type="button" class="btn btn-email" id="btn-anydesk-email">Enviar ID AnyDesk por E-mail</button>
+        <button type="button" class="btn btn-outline" id="btn-open-anydesk">Abrir Aplicativo AnyDesk</button>
+      </div>
+    </div>
+
+    <div id="instrucoes-pc" class="card">
+      <div class="card-header-text">
+        <h2>Passo a passo no Computador (Windows / Mac)</h2>
+      </div>
+      <ol class="steps-list">
+        <li>Abra o <strong>AnyDesk</strong> no seu computador.</li>
+        <li>Digite os 9 ou 10 números em vermelho acima e marque a autorização.</li>
+        <li>Clique em <strong>Aceitar</strong> quando o pedido de conexão aparecer.</li>
+      </ol>
+      <button type="button" class="btn btn-outline" id="btn-download-anydesk">Baixar AnyDesk Oficial</button>
+    </div>
+
+    <div id="instrucoes-android" class="card hidden">
+      <div class="card-header-text">
+        <h2>Passo a passo no Celular Android</h2>
+      </div>
+      <ol class="steps-list">
+        <li>Instale o <strong>AnyDesk</strong> e o plugin <strong>AnyDesk Control Plugin (ad1)</strong>.</li>
+        <li>Ative a permissão em <strong>Configurações &gt; Acessibilidade</strong>.</li>
+        <li>Envie o número de 9 dígitos exibido na tela inicial do AnyDesk.</li>
+      </ol>
+    </div>
+
+    <div id="fluxo-ios" class="ios-banner hidden">
+      <div>
+        <h2>Suporte Visual no iPhone / iPad (iOS)</h2>
+        <p style="font-size:0.82rem; color:var(--muted); line-height:1.4;">Por segurança da Apple, o iOS permite apenas <strong>compartilhamento de tela ao vivo</strong>. Use o WhatsApp para mostrar sua tela ao técnico:</p>
+      </div>
+      <ol class="steps-list">
+        <li>Toque no botão verde abaixo para chamar no <strong>WhatsApp</strong>.</li>
+        <li>Inicie uma <strong>chamada de vídeo</strong> e toque em <strong>Compartilhar Tela</strong>.</li>
+      </ol>
+      <button type="button" class="btn btn-whatsapp" id="btn-ios-whatsapp">Iniciar Atendimento com Tela no WhatsApp</button>
+    </div>
+  </section>
+
+  <!-- TELA 4: HISTÓRICO, CONTATO VCARD, TELEMETRIA E MODO TÉCNICO -->
+  <section id="tab-historico" class="screen">
+    <div class="card">
+      <div class="card-header-text">
+        <h2>📲 Instalar Atalho na Tela Inicial (Web App)</h2>
+        <p>Tenha o ícone exclusivo da <strong>FABIODMG $UPORT&amp;</strong> direto na tela inicial do seu celular:</p>
+      </div>
+      <div class="pwa-guide-box">
+        <strong>Android (Chrome):</strong> Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito &gt; <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.<br><br>
+        <strong>iPhone / iPad (Safari):</strong> Toque no botão <strong>Compartilhar (□↑)</strong> na barra inferior &gt; <strong>Adicionar à Tela de Início</strong>.
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-pwa-install-card">Instalar Aplicativo Agora</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header-text">
+        <h2>📇 Salvar Contato do Suporte</h2>
+        <p>Adicione o WhatsApp e E-mail de <strong>FABIODMG $UPORT&amp;</strong> diretamente na agenda do seu celular:</p>
+      </div>
+      <button type="button" class="btn btn-outline" id="btn-save-vcard">Salvar Contato na Agenda (.vcf)</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header-text">
+        <h2>📂 Meus Últimos Chamados (Neste Aparelho)</h2>
+        <p>Histórico salvo localmente para consulta ou reenvio rápido:</p>
+      </div>
+      <div id="lista-historico-chamados">
+        <p style="font-size: 0.8rem; color: var(--muted);">Nenhum chamado registrado ainda.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-text">
+        <h2>🖥️ Diagnóstico Automático do Dispositivo</h2>
+        <p>Informações técnicas coletadas automaticamente para agilizar a triagem:</p>
+      </div>
+      <div class="diag-box" id="telemetria-display">Carregando telemetria...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-text">
+        <h2>🛠️ Área do Técnico (Gerar Recibo / OS)</h2>
+        <p>Gere um comprovante de atendimento concluído para enviar ao cliente:</p>
+      </div>
+      <button type="button" class="btn btn-dark" id="btn-toggle-os">Abrir Gerador de Ordem de Serviço</button>
+
+      <div id="painel-os-tecnico" class="hidden" style="border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px;">
+        <div class="form-group">
+          <label for="os-solucao">Serviço Executado / Solução Aplicada</label>
+          <textarea id="os-solucao" rows="2" placeholder="Ex: Limpeza de sistema, remoção de malware e ajuste de rede."></textarea>
+        </div>
+        <div class="row-2-cols">
+          <div class="form-group">
+            <label for="os-status">Status Final</label>
+            <select id="os-status">
+              <option value="Concluído">Concluído</option>
+              <option value="Aguardando Peça / Retorno">Aguardando Retorno</option>
+              <option value="Em Monitoramento">Em Monitoramento</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="os-valor">Valor / Investimento (Opcional)</label>
+            <input type="text" id="os-valor" placeholder="Ex: R$ 120,00 ou Garantia" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-whatsapp" id="btn-send-os">Enviar Comprovante OS no WhatsApp</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast">Ação concluída!</div>
+
+<script>
+  // Registro do Service Worker físico real (sw.js) para Android / Chrome / Edge
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const CONFIG = {
+      marca: "FABIODMG $UPORT&",
+      whatsappNumero: "5521995042184",
+      emailSuporte: "fabio.goncalves@outlook.com"
+    };
+
+    let protocoloAtual = "TI-2026-" + Math.floor(100 + Math.random() * 900);
+    let urgenciaSelecionada = "Normal";
+    let anydeskIDAtual = "";
+    let dispositivoSelecionado = "pc";
+    let historicoMensagens = [];
+    let temFotoAnexada = false;
+    let deferredPrompt = null;
+
+    // Detecção de Ambiente (Android, iOS, Navegador Interno do WhatsApp/Instagram/Facebook, Standalone)
+    const ua = navigator.userAgent || navigator.vendor || window.opera;
+    const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    const isAndroid = /android/i.test(ua);
+    const isInAppBrowser = /WhatsApp|FBAN|FBAV|Instagram|Line|MicroMessenger/i.test(ua) || (isAndroid && /; wv\)/i.test(ua));
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+    const installBanner = document.getElementById("pwa-install-banner");
+    const installBannerText = document.getElementById("pwa-install-banner-text");
+    const btnPwaInstall = document.getElementById("btn-pwa-install");
+    const btnPwaInstallCard = document.getElementById("btn-pwa-install-card");
+    const installModal = document.getElementById("install-guide-modal");
+    const installModalTitle = document.getElementById("install-modal-title");
+    const installModalBody = document.getElementById("install-modal-body");
+
+    // Configura a barra sempre visível de acordo com o dispositivo/navegador
+    function configurarBarraInstalacao() {
+      if (isStandalone) {
+        // Já está rodando como App instalado na tela inicial
+        installBanner.classList.add("hidden");
+        return;
+      }
+
+      installBanner.classList.remove("hidden");
+
+      if (isInAppBrowser) {
+        installBanner.classList.add("in-app-warning");
+        installBannerText.textContent = "⚠️ Você abriu pelo WhatsApp. Abra no navegador para instalar:";
+        btnPwaInstall.textContent = "Como Instalar";
+      } else if (isIOS) {
+        installBannerText.textContent = "🍎 Adicione o App FABIODMG TI na tela inicial do iPhone:";
+        btnPwaInstall.textContent = "Instalar App";
+      } else if (isAndroid) {
+        installBannerText.textContent = "📲 Instale o App de Suporte na tela inicial do celular";
+        btnPwaInstall.textContent = "Instalar App";
+      } else {
+        installBannerText.textContent = "💻 Instale o App de Suporte no seu computador ou celular";
+        btnPwaInstall.textContent = "Instalar App";
+      }
+    }
+
+    function abrirModalInstrucaoInstalacao() {
+      if (isInAppBrowser) {
+        installModalTitle.textContent = "🌐 Abra no Navegador Oficial";
+        if (isIOS) {
+          installModalBody.innerHTML =
+            "O navegador interno do WhatsApp não permite instalar aplicativos.<br><ol>" +
+            "<li>Toque no ícone da <strong>bússola do Safari</strong> no canto inferior direito da tela.</li>" +
+            "<li>Quando abrir no Safari, toque em <strong>Compartilhar (□↑)</strong> &gt; <strong>Adicionar à Tela de Início</strong>.</li></ol>";
+        } else {
+          installModalBody.innerHTML =
+            "O navegador interno do WhatsApp não permite instalar aplicativos.<br><ol>" +
+            "<li>Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito desta tela.</li>" +
+            "<li>Selecione <strong>Abrir no navegador</strong> (ou <strong>Abrir no Chrome</strong>).</li>" +
+            "<li>No Chrome, toque no botão azul <strong>Instalar App</strong>.</li></ol>";
+        }
+      } else if (isIOS) {
+        installModalTitle.textContent = "🍎 Instalar no iPhone / iPad";
+        installModalBody.innerHTML =
+          "Siga os 3 passos rápidos no <strong>Safari</strong>:<ol>" +
+          "<li>Toque no botão <strong>Compartilhar (□↑)</strong> na barra inferior do Safari.</li>" +
+          "<li>Role as opções para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</li>" +
+          "<li>Confirme em <strong>Adicionar</strong> no canto superior direito.</li></ol>";
+      } else if (isAndroid) {
+        installModalTitle.textContent = "📱 Instalar no Android (Chrome)";
+        installModalBody.innerHTML =
+          "Se a janela automática não abriu, instale pelo menu do <strong>Chrome</strong>:<ol>" +
+          "<li>Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito do navegador.</li>" +
+          "<li>Toque em <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>" +
+          "<li>Toque em <strong>Instalar</strong> para criar o ícone <strong>FABIODMG TI</strong>.</li></ol>";
+      } else {
+        installModalTitle.textContent = "💻 Instalar no Computador";
+        installModalBody.innerHTML =
+          "No <strong>Google Chrome</strong> ou <strong>Microsoft Edge</strong>:<ol>" +
+          "<li>Clique no ícone de <strong>Instalar aplicativo (🖥️+)</strong> na barra de endereço à direita, ou abra o menu <strong>(⋮) &gt; Salvar e compartilhar &gt; Instalar página como app</strong>.</li></ol>";
+      }
+      installModal.classList.remove("hidden");
+    }
+
+    // Captura evento nativo de instalação PWA no Android / Chrome / Edge
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBanner.classList.remove("hidden");
+    });
+
+    async function acionarInstalacaoPWA() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === "accepted") {
+          installBanner.classList.add("hidden");
+          showToast("✅ App instalado na tela inicial!");
+        }
+        deferredPrompt = null;
+        return;
+      }
+      // Para iOS, navegador interno do WhatsApp ou quando o Chrome ainda não disparou o prompt nativo
+      abrirModalInstrucaoInstalacao();
+    }
+
+    btnPwaInstall.addEventListener("click", acionarInstalacaoPWA);
+    btnPwaInstallCard.addEventListener("click", acionarInstalacaoPWA);
+    document.getElementById("btn-close-install-modal").addEventListener("click", function () {
+      installModal.classList.add("hidden");
+    });
+    document.getElementById("btn-ok-install-modal").addEventListener("click", function () {
+      installModal.classList.add("hidden");
+    });
+    document.getElementById("btn-copy-app-url").addEventListener("click", function () {
+      const urlAtual = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(urlAtual).then(function () {
+          showToast("🔗 Link do app copiado!");
+        }).catch(function () {
+          copiarFallback(urlAtual);
+        });
+      } else {
+        copiarFallback(urlAtual);
+      }
+    });
+
+    function showToast(texto) {
+      const toast = document.getElementById("toast");
+      toast.textContent = texto;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+      }, 3200);
+    }
+
+    // Navegação entre abas
+    function switchTab(tabName) {
+      document.querySelectorAll(".screen").forEach(function (s) {
+        s.classList.remove("active");
+      });
+      document.querySelectorAll(".tab-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+      });
+      const alvo = document.getElementById("tab-" + tabName);
+      if (alvo) alvo.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchTab(btn.getAttribute("data-tab"));
+      });
+    });
+
+    // Tema Claro / Escuro
+    const btnTheme = document.getElementById("btn-toggle-theme");
+    function aplicarTema(escuro) {
+      if (escuro) {
+        document.body.classList.add("dark-mode");
+        btnTheme.textContent = "☀️";
+      } else {
+        document.body.classList.remove("dark-mode");
+        btnTheme.textContent = "🌙";
+      }
+    }
+
+    btnTheme.addEventListener("click", function () {
+      const isDark = !document.body.classList.contains("dark-mode");
+      aplicarTema(isDark);
+      try { localStorage.setItem("ti_dark_mode", isDark ? "1" : "0"); } catch (e) {}
+    });
+
+    try {
+      if (localStorage.getItem("ti_dark_mode") === "1") {
+        aplicarTema(true);
+      }
+    } catch (e) {}
+
+    // Protocolo
+    function atualizarLabelsProtocolo() {
+      document.getElementById("protocolo-display").textContent = "#" + protocoloAtual;
+      document.getElementById("chat-protocolo-label").textContent = "#" + protocoloAtual;
+    }
+
+    document.getElementById("btn-new-protocol").addEventListener("click", function () {
+      protocoloAtual = "TI-2026-" + Math.floor(100 + Math.random() * 900);
+      historicoMensagens = [];
+      atualizarLabelsProtocolo();
+      showToast("Novo protocolo gerado: #" + protocoloAtual);
+    });
+
+    // Seletor de Urgência
+    document.querySelectorAll(".prio-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const nivel = btn.getAttribute("data-prio");
+        urgenciaSelecionada = nivel;
+        document.querySelectorAll(".prio-btn").forEach(function (b) {
+          b.classList.remove("active-normal", "active-alta", "active-critica");
+        });
+        if (nivel === "Normal") btn.classList.add("active-normal");
+        else if (nivel === "Alta") btn.classList.add("active-alta");
+        else btn.classList.add("active-critica");
+      });
+    });
+
+    // Máscara Celular e Limpeza de Erro
+    const inputNome = document.getElementById("cliente-nome");
+    const inputCelular = document.getElementById("cliente-celular");
+    const inputEmail = document.getElementById("cliente-email");
+
+    inputNome.addEventListener("input", function () {
+      inputNome.classList.remove("input-error");
+    });
+
+    inputCelular.addEventListener("input", function () {
+      inputCelular.classList.remove("input-error");
+      let v = inputCelular.value.replace(/\D/g, "");
+      v = v.replace(/^(\d{2})(\d)/g, "($1) $2");
+      v = v.replace(/(\d)(\d{4})$/, "$1-$2");
+      inputCelular.value = v;
+    });
+
+    // Perfil Local
+    function carregarCadastroSalvo() {
+      try {
+        const salvo = JSON.parse(localStorage.getItem("ti_cliente_perfil") || "null");
+        if (salvo && salvo.nome) {
+          inputNome.value = salvo.nome;
+          inputCelular.value = salvo.celular || "";
+          inputEmail.value = salvo.email || "";
+          document.getElementById("saved-profile-banner").classList.remove("hidden");
+          document.getElementById("saved-profile-text").textContent = "Olá, " + salvo.nome + "! Dados carregados.";
+        }
+      } catch (e) {}
+    }
+
+    function salvarCadastroLocal() {
+      try {
+        localStorage.setItem("ti_cliente_perfil", JSON.stringify({
+          nome: inputNome.value.trim(),
+          celular: inputCelular.value.trim(),
+          email: inputEmail.value.trim()
+        }));
+      } catch (e) {}
+    }
+
+    document.getElementById("btn-clear-profile").addEventListener("click", function () {
+      try { localStorage.removeItem("ti_cliente_perfil"); } catch (e) {}
+      inputNome.value = "";
+      inputCelular.value = "";
+      inputEmail.value = "";
+      document.getElementById("saved-profile-banner").classList.add("hidden");
+      inputNome.focus();
+    });
+
+    // Foto / Print
+    const inputFoto = document.getElementById("foto-erro");
+    inputFoto.addEventListener("change", function () {
+      if (inputFoto.files && inputFoto.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          document.getElementById("photo-preview-img").src = e.target.result;
+          document.getElementById("photo-preview-container").classList.remove("hidden");
+          temFotoAnexada = true;
+          showToast("Imagem carregada! Anexe-a ao abrir o WhatsApp/E-mail.");
+        };
+        reader.readAsDataURL(inputFoto.files[0]);
+      }
+    });
+
+    document.getElementById("btn-remove-photo").addEventListener("click", function () {
+      inputFoto.value = "";
+      document.getElementById("photo-preview-container").classList.add("hidden");
+      temFotoAnexada = false;
+    });
+
+    // Telemetria
+    function obterTelemetriaDispositivo() {
+      let so = "Desconhecido";
+      if (/Windows NT 10.0/.test(ua)) so = "Windows 10/11";
+      else if (/Windows/.test(ua)) so = "Windows";
+      else if (/Android/.test(ua)) so = "Android";
+      else if (/iPhone|iPad|iPod/.test(ua)) so = "iOS (Apple)";
+      else if (/Mac OS X/.test(ua)) so = "macOS";
+      else if (/Linux/.test(ua)) so = "Linux";
+
+      let nav = "Navegador Padrão";
+      if (/WhatsApp/.test(ua)) nav = "Navegador WhatsApp";
+      else if (/Edg\//.test(ua)) nav = "Microsoft Edge";
+      else if (/Chrome\//.test(ua) && !/Edg\//.test(ua)) nav = "Google Chrome";
+      else if (/Safari\//.test(ua) && !/Chrome\//.test(ua)) nav = "Apple Safari";
+      else if (/Firefox\//.test(ua)) nav = "Mozilla Firefox";
+
+      const resolucao = window.screen.width + "x" + window.screen.height;
+      const statusRede = navigator.onLine ? "Online" : "Offline";
+      const dataHora = new Date().toLocaleString("pt-BR");
+
+      return {
+        so: so,
+        nav: nav,
+        resolucao: resolucao,
+        statusRede: statusRede,
+        dataHora: dataHora,
+        resumoLinha: "SO: " + so + " | Nav: " + nav + " | Tela: " + resolucao + " | " + dataHora
+      };
+    }
+
+    function renderizarTelemetria() {
+      const t = obterTelemetriaDispositivo();
+      document.getElementById("telemetria-display").innerHTML =
+        "Sistema: " + t.so + "<br>Navegador: " + t.nav + "<br>Resolução: " + t.resolucao + "<br>Status Rede: " + t.statusRede + "<br>Data/Hora: " + t.dataHora;
+    }
+
+    // Validação e Dados
+    function validarCamposObrigatorios() {
+      const nome = inputNome.value.trim();
+      const celularDigitos = inputCelular.value.replace(/\D/g, "");
+
+      if (!nome) {
+        switchTab("chamado");
+        inputNome.classList.add("input-error");
+        inputNome.focus();
+        showToast("⚠️ Por favor, informe seu Nome ou Empresa.");
+        return false;
+      }
+
+      if (celularDigitos.length < 10) {
+        switchTab("chamado");
+        inputCelular.classList.add("input-error");
+        inputCelular.focus();
+        showToast("⚠️ Informe um Celular / WhatsApp válido com DDD.");
+        return false;
+      }
+
+      salvarCadastroLocal();
+      return true;
+    }
+
+    function obterDadosChamado() {
+      return {
+        nome: inputNome.value.trim(),
+        celular: inputCelular.value.trim(),
+        email: inputEmail.value.trim() || "Não informado",
+        categoria: document.getElementById("categoria").value,
+        desc: document.getElementById("descricao").value.trim() || "Solicitação de suporte técnico."
+      };
+    }
+
+    function salvarChamadoNoHistorico(dados) {
+      try {
+        const lista = JSON.parse(localStorage.getItem("ti_historico_chamados") || "[]");
+        const filtrado = lista.filter(function (item) { return item.protocolo !== protocoloAtual; });
+        filtrado.unshift({
+          protocolo: protocoloAtual,
+          data: new Date().toLocaleString("pt-BR"),
+          categoria: dados.categoria,
+          urgencia: urgenciaSelecionada,
+          descricao: dados.desc
+        });
+        localStorage.setItem("ti_historico_chamados", JSON.stringify(filtrado.slice(0, 10)));
+        renderizarHistoricoChamados();
+      } catch (e) {}
+    }
+
+    function renderizarHistoricoChamados() {
+      const container = document.getElementById("lista-historico-chamados");
+      try {
+        const lista = JSON.parse(localStorage.getItem("ti_historico_chamados") || "[]");
+        if (!lista.length) return;
+        container.innerHTML = "";
+        lista.forEach(function (item) {
+          const div = document.createElement("div");
+          div.className = "history-item";
+          div.innerHTML =
+            '<div class="history-top">' +
+              '<span style="color:var(--primary);">#' + item.protocolo + '</span>' +
+              '<span style="color:var(--muted); font-size:0.75rem;">' + item.data + '</span>' +
+            '</div>' +
+            '<div style="font-size:0.82rem; font-weight:600;">' + item.categoria + '</div>' +
+            '<div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">Urgência: ' + item.urgencia + ' • ' + item.descricao + '</div>';
+          container.appendChild(div);
+        });
+      } catch (e) {}
+    }
+
+    function montarTextoRelatorio(formatadoWhatsApp) {
+      const d = obterDadosChamado();
+      const t = obterTelemetriaDispositivo();
+      const b = formatadoWhatsApp ? "*" : "";
+      const nl = "\n";
+      const extraAnyDesk = anydeskIDAtual ? (nl + b + "ID AnyDesk:" + b + " " + anydeskIDAtual) : "";
+      const avisoFoto = temFotoAnexada ? (nl + b + "Anexo:" + b + " [Vou enviar o print/foto da tela em seguida]") : "";
+      const notas = historicoMensagens.length ? (nl + b + "Observações:" + b + " " + historicoMensagens.join(" | ")) : "";
+
+      return "Olá! Solicito atendimento técnico (" + CONFIG.marca + ")." + nl +
+        b + "Protocolo:" + b + " #" + protocoloAtual + nl +
+        b + "Solicitante:" + b + " " + d.nome + nl +
+        b + "Celular:" + b + " " + d.celular + nl +
+        b + "E-mail:" + b + " " + d.email + nl +
+        b + "Urgência:" + b + " " + urgenciaSelecionada + nl +
+        b + "Tipo:" + b + " " + d.categoria + nl +
+        b + "Descrição:" + b + " " + d.desc + extraAnyDesk + avisoFoto + notas + nl +
+        "--------------------------" + nl +
+        "_" + t.resumoLinha + "_";
+    }
+
+    // Ações Principais de Envio
+    function enviarChamadoWhatsApp() {
+      if (!validarCamposObrigatorios()) return;
+      const d = obterDadosChamado();
+      salvarChamadoNoHistorico(d);
+      const mensagem = montarTextoRelatorio(true);
+      const url = "https://wa.me/" + CONFIG.whatsappNumero + "?text=" + encodeURIComponent(mensagem);
+      window.location.href = url;
+    }
+
+    function enviarChamadoEmail() {
+      if (!validarCamposObrigatorios()) return;
+      const d = obterDadosChamado();
+      salvarChamadoNoHistorico(d);
+      const assunto = "[" + CONFIG.marca + "] #" + protocoloAtual + " (" + urgenciaSelecionada + ") - " + d.categoria;
+      const corpo = montarTextoRelatorio(false);
+      window.location.href = "mailto:" + CONFIG.emailSuporte + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
+    }
+
+    function copiarResumoCompleto() {
+      if (!validarCamposObrigatorios()) return;
+      const d = obterDadosChamado();
+      salvarChamadoNoHistorico(d);
+      const texto = montarTextoRelatorio(false);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(function () {
+          showToast("📋 Relatório completo copiado!");
+        }).catch(function () {
+          copiarFallback(texto);
+        });
+      } else {
+        copiarFallback(texto);
+      }
+    }
+
+    function copiarFallback(texto) {
+      const ta = document.createElement("textarea");
+      ta.value = texto;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("📋 Copiado para a área de transferência!");
+    }
+
+    function adicionarBalaoChat(texto, autor) {
+      const box = document.getElementById("chat-messages");
+      const div = document.createElement("div");
+      div.className = "msg " + autor;
+      const hora = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      div.innerHTML = texto.split("\n").join("<br>") + '<span class="msg-time">' + hora + "</span>";
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function iniciarChatLocal() {
+      if (!validarCamposObrigatorios()) return;
+      const d = obterDadosChamado();
+      salvarChamadoNoHistorico(d);
+      adicionarBalaoChat(
+        "📋 Chamado #" + protocoloAtual + " [" + urgenciaSelecionada + "]\n" +
+        "Solicitante: " + d.nome + "\n" +
+        "Tipo: " + d.categoria + "\n" +
+        "Problema: " + d.desc,
+        "user"
+      );
+      switchTab("chat");
+      setTimeout(function () {
+        adicionarBalaoChat("Chamado #" + protocoloAtual + " registrado! Adicione mais detalhes abaixo ou toque em 'Encaminhar WhatsApp' acima.", "tech");
+      }, 350);
+    }
+
+    document.getElementById("btn-send-whatsapp").addEventListener("click", enviarChamadoWhatsApp);
+    document.getElementById("btn-send-email").addEventListener("click", enviarChamadoEmail);
+    document.getElementById("btn-start-chat").addEventListener("click", iniciarChatLocal);
+    document.getElementById("btn-copy-top").addEventListener("click", copiarResumoCompleto);
+    document.getElementById("btn-chat-whatsapp").addEventListener("click", enviarChamadoWhatsApp);
+    document.getElementById("btn-chat-copy").addEventListener("click", copiarResumoCompleto);
+    document.getElementById("btn-goto-remoto").addEventListener("click", function () { switchTab("remoto"); });
+
+    // Chat Input
+    function enviarMensagemChat() {
+      const input = document.getElementById("chat-input");
+      const texto = input.value.trim();
+      if (!texto) return;
+      historicoMensagens.push(texto);
+      adicionarBalaoChat(texto, "user");
+      input.value = "";
+    }
+
+    document.getElementById("btn-chat-add").addEventListener("click", enviarMensagemChat);
+    document.getElementById("chat-input").addEventListener("keypress", function (e) {
+      if (e.key === "Enter") enviarMensagemChat();
+    });
+
+    // Acesso Remoto
+    function selecionarDispositivo(tipo) {
+      dispositivoSelecionado = tipo;
+      document.querySelectorAll(".device-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-device") === tipo);
+      });
+      document.getElementById("fluxo-ios").classList.toggle("hidden", tipo !== "ios");
+      document.getElementById("fluxo-anydesk").classList.toggle("hidden", tipo === "ios");
+      document.getElementById("instrucoes-pc").classList.toggle("hidden", tipo !== "pc");
+      document.getElementById("instrucoes-android").classList.toggle("hidden", tipo !== "android");
+    }
+
+    document.querySelectorAll(".device-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        selecionarDispositivo(btn.getAttribute("data-device"));
+      });
+    });
+
+    function detectarDispositivoAutomatico() {
+      const badge = document.getElementById("device-detected-label");
+      if (isIOS) {
+        badge.textContent = "Dispositivo detectado: iPhone / iPad (iOS)";
+        selecionarDispositivo("ios");
+      } else if (isAndroid) {
+        badge.textContent = "Dispositivo detectado: Smartphone Android";
+        selecionarDispositivo("android");
+      } else {
+        badge.textContent = "Dispositivo detectado: Computador (PC / Mac)";
+        selecionarDispositivo("pc");
+      }
+    }
+
+    const inputAnyDesk = document.getElementById("custom-anydesk-id");
+    inputAnyDesk.addEventListener("input", function () {
+      const limpo = inputAnyDesk.value.replace(/\D/g, "");
+      const formatado = limpo.replace(/(\d{3})(?=\d)/g, "$1 ").trim();
+      inputAnyDesk.value = formatado;
+      anydeskIDAtual = formatado;
+      document.getElementById("anydesk-code").textContent = formatado || "--- --- ---";
+    });
+
+    function validarAutorizacaoRemota() {
+      if (!validarCamposObrigatorios()) return false;
+      if (!anydeskIDAtual || anydeskIDAtual.replace(/\s/g, "").length < 9) {
+        showToast("⚠️ Digite os 9 ou 10 números do seu AnyDesk.");
+        inputAnyDesk.focus();
+        return false;
+      }
+      if (!document.getElementById("lgpd-consent").checked) {
+        showToast("⚠️ Marque a caixa de autorização de acesso remoto.");
+        document.getElementById("lgpd-consent").focus();
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById("btn-anydesk-whatsapp").addEventListener("click", function () {
+      if (!validarAutorizacaoRemota()) return;
+      const d = obterDadosChamado();
+      const origem = dispositivoSelecionado === "android" ? "Android" : "Computador";
+      const nl = "\n";
+      const mensagem = "Olá! Autorizo o acesso remoto AnyDesk (" + origem + ") para suporte técnico." + nl +
+        "*Protocolo:* #" + protocoloAtual + nl +
+        "*Cliente:* " + d.nome + nl +
+        "*Celular:* " + d.celular + nl +
+        "*ID AnyDesk:* " + anydeskIDAtual + nl +
+        "*Autorização LGPD:* Confirmada pelo cliente";
+      window.location.href = "https://wa.me/" + CONFIG.whatsappNumero + "?text=" + encodeURIComponent(mensagem);
+    });
+
+    document.getElementById("btn-anydesk-email").addEventListener("click", function () {
+      if (!validarAutorizacaoRemota()) return;
+      const d = obterDadosChamado();
+      const nl = "\n";
+      const assunto = "[Acesso Remoto AnyDesk] #" + protocoloAtual + " - " + d.nome;
+      const corpo = "Protocolo: #" + protocoloAtual + nl + "Solicitante: " + d.nome + nl + "Celular: " + d.celular + nl + "ID AnyDesk: " + anydeskIDAtual + nl + "Autorização LGPD: Confirmada pelo cliente";
+      window.location.href = "mailto:" + CONFIG.emailSuporte + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
+    });
+
+    document.getElementById("btn-open-anydesk").addEventListener("click", function () {
+      window.location.href = "anydesk:";
+      showToast("Abrindo AnyDesk...");
+    });
+
+    document.getElementById("btn-download-anydesk").addEventListener("click", function () {
+      window.open("https://anydesk.com/pt/downloads", "_blank");
+    });
+
+    document.getElementById("btn-ios-whatsapp").addEventListener("click", function () {
+      if (!validarCamposObrigatorios()) return;
+      const d = obterDadosChamado();
+      const nl = "\n";
+      const mensagem = "Olá! Preciso de suporte no iPhone/iPad (iOS) via compartilhamento de tela." + nl +
+        "*Protocolo:* #" + protocoloAtual + nl +
+        "*Cliente:* " + d.nome + nl +
+        "*Celular:* " + d.celular;
+      window.location.href = "https://wa.me/" + CONFIG.whatsappNumero + "?text=" + encodeURIComponent(mensagem);
+    });
+
+    // Cartão Contato vCard
+    document.getElementById("btn-save-vcard").addEventListener("click", function () {
+      const nl = "\n";
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Gonçalves;Fábio;;;",
+        "FN:FABIODMG $UPORT& - Suporte TI",
+        "ORG:FABIODMG $UPORT&",
+        "TITLE:Analista de Suporte de TI",
+        "TEL;TYPE=CELL,VOICE:+5521995042184",
+        "EMAIL;TYPE=PREF,INTERNET:fabio.goncalves@outlook.com",
+        "END:VCARD"
+      ].join(nl);
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Contato-FABIODMG-SUPORTE.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("📇 Cartão de contato gerado!");
+    });
+
+    // Painel Técnico OS
+    document.getElementById("btn-toggle-os").addEventListener("click", function () {
+      document.getElementById("painel-os-tecnico").classList.toggle("hidden");
+    });
+
+    document.getElementById("btn-send-os").addEventListener("click", function () {
+      const d = obterDadosChamado();
+      const clienteNome = d.nome || "Cliente";
+      const solucao = document.getElementById("os-solucao").value.trim() || "Atendimento técnico realizado com sucesso.";
+      const status = document.getElementById("os-status").value;
+      const valor = document.getElementById("os-valor").value.trim();
+      const nl = "\n";
+      const linhaValor = valor ? (nl + "*Valor / Condição:* " + valor) : "";
+
+      const recibo = "✅ *COMPROVANTE DE ATENDIMENTO TI*" + nl +
+        "*Empresa:* " + CONFIG.marca + nl +
+        "*Protocolo:* #" + protocoloAtual + nl +
+        "*Cliente:* " + clienteNome + nl +
+        "*Status:* " + status + nl +
+        "*Serviço Executado:* " + solucao + linhaValor + nl +
+        "*Data:* " + new Date().toLocaleString("pt-BR") + nl +
+        "_Obrigado pela preferência!_";
+
+      window.location.href = "https://wa.me/?text=" + encodeURIComponent(recibo);
+    });
+
+    // Inicialização
+    configurarBarraInstalacao();
+    atualizarLabelsProtocolo();
+    carregarCadastroSalvo();
+    renderizarHistoricoChamados();
+    renderizarTelemetria();
+    detectarDispositivoAutomatico();
+  });
+</script>
+</body>
+</html>
