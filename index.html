@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="FABIODMG TI">
     <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='36' fill='%230b1120'/><rect x='6' y='6' width='168' height='168' rx='30' fill='%23131c31' stroke='%232563eb' stroke-width='6'/><text x='90' y='82' font-family='Arial,sans-serif' font-weight='900' font-size='30' fill='%23ffffff' text-anchor='middle'>FABIODMG</text><text x='90' y='124' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%2338bdf8' text-anchor='middle'>$UPORT%26</text></svg>">
-    <title>FABIODMG $UPORT&amp; | Central de Atendimento &amp; Suporte TI</title>
+    <title>FABIODMG $UPORT& | Central de Atendimento & Suporte TI</title>
     <link rel="manifest" href="manifest.json">
     <style>
         :root {
@@ -32,6 +32,102 @@
             --radius-sm: 8px;
         }
 
+        body.light-theme {
+            --bg-body: #f1f5f9;
+            --bg-wrapper: #ffffff;
+            --bg-card: #f8fafc;
+            --bg-input: #ffffff;
+            --border-color: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+        }
+
+        body.light-theme .brand-info h1,
+        body.light-theme .panel-title,
+        body.light-theme .install-instructions strong {
+            color: #0f172a;
+        }
+
+        body.light-theme .form-label,
+        body.light-theme .service-list,
+        body.light-theme .install-instructions {
+            color: #334155;
+        }
+
+        body.light-theme .input-control {
+            color: #0f172a;
+            border-color: #94a3b8;
+            background-color: #ffffff;
+        }
+
+        body.light-theme .input-control optgroup,
+        body.light-theme .input-control option {
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+
+        body.light-theme input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0);
+        }
+
+        body.light-theme .install-instructions,
+        body.light-theme .pix-box,
+        body.light-theme .file-upload-box {
+            background-color: #eff6ff;
+            border-color: #93c5fd;
+            color: #1e293b;
+        }
+
+        body.light-theme .pix-box.secondary {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        body.light-theme .pix-key {
+            color: #1d4ed8;
+        }
+
+        body.light-theme .pix-box.secondary .pix-key {
+            color: #0f172a;
+        }
+
+        body.light-theme .btn-dark-outline {
+            background-color: #e2e8f0;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        body.light-theme .btn-dark-outline:hover {
+            background-color: #cbd5e1;
+        }
+
+        body.light-theme .nav-tab:hover {
+            color: #0f172a;
+            background-color: rgba(15, 23, 42, 0.05);
+        }
+
+        body.light-theme .nav-tab.active {
+            color: #1d4ed8;
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        body.light-theme .cad-item {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+        }
+
+        body.light-theme .cad-subtab-btn {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        body.light-theme .cad-subtab-btn.active {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -46,7 +142,6 @@
             background-color: var(--bg-body);
             color: var(--text-primary);
             overflow-x: hidden;
-            -webkit-text-size-adjust: 100%;
         }
 
         body {
@@ -58,24 +153,14 @@
             transition: background-color 0.25s ease;
         }
 
-        body.light-theme {
-            --bg-body: #f1f5f9;
-            --bg-wrapper: #ffffff;
-            --bg-card: #f8fafc;
-            --bg-input: #ffffff;
-            --border-color: #cbd5e1;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-        }
-
         .app-wrapper {
             width: 100%;
-            max-width: 860px;
+            max-width: 820px;
             background-color: var(--bg-wrapper);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
             overflow: hidden;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
             display: flex;
             flex-direction: column;
         }
@@ -85,7 +170,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 1rem;
+            gap: 0.75rem;
             padding: 1.15rem 1.35rem;
             background-color: var(--bg-wrapper);
             border-bottom: 1px solid var(--border-color);
@@ -97,15 +182,15 @@
         }
 
         .brand-info h1 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 800;
             letter-spacing: 0.4px;
-            color: var(--text-primary);
+            color: #ffffff;
             line-height: 1.2;
         }
 
         .brand-info p {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
             margin-top: 3px;
             line-height: 1.35;
@@ -127,9 +212,9 @@
             border: 1px solid rgba(34, 197, 94, 0.45);
             color: #4ade80;
             font-size: 0.78rem;
-            font-weight: 700;
-            height: 36px;
-            padding: 0 0.85rem;
+            font-weight: 600;
+            height: 34px;
+            padding: 0 0.8rem;
             border-radius: 999px;
             cursor: pointer;
             user-select: none;
@@ -138,8 +223,8 @@
         }
 
         .status-dot {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             background-color: #22c55e;
             box-shadow: 0 0 6px #22c55e;
@@ -161,15 +246,20 @@
             background-color: var(--bg-input);
             border: 1px solid var(--border-color);
             color: #fbbf24;
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: var(--radius-sm);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 1rem;
+            font-size: 0.95rem;
             flex-shrink: 0;
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            border-color: #60a5fa;
         }
 
         /* BANNER INSTALAÇÃO */
@@ -197,62 +287,50 @@
             color: #1d4ed8;
             border: none;
             border-radius: 7px;
-            padding: 0.48rem 1rem;
+            padding: 0.45rem 0.95rem;
             font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
             flex-shrink: 0;
+            transition: background-color 0.2s, transform 0.1s;
         }
 
-        /* NAVEGAÇÃO POR ABAS (7 ABAS ALINHADAS) */
-        .nav-tabs-wrapper {
-            width: 100%;
-            background-color: var(--bg-body);
-            border-bottom: 1px solid var(--border-color);
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
+        .btn-install-top:hover {
+            background-color: #eff6ff;
         }
 
-        .nav-tabs-wrapper::-webkit-scrollbar {
-            display: none;
-        }
-
+        /* NAVEGAÇÃO POR ABAS - 7 ABAS */
         .nav-tabs {
             display: grid;
-            grid-template-columns: repeat(7, minmax(0, 1fr));
+            grid-template-columns: repeat(7, 1fr);
+            background-color: var(--bg-body);
+            border-bottom: 1px solid var(--border-color);
             width: 100%;
-            min-width: 100%;
         }
 
         .nav-tab {
-            min-height: 54px;
+            width: 100%;
+            min-height: 46px;
             background: transparent;
             border: none;
-            border-bottom: 3px solid transparent;
+            border-bottom: 2px solid transparent;
             color: var(--text-secondary);
-            padding: 0.55rem 0.35rem;
-            font-size: 0.77rem;
+            padding: 0.65rem 0.3rem;
+            font-size: 0.78rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.2rem;
+            gap: 0.25rem;
             text-align: center;
-            white-space: nowrap;
             transition: all 0.2s ease;
-        }
-
-        .nav-tab-icon {
-            font-size: 1rem;
-            line-height: 1;
+            line-height: 1.2;
         }
 
         .nav-tab:hover {
-            color: var(--text-primary);
+            color: #ffffff;
             background-color: rgba(255, 255, 255, 0.04);
         }
 
@@ -260,16 +338,6 @@
             color: #60a5fa;
             border-bottom-color: #3b82f6;
             background-color: rgba(59, 130, 246, 0.1);
-        }
-
-        body.light-theme .nav-tab:hover {
-            color: #0f172a;
-            background-color: rgba(15, 23, 42, 0.05);
-        }
-
-        body.light-theme .nav-tab.active {
-            color: #1d4ed8;
-            background-color: rgba(37, 99, 235, 0.1);
         }
 
         /* CONTEÚDO PRINCIPAL */
@@ -288,7 +356,7 @@
 
         .tab-pane.active {
             display: flex;
-            animation: fadeIn 0.2s ease;
+            animation: fadeIn 0.22s ease;
         }
 
         @keyframes fadeIn {
@@ -304,19 +372,20 @@
             padding: 1.25rem;
             display: flex;
             flex-direction: column;
-            gap: 0.95rem;
+            gap: 0.9rem;
+            margin: 0;
         }
 
         .panel-header {
             display: flex;
             flex-direction: column;
-            gap: 0.28rem;
+            gap: 0.3rem;
         }
 
         .panel-title {
-            font-size: 1.03rem;
+            font-size: 1rem;
             font-weight: 700;
-            color: var(--text-primary);
+            color: #f1f5f9;
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -324,12 +393,12 @@
         }
 
         .panel-subtitle {
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             color: var(--text-secondary);
             line-height: 1.45;
         }
 
-        /* SUB-ABAS DA ABA 7 */
+        /* SUB-ABAS DA ABA 7 (SEPARAÇÃO CLIENTES x TÉCNICOS) */
         .cad-subtabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -339,9 +408,9 @@
         .cad-subtab-btn {
             min-height: 46px;
             background-color: var(--bg-input);
-            border: 1px solid var(--border-color);
+            border: 1px solid #334155;
             border-radius: var(--radius-sm);
-            color: var(--text-primary);
+            color: #cbd5e1;
             font-size: 0.86rem;
             font-weight: 700;
             cursor: pointer;
@@ -350,20 +419,25 @@
             justify-content: center;
             gap: 0.45rem;
             padding: 0.55rem 0.75rem;
-            text-align: center;
             transition: all 0.2s ease;
+        }
+
+        .cad-subtab-btn:hover {
+            border-color: #60a5fa;
         }
 
         .cad-subtab-btn.active {
             background-color: var(--accent-blue);
             border-color: #3b82f6;
             color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
         }
 
         .cad-subtab-btn.partner.active {
             background-color: var(--accent-amber);
             border-color: #fbbf24;
             color: #0b1120;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
         }
 
         .cad-section {
@@ -377,10 +451,10 @@
         }
 
         .cad-item {
-            background-color: var(--bg-wrapper);
-            border: 1px solid var(--border-color);
+            background-color: #0f172a;
+            border: 1px solid #26334d;
             border-radius: var(--radius-sm);
-            padding: 0.95rem 1rem;
+            padding: 0.9rem 1rem;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
@@ -390,10 +464,10 @@
 
         .cad-item-info {
             flex: 1;
-            min-width: 210px;
+            min-width: 200px;
             display: flex;
             flex-direction: column;
-            gap: 0.28rem;
+            gap: 0.25rem;
         }
 
         .cad-badge-client {
@@ -427,9 +501,16 @@
         }
 
         .cad-item-meta {
-            font-size: 0.81rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
-            line-height: 1.5;
+            line-height: 1.45;
+        }
+
+        .cad-item-actions {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            align-items: center;
         }
 
         .btn-cad-del {
@@ -438,26 +519,30 @@
             color: #f87171;
             font-size: 0.76rem;
             font-weight: 700;
-            padding: 0.42rem 0.75rem;
+            padding: 0.42rem 0.7rem;
             border-radius: 6px;
             cursor: pointer;
         }
 
-        /* LISTAS E FORMULÁRIOS */
+        .btn-cad-del:hover {
+            background-color: rgba(220, 38, 38, 0.28);
+        }
+
+        /* LISTA DE SERVIÇOS ALINHADA */
         .service-list {
             list-style: none;
             display: flex;
             flex-direction: column;
             gap: 0.55rem;
-            font-size: 0.85rem;
-            color: var(--text-primary);
+            font-size: 0.84rem;
+            color: #cbd5e1;
         }
 
         .service-list li {
             display: flex;
             align-items: flex-start;
             gap: 0.55rem;
-            line-height: 1.45;
+            line-height: 1.4;
         }
 
         .service-list li::before {
@@ -467,6 +552,7 @@
             flex-shrink: 0;
         }
 
+        /* FORMULÁRIOS E CAMPOS ALINHADOS */
         .form-stack {
             display: flex;
             flex-direction: column;
@@ -475,9 +561,9 @@
 
         .form-grid-2 {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: 1fr 1fr;
             gap: 0.85rem;
-            align-items: start;
+            align-items: end;
         }
 
         .form-group {
@@ -489,27 +575,44 @@
 
         .form-label {
             display: block;
-            font-size: 0.81rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            color: var(--text-primary);
-            line-height: 1.3;
+            color: #cbd5e1;
         }
 
         .input-control {
             width: 100%;
-            min-height: 46px;
+            min-height: 44px;
             background-color: var(--bg-input);
-            border: 1px solid var(--border-color);
+            border: 1px solid #334155;
             border-radius: var(--radius-sm);
             padding: 0.65rem 0.85rem;
-            color: var(--text-primary);
+            color: #f8fafc;
             font-size: 16px;
             line-height: 1.4;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         textarea.input-control {
             min-height: 92px;
             resize: vertical;
+        }
+
+        .input-control optgroup {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-weight: 700;
+        }
+
+        .input-control option {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 0.45rem;
+        }
+
+        .input-control::placeholder {
+            color: #94a3b8;
+            font-size: 0.88rem;
         }
 
         .input-control:focus {
@@ -518,126 +621,16 @@
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
         }
 
-        .input-control::placeholder {
-            color: var(--text-secondary);
-            font-size: 0.88rem;
-        }
-
-        /* BOTÕES */
-        .action-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-            width: 100%;
-        }
-
-        .btn-block {
-            width: 100%;
-            min-height: 46px;
-            padding: 0.72rem 1rem;
-            border: none;
-            border-radius: var(--radius-sm);
-            font-size: 0.9rem;
-            font-weight: 700;
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            text-align: center;
-            line-height: 1.25;
         }
 
-        .btn-amber { background-color: var(--accent-amber); color: #ffffff; }
-        .btn-red { background-color: var(--accent-red); color: #ffffff; }
-        .btn-green { background-color: var(--accent-green); color: #ffffff; }
-        .btn-blue { background-color: var(--accent-blue); color: #ffffff; }
-        .btn-orange { background-color: #ea580c; color: #ffffff; }
-
-        .btn-dark-outline {
-            background-color: var(--bg-wrapper);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-        }
-
-        /* BOXES AUXILIARES */
-        .install-instructions,
-        .remote-fee-notice,
-        .payment-guarantee-box,
-        .pay-info-box {
-            background-color: var(--bg-wrapper);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            padding: 0.95rem 1rem;
-            font-size: 0.83rem;
-            color: var(--text-secondary);
-            line-height: 1.55;
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-        }
-
-        .remote-fee-notice {
-            border-left: 4px solid #3b82f6;
-        }
-
-        .remote-fee-link {
-            background: none;
-            border: none;
-            color: #60a5fa;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: left;
-            text-decoration: underline;
-            align-self: flex-start;
-        }
-
-        .protocol-active-bar {
-            background-color: var(--bg-wrapper);
-            border: 1px solid var(--border-color);
-            border-left: 4px solid #38bdf8;
-            border-radius: var(--radius-sm);
-            padding: 0.85rem 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .protocol-label {
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            display: block;
-        }
-
-        .protocol-code {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 1.08rem;
-            font-weight: 800;
-            color: #38bdf8;
-        }
-
-        .btn-proto-sm {
-            min-height: 36px;
-            padding: 0.4rem 0.8rem;
-            border-radius: 7px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-input);
-            color: var(--text-primary);
-        }
-
-        /* REMOTO */
+        /* ABA REMOTO - DETECÇÃO DE DISPOSITIVO E CARD ANYDESK */
         .device-pill {
             display: inline-flex;
             align-items: center;
+            gap: 0.4rem;
             background-color: rgba(37, 99, 235, 0.18);
             border: 1px solid rgba(59, 130, 246, 0.45);
             color: #60a5fa;
@@ -648,27 +641,55 @@
             align-self: flex-start;
         }
 
+        body.light-theme .device-pill {
+            background-color: #dbeafe;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+        }
+
         .device-selector-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 0.65rem;
         }
 
         .device-btn {
             min-height: 44px;
             background-color: var(--bg-input);
-            border: 1px solid var(--border-color);
+            border: 1px solid #334155;
             border-radius: var(--radius-sm);
-            color: var(--text-primary);
-            font-size: 0.84rem;
+            color: #e2e8f0;
+            font-size: 0.85rem;
             font-weight: 700;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
             padding: 0.55rem 0.6rem;
+            transition: all 0.18s ease;
+        }
+
+        .device-btn:hover {
+            border-color: #60a5fa;
         }
 
         .device-btn.active {
             background-color: var(--accent-blue);
             border-color: #3b82f6;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+
+        body.light-theme .device-btn {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        body.light-theme .device-btn.active {
+            background-color: var(--accent-blue);
+            border-color: #2563eb;
             color: #ffffff;
         }
 
@@ -682,15 +703,25 @@
             gap: 0.9rem;
         }
 
+        body.light-theme .anydesk-card-box {
+            background-color: #fff5f5;
+            border-color: #fca5a5;
+        }
+
         .anydesk-card-title {
             font-size: 1.02rem;
             font-weight: 800;
             color: #f87171;
+            line-height: 1.3;
+        }
+
+        body.light-theme .anydesk-card-title {
+            color: #dc2626;
         }
 
         .anydesk-digits-display {
-            background-color: var(--bg-wrapper);
-            border: 1px solid var(--border-color);
+            background-color: #0f172a;
+            border: 1px solid #26334d;
             border-radius: var(--radius-sm);
             padding: 0.9rem 1rem;
             text-align: center;
@@ -699,37 +730,451 @@
             font-weight: 800;
             letter-spacing: 3px;
             color: #f87171;
+            user-select: all;
         }
 
-        .auth-consent-box,
-        .pay-consent-box {
-            background-color: rgba(34, 197, 94, 0.08);
-            border: 1px solid rgba(34, 197, 94, 0.35);
+        body.light-theme .anydesk-digits-display {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+            color: #dc2626;
+        }
+
+        .payment-guarantee-box {
+            background-color: rgba(22, 163, 74, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1rem;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        .payment-guarantee-box strong {
+            color: #4ade80;
+        }
+
+        body.light-theme .payment-guarantee-box {
+            background-color: #f0fdf4;
+            border-color: #86efac;
+            color: #1e293b;
+        }
+
+        body.light-theme .payment-guarantee-box strong {
+            color: #15803d;
+        }
+
+        .auth-consent-box {
+            background-color: rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.4);
             border-radius: var(--radius-sm);
             padding: 0.95rem 1rem;
             display: flex;
             align-items: flex-start;
             gap: 0.75rem;
             cursor: pointer;
-            font-size: 0.82rem;
-            line-height: 1.5;
-            color: var(--text-primary);
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
 
-        .auth-consent-box input,
-        .pay-consent-box input {
+        .auth-consent-box:hover {
+            border-color: #f87171;
+        }
+
+        .auth-consent-box input[type="checkbox"] {
             width: 20px;
             height: 20px;
             margin-top: 2px;
+            accent-color: #2563eb;
+            cursor: pointer;
             flex-shrink: 0;
         }
 
-        /* PAGAMENTO */
-        .pay-fee-banner {
-            background-color: var(--bg-wrapper);
-            border: 1px solid var(--border-color);
+        .auth-consent-text {
+            font-size: 0.81rem;
+            color: #f1f5f9;
+            line-height: 1.5;
+        }
+
+        body.light-theme .auth-consent-box {
+            background-color: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        body.light-theme .auth-consent-text {
+            color: #1e293b;
+        }
+
+        .terms-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+
+        .terms-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            line-height: 1.45;
+        }
+
+        .terms-list li::before {
+            content: "•";
+            color: #60a5fa;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        body.light-theme .terms-list {
+            color: #334155;
+        }
+
+        @media (max-width: 480px) {
+            .device-selector-grid,
+            .cad-subtabs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* AVISO TAXA DE ATENDIMENTO REMOTO (ABA CHAMADO) */
+        .remote-fee-notice {
+            background-color: rgba(37, 99, 235, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            border-left: 4px solid #3b82f6;
             border-radius: var(--radius-sm);
-            padding: 0.95rem 1.15rem;
+            padding: 0.9rem 1rem;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .remote-fee-notice strong {
+            color: #93c5fd;
+        }
+
+        .remote-fee-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: none;
+            border: none;
+            padding: 0;
+            color: #60a5fa;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: underline;
+            align-self: flex-start;
+            transition: color 0.15s ease;
+        }
+
+        .remote-fee-link:hover {
+            color: #93c5fd;
+        }
+
+        body.light-theme .remote-fee-notice {
+            background-color: #eff6ff;
+            border-color: #93c5fd;
+            border-left-color: #2563eb;
+            color: #1e293b;
+        }
+
+        body.light-theme .remote-fee-notice strong {
+            color: #1d4ed8;
+        }
+
+        body.light-theme .remote-fee-link {
+            color: #1d4ed8;
+        }
+
+        body.light-theme .remote-fee-link:hover {
+            color: #1e40af;
+        }
+
+        /* ÁREA DE UPLOAD DE FOTO / PRINT DA TELA */
+        .file-upload-box {
+            background-color: #0f172a;
+            border: 1px dashed #3b82f6;
+            border-radius: var(--radius-sm);
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .file-upload-box:hover {
+            border-color: #60a5fa;
+        }
+
+        .file-upload-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .file-upload-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            color: #f8fafc;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.5rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .file-upload-btn:hover {
+            background-color: #334155;
+            border-color: #60a5fa;
+        }
+
+        .file-upload-status {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            flex: 1;
+            min-width: 160px;
+            word-break: break-word;
+        }
+
+        .file-preview-container {
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(51, 65, 85, 0.6);
+        }
+
+        .file-preview-container.has-file {
+            display: flex;
+        }
+
+        .file-preview-thumb {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            flex-shrink: 0;
+        }
+
+        .file-preview-info {
+            flex: 1;
+            min-width: 0;
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+
+        body.light-theme .file-preview-info {
+            color: #334155;
+        }
+
+        .btn-remove-file {
+            background-color: rgba(220, 38, 38, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #f87171;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-remove-file:hover {
+            background-color: rgba(220, 38, 38, 0.25);
+        }
+
+        .file-hint {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            line-height: 1.35;
+        }
+
+        /* GRUPOS DE BOTÕES UNIFORMES */
+        .action-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            width: 100%;
+        }
+
+        .btn-block {
+            width: 100%;
+            min-height: 46px;
+            padding: 0.72rem 1rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            text-align: center;
+            line-height: 1.25;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn-block:active {
+            transform: scale(0.99);
+        }
+
+        .btn-amber {
+            background-color: var(--accent-amber);
+            color: #ffffff;
+        }
+        .btn-amber:hover { background-color: var(--accent-amber-hover); }
+
+        .btn-red {
+            background-color: var(--accent-red);
+            color: #ffffff;
+        }
+        .btn-red:hover { background-color: var(--accent-red-hover); }
+
+        .btn-green {
+            background-color: var(--accent-green);
+            color: #ffffff;
+        }
+        .btn-green:hover { background-color: var(--accent-green-hover); }
+
+        .btn-blue {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+        }
+        .btn-blue:hover { background-color: var(--accent-blue-hover); }
+
+        .btn-dark-outline {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            color: #f8fafc;
+        }
+        .btn-dark-outline:hover {
+            background-color: #1e293b;
+            border-color: #475569;
+        }
+
+        /* CAIXAS DE INSTRUÇÃO */
+        .install-instructions {
+            background-color: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: var(--radius-sm);
+            padding: 0.95rem;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .install-instructions strong {
+            color: #ffffff;
+        }
+
+        /* GRADE PIX ALINHADA */
+        .pix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+        }
+
+        .pix-box {
+            background-color: #0f172a;
+            border: 1px dashed #3b82f6;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .pix-box.secondary {
+            border-color: #475569;
+            background-color: rgba(15, 23, 42, 0.75);
+        }
+
+        .pix-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .pix-badge.primary {
+            background-color: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+        }
+
+        .pix-badge.secondary {
+            background-color: rgba(148, 163, 184, 0.15);
+            color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .pix-key {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.05rem;
+            color: #60a5fa;
+            font-weight: 700;
+            word-break: break-all;
+            padding: 0.2rem 0;
+        }
+
+        .pix-box.secondary .pix-key {
+            color: #e2e8f0;
+        }
+
+        .pix-owner {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
+
+        .btn-copy-sm {
+            min-height: 40px;
+            padding: 0.5rem 0.85rem;
+            font-size: 0.82rem;
+            margin-top: 0.25rem;
+        }
+
+        /* FOOTER */
+        .app-footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.76rem;
+            color: #64748b;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-body);
+        }
+
+        /* CARD PROTOCOLO ATIVO (ABA CHAMADO) */
+        .protocol-active-bar {
+            background-color: #0b1324;
+            border: 1px solid #26334d;
+            border-left: 4px solid #38bdf8;
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 1rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -737,581 +1182,139 @@
             flex-wrap: wrap;
         }
 
-        .pay-fee-banner-value {
-            font-size: 1.35rem;
+        .protocol-info-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .protocol-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+
+        .protocol-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.08rem;
             font-weight: 800;
-            color: #4ade80;
+            color: #38bdf8;
+            letter-spacing: 0.4px;
         }
 
-        .pay-methods-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.75rem;
+        .protocol-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
         }
 
-        .pay-method-btn {
-            background-color: var(--bg-wrapper);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            padding: 0.85rem 0.75rem;
+        .btn-proto-sm {
+            min-height: 36px;
+            padding: 0.4rem 0.75rem;
+            border-radius: 7px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            transition: all 0.15s ease;
+        }
+
+        .btn-proto-copy {
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            color: #f8fafc;
+        }
+
+        .btn-proto-copy:hover {
+            border-color: #38bdf8;
+            color: #38bdf8;
+        }
+
+        .btn-proto-new {
+            background-color: rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            color: #60a5fa;
+        }
+
+        .btn-proto-new:hover {
+            background-color: rgba(37, 99, 235, 0.32);
+            color: #93c5fd;
+        }
+
+        body.light-theme .protocol-active-bar {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+            border-left-color: #2563eb;
+        }
+
+        body.light-theme .protocol-code {
+            color: #1d4ed8;
+        }
+
+        body.light-theme .btn-proto-copy {
+            background-color: #ffffff;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        body.light-theme .btn-proto-new {
+            background-color: #dbeafe;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+        }
+
+        /* QR CODE PIX & LINK DE CARTÃO */
+        .pix-qr-wrapper {
+            width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.25rem;
-            cursor: pointer;
-            text-align: center;
-            color: var(--text-primary);
-        }
-
-        .pay-method-btn.active {
-            background-color: rgba(22, 163, 74, 0.14);
-            border: 1.5px solid #22c55e;
-            color: #4ade80;
-        }
-
-        .pay-method-title {
-            font-size: 0.88rem;
-            font-weight: 700;
-        }
-
-        .pay-method-sub {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-        }
-
-        .pay-detail-panel {
-            background-color: rgba(22, 163, 74, 0.08);
-            border: 1px dashed #22c55e;
-            border-radius: var(--radius-sm);
-            padding: 1.05rem;
-            display: flex;
-            flex-direction: column;
             gap: 0.65rem;
-        }
-
-        .pix-qr-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.6rem;
+            margin: 0.6rem auto;
+            text-align: center;
         }
 
         .pix-qr-frame {
-            width: 240px;
-            height: 240px;
+            width: 276px;
+            height: 276px;
             max-width: 100%;
-            background: #ffffff;
+            margin: 0 auto;
+            background-color: #ffffff;
             padding: 10px;
-            border-radius: 14px;
+            border-radius: 16px;
             border: 3px solid #22c55e;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
             display: flex;
             align-items: center;
             justify-content: center;
+            box-sizing: border-box;
         }
 
         .pix-qr-frame img {
-            width: 100%;
-            height: 100%;
+            width: 252px;
+            height: 252px;
+            max-width: 100%;
+            max-height: 100%;
             object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            image-rendering: pixelated;
         }
 
-        .pay-detail-key {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #4ade80;
-            text-align: center;
-        }
-
-        .btn-copy-dark {
-            width: 100%;
-            min-height: 44px;
-            background-color: var(--bg-wrapper);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            color: var(--text-primary);
-            font-size: 0.84rem;
+        .pix-qr-caption {
+            font-size: 0.82rem;
+            color: #86efac;
             font-weight: 700;
-            cursor: pointer;
-        }
-
-        .app-footer {
             text-align: center;
-            padding: 1rem;
-            font-size: 0.78rem;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--border-color);
-            background-color: var(--bg-body);
+            width: 100%;
         }
 
-        /* RESPONSIVIDADE CELULAR */
-        @media (max-width: 720px) {
-            body {
-                padding: 0;
-            }
-
-            .app-wrapper {
-                border-radius: 0;
-                border: none;
-                min-height: 100vh;
-            }
-
-            .app-header {
-                padding: 1rem;
-            }
-
-            .brand-info h1 {
-                font-size: 1.1rem;
-            }
-
-            .install-banner {
-                padding: 0.75rem 1rem;
-                flex-direction: column;
-                align-items: stretch;
-                text-align: center;
-            }
-
-            .install-banner-text {
-                justify-content: center;
-            }
-
-            .nav-tabs {
-                display: flex;
-                width: max-content;
-                min-width: 100%;
-            }
-
-            .nav-tab {
-                flex: 0 0 auto;
-                min-width: 92px;
-                padding: 0.6rem 0.75rem;
-            }
-
-            .main-content {
-                padding: 1rem;
-            }
-
-            .panel-card {
-                padding: 1rem;
-            }
-
-            .form-grid-2,
-            .device-selector-grid,
-            .pay-methods-grid,
-            .cad-subtabs {
-                grid-template-columns: 1fr;
-            }
-
-            .app-footer {
-                margin-top: auto;
-            }
-        }
-    </style>
-</head>
-<body>
-
-<div class="app-wrapper">
-    <header class="app-header">
-        <div class="brand-info">
-            <h1>FABIODMG $UPORT&amp;</h1>
-            <p>Atendimento &amp; Manutenção em Suporte TI</p>
-        </div>
-        <div class="header-controls">
-            <div id="statusToggle" class="status-badge" onclick="alternarStatus()" title="Clique para alternar Online/Offline">
-                <span class="status-dot"></span>
-                <span id="statusText">Online</span>
-            </div>
-            <button type="button" id="themeBtn" class="theme-btn" onclick="alternarTema()" title="Alternar tema" aria-label="Alternar tema">☀️</button>
-        </div>
-    </header>
-
-    <div class="install-banner">
-        <div class="install-banner-text">
-            <span>💻</span>
-            <span>Instale o App de Suporte no seu computador ou celular</span>
-        </div>
-        <button type="button" class="btn-install-top" onclick="instalarPWA()">Instalar App</button>
-    </div>
-
-    <div class="nav-tabs-wrapper">
-        <nav class="nav-tabs" aria-label="Menu Principal">
-            <button type="button" class="nav-tab active" onclick="selecionarAba('tab-inicio', this)">
-                <span class="nav-tab-icon">🏠</span><span>1. Início</span>
-            </button>
-            <button type="button" class="nav-tab" onclick="selecionarAba('tab-chamado', this)">
-                <span class="nav-tab-icon">📋</span><span>2. Chamado</span>
-            </button>
-            <button type="button" class="nav-tab" onclick="selecionarAba('tab-agenda', this)">
-                <span class="nav-tab-icon">📅</span><span>3. Agenda</span>
-            </button>
-            <button type="button" class="nav-tab" onclick="selecionarAba('tab-remoto', this)">
-                <span class="nav-tab-icon">🖥️</span><span>4. Remoto</span>
-            </button>
-            <button type="button" class="nav-tab" onclick="selecionarAba('tab-pagamento', this)">
-                <span class="nav-tab-icon">💳</span><span>5. Pagamento</span>
-            </button>
-            <button type="button" class="nav-tab" onclick="selecionarAba('tab-mais', this)">
-                <span class="nav-tab-icon">➕</span><span>6. Contato</span>
-            </button>
-            <button type="button" class="nav-tab" onclick="selecionarAba('tab-cadastros', this)">
-                <span class="nav-tab-icon">👥</span><span>7. Cadastros</span>
-            </button>
-        </nav>
-    </div>
-
-    <main class="main-content">
-
-        <!-- ABA 1: INÍCIO -->
-        <section id="tab-inicio" class="tab-pane active">
-            <div class="panel-card">
-                <div class="panel-header">
-                    <h2 class="panel-title">⚡ Atendimento Imediato &amp; Sessão Remota</h2>
-                    <p class="panel-subtitle">Conecte-se rapidamente ou fale direto pelo WhatsApp e E-mail.</p>
-                </div>
-                <div class="action-stack">
-                    <a href="anydesk:" onclick="abrirAnyDesk(event)" class="btn-block btn-red">🖥️ Iniciar Sessão Remota (AnyDesk)</a>
-                    <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20preciso%20de%20suporte%20t%C3%A9cnico!" target="_blank" rel="noopener" class="btn-block btn-green">💬 Suporte Imediato via WhatsApp (21) 99504-2184</a>
-                    <a href="mailto:fabio.goncalves@outlook.com?subject=Solicita%C3%A7%C3%A3o%20de%20Suporte%20TI" class="btn-block btn-blue">✉️ E-mail: fabio.goncalves@outlook.com</a>
-                </div>
-            </div>
-
-            <div class="panel-card">
-                <div class="panel-header">
-                    <h2 class="panel-title">🛠️ Serviços Especializados</h2>
-                    <p class="panel-subtitle">Soluções completas em suporte técnico remoto e presencial:</p>
-                </div>
-                <ul class="service-list">
-                    <li>Suporte Técnico Remoto ágil e seguro via AnyDesk</li>
-                    <li>Formatação com Imagem Windows Customizada e Otimizada</li>
-                    <li>Manutenção Preventiva, Limpeza e Upgrade de SSD/RAM</li>
-                    <li>Configuração de Redes, Roteadores, Wi-Fi e Impressoras</li>
-                </ul>
-                <button type="button" class="btn-block btn-amber" onclick="irParaAbaIndex(2)">📅 Ir para Agenda de Atendimento</button>
-            </div>
-        </section>
-
-        <!-- ABA 2: CHAMADO -->
-        <section id="tab-chamado" class="tab-pane">
-            <div class="panel-card">
-                <div class="panel-header">
-                    <h2 class="panel-title">📋 Abrir Novo Chamado Técnico</h2>
-                    <p class="panel-subtitle">Preencha os dados abaixo para enviar sua solicitação diretamente para o atendimento.</p>
-                </div>
-
-                <div class="protocol-active-bar">
-                    <div>
-                        <span class="protocol-label">Protocolo Ativo</span>
-                        <span id="protocoloAtivoTexto" class="protocol-code">#TI-2026-830</span>
-                    </div>
-                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                        <button type="button" class="btn-proto-sm" onclick="copiarProtocoloAtivo()">📋 Copiar</button>
-                        <button type="button" class="btn-proto-sm" onclick="gerarNovoProtocolo()">🔄 Novo ID</button>
-                    </div>
-                </div>
-
-                <div class="remote-fee-notice">
-                    <div><strong>💳 Taxa de Atendimento Remoto:</strong> Caso o acesso remoto seja aceito e aprovado por você, será cobrada uma taxa antecipada de <strong>R$ 50,00</strong> (devolução imediata caso a demanda não seja resolvida).</div>
-                    <button type="button" class="remote-fee-link" onclick="irParaAbaIndex(4)">Ver opções de pagamento e termos completos →</button>
-                </div>
-
-                <form class="form-stack" onsubmit="enviarChamadoWpp(event)">
-                    <div class="form-group">
-                        <label class="form-label" for="chamadoNome">Nome / Empresa</label>
-                        <input type="text" id="chamadoNome" class="input-control" required placeholder="Ex: João Silva">
-                    </div>
-
-                    <div class="form-grid-2">
-                        <div class="form-group">
-                            <label class="form-label" for="chamadoTel">WhatsApp de Contato</label>
-                            <input type="tel" id="chamadoTel" class="input-control" required placeholder="(21) 99504-2184">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="chamadoAnydesk">ID AnyDesk (Opcional)</label>
-                            <input type="text" id="chamadoAnydesk" class="input-control" placeholder="Ex: 123 456 789">
-                        </div>
-                    </div>
-
-                    <div class="form-grid-2">
-                        <div class="form-group">
-                            <label class="form-label" for="chamadoTipo">Tipo de Atendimento</label>
-                            <select id="chamadoTipo" class="input-control" required>
-                                <optgroup label="🔴 INCIDENTES (Falhas e Erros)">
-                                    <option value="[Incidente] Acesso Remoto Urgente (AnyDesk)">Acesso Remoto Urgente (AnyDesk)</option>
-                                    <option value="[Incidente] Computador não liga / Tela azul / Travando">Computador não liga / Tela azul / Travando</option>
-                                    <option value="[Incidente] Lentidão extrema no sistema ou navegador">Lentidão extrema no sistema ou navegador</option>
-                                    <option value="[Incidente] Sem acesso à Internet / Wi-Fi / Rede">Sem acesso à Internet / Wi-Fi / Rede</option>
-                                    <option value="[Incidente] Impressora ou Scanner offline">Impressora ou Scanner offline</option>
-                                    <option value="[Incidente] Erro no E-mail ou Pacote Office">Erro no E-mail ou Pacote Office</option>
-                                </optgroup>
-                                <optgroup label="🔵 SOLICITAÇÕES DE SERVIÇO">
-                                    <option value="[Solicitação] Instalação / Atualização de Software">Instalação / Atualização de Software</option>
-                                    <option value="[Solicitação] Formatação / Imagem Windows Otimizada">Formatação / Imagem Windows Otimizada</option>
-                                    <option value="[Solicitação] Backup / Restauração de Arquivos">Backup / Restauração de Arquivos</option>
-                                    <option value="[Solicitação] Manutenção Preventiva / Upgrade">Manutenção Preventiva / Upgrade</option>
-                                </optgroup>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="chamadoUrgencia">Nível de Urgência</label>
-                            <select id="chamadoUrgencia" class="input-control" required>
-                                <option value="🟢 Baixa">🟢 Baixa — Sem impacto imediato</option>
-                                <option value="🟡 Média" selected>🟡 Média — Impacto parcial na rotina</option>
-                                <option value="🟠 Alta">🟠 Alta — Serviço essencial afetado</option>
-                                <option value="🔴 Crítica">🔴 Crítica — Trabalho parado / Urgente</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="chamadoDesc">Descrição do Problema ou Solicitação</label>
-                        <textarea id="chamadoDesc" class="input-control" required placeholder="Descreva o que está acontecendo ou o que precisa..."></textarea>
-                    </div>
-
-                    <button type="submit" class="btn-block btn-blue">🚀 Enviar Chamado via WhatsApp</button>
-                </form>
-            </div>
-        </section>
-
-        <!-- ABA 3: AGENDA -->
-        <section id="tab-agenda" class="tab-pane">
-            <div class="panel-card">
-                <div class="panel-header">
-                    <h2 class="panel-title">📅 Agenda de Atendimento</h2>
-                    <p class="panel-subtitle">Segunda a Sexta: 18:30 às 22:00 | Sábados e Domingos: 09:00 às 18:00</p>
-                </div>
-                <form class="form-stack" onsubmit="enviarAgendamentoWpp(event)">
-                    <div class="form-grid-2">
-                        <div class="form-group">
-                            <label class="form-label" for="agendaNome">Nome / Empresa</label>
-                            <input type="text" id="agendaNome" class="input-control" required placeholder="Ex: Maria Souza">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="agendaData">Data Desejada</label>
-                            <input type="date" id="agendaData" class="input-control" required>
-                        </div>
-                    </div>
-                    <div class="form-grid-2">
-                        <div class="form-group">
-                            <label class="form-label" for="agendaHora">Horário</label>
-                            <select id="agendaHora" class="input-control" required>
-                                <option value="" disabled selected>Selecione o horário</option>
-                                <option value="09:00">09:00 (Sáb/Dom)</option>
-                                <option value="10:30">10:30 (Sáb/Dom)</option>
-                                <option value="14:00">14:00 (Sáb/Dom)</option>
-                                <option value="16:00">16:00 (Sáb/Dom)</option>
-                                <option value="18:30">18:30 (Seg a Sex)</option>
-                                <option value="19:30">19:30 (Seg a Sex)</option>
-                                <option value="20:30">20:30 (Seg a Sex)</option>
-                                <option value="21:00">21:00 (Seg a Sex)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="agendaModalidade">Modalidade</label>
-                            <select id="agendaModalidade" class="input-control">
-                                <option value="Suporte Remoto (AnyDesk)">Suporte Remoto (AnyDesk)</option>
-                                <option value="Visita Presencial (São Gonçalo / Niterói)">Visita Presencial (São Gonçalo / Niterói)</option>
-                                <option value="Formatação / Imagem Windows">Formatação / Imagem Windows</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-block btn-amber">📅 Solicitar Agendamento via WhatsApp</button>
-                </form>
-            </div>
-        </section>
-
-        <!-- ABA 4: REMOTO -->
-        <section id="tab-remoto" class="tab-pane">
-            <div class="panel-card">
-                <div id="deviceDetectedBadge" class="device-pill">Dispositivo detectado: Computador (PC / Mac)</div>
-                <div class="panel-header">
-                    <h2 class="panel-title">Onde você precisa de suporte?</h2>
-                </div>
-                <div class="device-selector-grid">
-                    <button type="button" id="btnDevPC" class="device-btn active" onclick="selecionarDispositivo('PC / Mac', this)">💻 PC / Mac</button>
-                    <button type="button" id="btnDevAndroid" class="device-btn" onclick="selecionarDispositivo('Android', this)">🤖 Android</button>
-                    <button type="button" id="btnDevIOS" class="device-btn" onclick="selecionarDispositivo('iPhone / iPad', this)">🍎 iPhone / iPad</button>
-                </div>
-
-                <div class="anydesk-card-box">
-                    <div>
-                        <div class="anydesk-card-title">Suporte Remoto via AnyDesk</div>
-                        <p class="panel-subtitle" style="margin-top: 0.25rem;">Informe o número exibido em <strong>"Este posto de trabalho"</strong> no seu AnyDesk:</p>
-                    </div>
-                    <div id="anydeskDigitsDisplay" class="anydesk-digits-display">--- --- ---</div>
-                    <div class="form-group">
-                        <label class="form-label" for="remotoAnydeskInput">Endereço AnyDesk (9 ou 10 dígitos):</label>
-                        <input type="text" id="remotoAnydeskInput" class="input-control" inputmode="numeric" maxlength="14" placeholder="Ex: 482 910 374" oninput="atualizarVisorAnyDesk(this)">
-                    </div>
-
-                    <label class="auth-consent-box" for="remotoAutorizacaoCheck">
-                        <input type="checkbox" id="remotoAutorizacaoCheck">
-                        <span>Autorizo o técnico responsável (<strong>FABIODMG $UPORT&amp;</strong>) a realizar acesso remoto temporário e declaro ciência da taxa antecipada de <strong>R$ 50,00</strong> (com devolução imediata caso a demanda não seja concluída).</span>
-                    </label>
-
-                    <div class="action-stack">
-                        <button type="button" class="btn-block btn-green" onclick="enviarAcessoRemotoWpp()">Enviar ID AnyDesk no WhatsApp</button>
-                        <button type="button" class="btn-block btn-blue" onclick="irParaAbaIndex(4)">Ir para Opções de Pagamento (R$ 50,00)</button>
-                        <button type="button" class="btn-block btn-orange" onclick="enviarAcessoRemotoEmail()">Enviar ID AnyDesk por E-mail</button>
-                        <a href="anydesk:" onclick="abrirAnyDesk(event)" class="btn-block btn-dark-outline">Abrir Aplicativo AnyDesk</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ABA 5: PAGAMENTO -->
-        <section id="tab-pagamento" class="tab-pane">
-            <div class="panel-card">
-                <div class="panel-header">
-                    <h2 class="panel-title">💳 Pagamento &amp; Garantia de Atendimento</h2>
-                    <p class="panel-subtitle">Transparência total antes de iniciar a sessão de suporte remoto:</p>
-                </div>
-                <div class="pay-fee-banner">
-                    <span>Taxa Antecipada de Suporte Remoto</span>
-                    <span class="pay-fee-banner-value">R$ 50,00</span>
-                </div>
-                <div class="pay-methods-grid">
-                    <button type="button" class="pay-method-btn active" onclick="selecionarFormaPagamento('PIX Instantâneo', this)">
-                        <span class="pay-method-title">⚡ PIX Instantâneo</span>
-                        <span class="pay-method-sub">Liberação na hora</span>
-                    </button>
-                    <button type="button" class="pay-method-btn" onclick="selecionarFormaPagamento('Cartão de Crédito', this)">
-                        <span class="pay-method-title">💳 Cartão de Crédito</span>
-                        <span class="pay-method-sub">Solicitar link seguro</span>
-                    </button>
-                    <button type="button" class="pay-method-btn" onclick="selecionarFormaPagamento('Cartão de Débito', this)">
-                        <span class="pay-method-title">🏧 Cartão de Débito</span>
-                        <span class="pay-method-sub">Solicitar link seguro</span>
-                    </button>
-                    <button type="button" class="pay-method-btn" onclick="selecionarFormaPagamento('Transferência', this)">
-                        <span class="pay-method-title">🏦 Transferência</span>
-                        <span class="pay-method-sub">Dados bancários no WhatsApp</span>
-                    </button>
-                </div>
-
-                <div id="payDetailPix" class="pay-detail-panel">
-                    <div class="pix-qr-wrapper">
-                        <div class="pix-qr-frame">
-                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAIAAABC8jL9AAALa0lEQVR4nO3d0XLjOA4F0PHW/v8vZ1+2prqixJIogOR1n/Nsy7LsG7nRIPj6+vr6B8j0n9UnAIwTYAgmwBBMgCGYAEMwAYZgAgzBBBiCCTAEE2AIJsAQTIAhmABDMAGGYAIMwQQYggkwBBNgCCbAEOy/T578er2qzuOW4xyv0zOZ85TjswYu0ZUpZU1X/u6AtONpXLlop5eoY07b2KnO8eT9ugNDMAGGYAIMwQQYggkwBHtUhT6aUz8scXqqc1534FVKar9jSq7Jt4MsrLqf2v/77A4MwQQYggkwBBNgCCbAEKy4Cn3U1AzccZCByu3xKafvt6TsfOUBf5786/W6++5Oj/njY0qu4fEpA+3THYXrVV/mN9yBIZgAQzABhmACDMHai1irnPbrdRSTSlS9yt3jNL27502dq/ooI3xIgJ83GJ8ec6GSGmzH2yn5szhwYmPvZZ8PtJCf0BBMgCGYAEMwAYZgH1LEmlOonDMztak9s6S8VDKL9+6C/rES3UeWrI7cgSGYAEMwAYZgAgzBBBiCtVeh5xQDTwuV0xaaP+9ALjmxsZcecLeGvG3H9RUbVrbdgSGYAEMwAYZgAgzBiotYq9Zed+zZc+UBJbMvrzzg+SL4jlM9Pmag+3KgHXXA2AXZf5bAh/RCH5V8CZ4fpKR9eppvk2jfP+C3x9x6lbGDzBkiG8FPaAgmwBBMgCGYAEOw14bdYSVKlp6fPmVAR7llWivl83EFVyxsL43jDgzBBBiCCTAEE2AIJsAQ7FErZUm1cI45uwf11ULfNznu00hYMmd3zn8QdNS6S3pLb3EHhmACDMEEGIIJMAT7kAX923JBSjZ2GniVgfJSUFH2Xzsu6G+aHfH8VQaOeeXE9lnQ/9y0AQa5F632i+cnNAQTYAgmwBBMgCFY+4L+OdWFjua7OVsHXal8zlngPlBvu6KkuXJOK+WpplfRSgl/KQGGYAIMwQQYggkwBJs9Vra7KPfEklXjJb2WVWNln2+hdsWc2bTf7PN/CrXcgSGYAEMwAYZgAgzBBBiCFVehO4rMTfXDTerDJVesquH8/fDaK2dytM8g4VMlbdt3j/mQOzAEE2AIJsAQTIAhWPHeSKsOssomM1Onif6wBnR8vq9XZeV4x7GyR0vG806bEfv83V35Qty9RF9fXx31/2kTSDqMfSVa+QkNwQQYggkwBBNgCLZ+rOycwatNW6fPWRPf9F6WnPyVZzU95W45ran4X3tYd2AIJsAQTIAhmABDMAGGYMW90Md6Wse66oGDzClsnp7GlaeUlDqPBdUrFeM5F+3uaYw95fQKNJWU359GOXdgCCbAEEyAIZgAQ7Di9cAlu61fOewmOlauloyDXHXFtv2krmhavj96Opc8CvA+65sHan1zhlpMa9seOJNvpn12KX+M/umZNFzLT2gIJsAQTIAhmABDsEcL+qdND5wz6nHJRjgdfaMXPS/jjZ383fbDhZfo7uvO/yDcgSGYAEMwAYZgAgzBBBiCFVehjzbZ072k63NO9+VpL3RTw/npq9w9wm/HWTXxt/wIV3RM8/2TOzAEE2AIJsAQTIAh2PoNvqOXgH/T917eH3mfazjtTDpeKOWYfype0N+kozm2uzzY6koh92Gx98f33tFAvmGDceFBur9UfkJDMAGGYAIMwQQYgrXvjVSyeczdMkZV5eDubjpjLY0DFakrHl75qtO4cti7moqLq7ZT0koJfykBhmACDMEEGIIJMARr39xsWyWnOq37cpM23U1293q9vg+iKOnx7NjcrFv7YoaO8Qsl/zU1x6ot1K7YZCe6DVPxr45T1QsN/J8AQzABhmDtUyk/ScnIxX022l4l6N/AczzJ4PqJHPvYpPRVNSN2zpl0zFo4PZOmUbUDlv859hMaggkwBBNgCCbAEGxBEWvO/uvPqxol28+v2oDniue7Qx2XvF95ledzKksmK3TMSJhfbnQHhmACDMEEGIIJMAQTYAi2oAq9akbswAt90qt01PbHdNRyS/pPgzbH+ldxgJe3hv5mnwbjo20v2qmvr69tz22J+V8zP6EhmABDMAGGYB87lbJjV5sm+1y0u/Y5803OZP5pPArwnH+yz9nJquQgfZ/fny80sGHaVu6e25xJpsenlOj+IPyEhmACDMEEGIIJMAQTYAj2aC50zRn0VG6fFyFLnrJqNMQ0c+arnB5zn0Gz70/jxzN5kkF3YAgmwBBMgCGYAEOwR62U02o2f5Ufyy0fc9FKiklXDrJPna9VxuZmHUveS2YLD5jWg33aPj2nPlxiTkl54Gu2vNbtJzQEE2AIJsAQLGAq5fEpA3sUXXnAkkLRxasx5wp8M2fh7tojpyte0H/6mFUtjSWiS8ElNbk5S95L/rJs8ge6m5/QEEyAIZgAQzABhmACDMEeLegv6YUeqBY2dbR9UpVyzhUo+eyuKBmccPqU0yNs2OrvDgzBBBiCCTAEE2AIFrC52bTV2yW1sec1jLHFveWqXmXOCv7nDfYLn/LkO7N+c7OBsw+aKrqP+ZvHD+v47ErK1BteMT+hIZgAQzABhmACDMGKq9Al/+7vaE8rGWFxxd3SyLSd46/U+eYMnVzSKvt6nXcNb1I8u8UdGIIJMAQTYAgmwBBMgCHYowX9Pxxuv16z38xZnF0yz2CsKrtkqnNJtb+p7fH5sIENt8tyB4ZgAgzBBBiCCTAE+3uLWAM6dsSepmle5JJXKbHPct9lC/qv6Gj9bRpNuq2OoaoDr3LxMRNsNdHh/bAUvdDArwQYggkwBBNgCFa8N9JRR+V2Tt/cgJI3O20DnjnL9+f0J84pfF45bMdT3nAHhmACDMEEGIIJMAQTYAjW3gs9bf366WFzTetYPN1CbeDTPDWtPnz3CAOa3ssb7sAQTIAhmABDMAGGYI/WA1/5J/ucDYdKnjJhBuWPjyk/ja3MqcBtsgXXfAs2N0u8TJsbu6TPo9X0UXbUuufM35g/5cNPaAgmwBBMgCGYAEOwBWNlO4q9V2yyOHtOt9388YjXzfkCrBqg2VGBe8MdGIIJMAQTYAgmwBBMgCHY7AX9YweZcMwrL9RRY9+njt20bVVQh/nzCzt/SLA7MAQTYAgmwBBMgCGYAEOwyir0/JmarUq6Z6uG5r6/Sk2Nvh2F64Ul9I5X6ZiafIs7MAQTYAgmwBBMgCFY+1jZ56Ztgt7xdjom765aiD9m1VzhTV6l+8yLx8pesW3Z+WhCW3L02N2SP4v7jApJ5Cc0BBNgCCbAEEyAIVjxgv5VOrYy22d4bfkRrhxnWmPsqubKklOdPET2yB0YggkwBBNgCCbAEEyAIVhAL/TRlcrekiXgr9frbvFz4ClXNHWDdyzx717yfl3HiN/u7f7cgSGYAEMwAYZgAgzBFqwHXqKp3jZw2LGnbNLx2rH31bTuy49UHOCO79k+n1ZJvXTO21kV+E3e/vFMmqrBy9+vn9AQTIAhmABDMAGGYI/KmyVbpx+V7Ddz+pS7R7hy2KYJuEsKPwNbNP34rDkbDp0es8m0LtffuANDMAGGYAIMwQQYggkwBNML/auSbsSmcujzSbRXHlZSD39edK0qyw80V56eyTfz237dgSGYAEMwAYZgAgzB/pYi1oCtmhzf22dcQclhN7mqRxvuxv4hAe4Ydzptd6857k4jqHr7HWksaYYfGM/QMYr4IT+hIZgAQzABhmACDMHaF/Q/N63017Qc//QpTe6uzm96Lx172Dcd5PSYmzTG/skdGIIJMAQTYAgmwBBMgCFYcSvlqi7WoHr4WGl3oMnxecvxwPuds31USRfknP8v6C5luwNDMAGGYAIMwQQYggkwBHvUCw2s5Q4MwQQYggkwBBNgCCbAEEyAIZgAQzABhmACDMEEGIIJMAQTYAgmwBBMgCGYAEMwAYZgAgzBBBiCCTAE+x/0K/DLHfeE6QAAAABJRU5ErkJggg==" alt="QR Code PIX R$ 50,00">
-                        </div>
-                    </div>
-                    <div class="pay-detail-key">21995042184</div>
-                    <div class="action-stack">
-                        <button type="button" class="btn-copy-dark" onclick="copiarChavePix('21995042184', 'Celular / WhatsApp', this)">📋 Copiar Chave PIX (21995042184)</button>
-                        <button type="button" class="btn-copy-dark" onclick="copiarPixCopiaECola(this)">💠 Copiar Código PIX Copia e Cola (R$ 50,00)</button>
-                    </div>
-                </div>
-
-                <div id="payDetailOutro" class="pay-detail-panel" style="display:none;">
-                    <div id="payOutroTitulo" style="font-weight:700;">Cartão de Crédito — R$ 50,00</div>
-                    <p id="payOutroDesc" class="panel-subtitle"></p>
-                    <a id="btnAbrirLinkCartao" href="https://wa.me/5521995042184" target="_blank" rel="noopener" class="btn-block btn-blue">🔗 Solicitar Link de Pagamento (R$ 50,00)</a>
-                </div>
-
-                <label class="pay-consent-box" for="payConcordanciaCheck">
-                    <input type="checkbox" id="payConcordanciaCheck">
-                    <span><strong>Concordo com o pagamento antecipado de R$ 50,00 mediante aprovação do acesso remoto e conclusão com sucesso da demanda, com devolução imediata caso não seja realizada.</strong></span>
-                </label>
-
-                <div class="action-stack">
-                    <button type="button" class="btn-block btn-green" onclick="confirmarPagamentoWpp()">Confirmar Opção e Enviar Comprovante no WhatsApp</button>
-                    <button type="button" class="btn-block btn-orange" onclick="confirmarPagamentoEmail()">Confirmar Opção de Pagamento por E-mail</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ABA 6: CONTATO -->
-        <section id="tab-mais" class="tab-pane">
-            <div class="panel-card">
-                <div class="panel-header">
-                    <h2 class="panel-title">📞 Canais Diretos &amp; Salvar Contato</h2>
-                    <p class="panel-subtitle">Adicione o contato oficial da <strong>FABIODMG $UPORT&amp;</strong> na sua agenda.</p>
-                </div>
-                <div class="install-instructions">
-                    <div><strong>Responsável Técnico:</strong> Fábio de Magalhães Gonçalves (Analista de Suporte de TI)</div>
-                    <div><strong>Área:</strong> Remoto (Todo o Brasil via AnyDesk) • Presencial (São Gonçalo &amp; Niterói - RJ)</div>
-                    <div><strong>Horário:</strong> Seg a Sex: 18:30 às 22:00 | Sáb e Dom: 09:00 às 18:00</div>
-                </div>
-                <div class="action-stack">
-                    <button type="button" class="btn-block btn-amber" onclick="baixarVCard()">💾 Salvar Contato na Agenda (.vcf)</button>
-                    <a href="https://wa.me/5521995042184" target="_blank" rel="noopener" class="btn-block btn-green">💬 WhatsApp: (21) 99504-2184</a>
-                    <a href="tel:+5521995042184" class="btn-block btn-dark-outline">📱 Ligar Agora: (21) 99504-2184</a>
-                    <a href="mailto:fabio.goncalves@outlook.com" class="btn-block btn-blue">✉️ E-mail: fabio.goncalves@outlook.com</a>
-                    <button type="button" class="btn-block btn-dark-outline" onclick="compartilharApp()">🔗 Compartilhar Link do App</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ABA 7: CADASTROS SEPARADOS -->
-        <section id="tab-cadastros" class="tab-pane">
-            <div class="panel-card">
-                <div class="panel-header">
-                    <h2 class="panel-title">👥 Central de Cadastros</h2>
-                    <p class="panel-subtitle">Áreas separadas para Clientes/Usuários e Técnicos/Analistas parceiros.</p>
-                </div>
-                <div class="cad-subtabs">
-                    <button type="button" id="subtabClientesBtn" class="cad-subtab-btn active" onclick="selecionarSubAbaCadastro('clientes')">👤 Clientes &amp; Usuários</button>
-                    <button type="button" id="subtabTecnicosBtn" class="cad-subtab-btn partner" onclick="selecionarSubAbaCadastro('tecnicos')">🤝 Técnicos &amp; Analistas</button>
-                </div>
-            </div>
-
-            <div id="cadSecClientes" class="cad-section active">
-                <div class="panel-card">
-                    <div class="panel-header">
-                        <h3 class="panel-title">👤 Cadastro de Clientes &amp; Usuários</h3>
-                        <p class="panel-subtitle">Registre seus dados para agilizar próximos atendimentos.</p>
-                    </div>
-                    <form class="form-stack" onsubmit="salvarCliente(event)">
-                        <div class="form-grid-2">
-                            <div class="form-group">
-                                <label class="form-label" for="cliNome">Nome Completo / Empresa</label>
-                                <input type="text" id="cliNome" class="input-control" required placeholder="Ex: João Silva">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="cliTel">WhatsApp</label>
-                                <input type="tel" id="cliTel" class="input-control" required placeholder="(21) 99999-0000">
-                            </div>
-                        </div>
-                        <div class="form-grid-2">
-                            <div class="form-group">
-                                <label class="form-label" for="cliEmail">E-mail (Opcional)</label>
-                                <input type="email" id="cliEmail" class="input-control" placeholder="cliente@email.com">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="cliBairro">Bairro / Cidade</label>
-                                <input type="text" id="cliBairro" class="input-control" placeholder="Ex: Ipiíba, São Gonçalo - RJ">
-                            </div>
-                        </div>
-                        <div class="form-grid-2">
-                            <div class="form-group">
-                                <label class="form-label" for="cliAnydesk">ID AnyDesk (Opcional)</label>
-                                <input type="text" id="cliAnydesk" class="input-control" placeholder="Ex: 123 456 789">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="cliEquip">Equipamento Principal</label>
-                                <input type="text" id="cliEquip" class="input-control" placeholder="Ex: Notebook Dell / Windows 11">
-                            </div>
-                        </div>
-                        <div class="action-stack">
-                            <button type="submit" class="btn-block btn-blue">💾 Salvar Cliente / Usuário</button>
-                            <button type="button" class="btn-block btn-green" onclick="enviarCadastroClienteWpp()">💬 Enviar Ficha via WhatsApp</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="panel-card">
-                    <h3 class="panel-title">📂 Clientes &amp; Usuários Salvos</h3>
-                    <div id="listaClientes" class="form-stack"></div>
-                </div>
-            </div>
-
-            <div id="cadSecTecnicos" class="cad-section">
-                <div class="panel-card">
-                    <div class="panel-header">
-                        <h3 class="panel-title">🤝 Cadastro de Técnicos &amp; Analistas (Parceria)</h3>
-                        <p class="panel-subtitle">Área exclusiva para profissionais de TI interessados em parceria técnica.</p>
-                    </div>
-                    <form class="form-stack" onsubmit="salvarTecnico(event)">
-                        <div class="form-grid-2">
-                            <div class="form-group">
-                                <label class="form-label" for="tecNome">Nome do Profissional</label>
+        body.light-theme .pix-qr-caption {
+            color: #1580
