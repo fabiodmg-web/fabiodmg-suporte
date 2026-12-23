@@ -1,0 +1,371 @@
+<script>
+    let deferredPrompt = null;
+    let formaPagamentoSelecionada = 'PIX Instantâneo';
+    let dispositivoSelecionado = 'PC / Mac';
+    const PIX_BRCODE_50 = "00020101021126360014br.gov.bcb.pix0114+5521995042184520400005303986540550.005802BR5920FABIO DE M GONCALVES6011SAO GONCALO62150511SUPORTETI506304DE54";
+
+    function el(id) {
+        return document.getElementById(id);
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+    });
+
+    function instalarPWA() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+        } else {
+            alert("Para instalar o App:\n• Android/Chrome: 3 pontinhos (⋮) > 'Instalar aplicativo'.\n• iPhone/Safari: 'Compartilhar' (⍐) > 'Adicionar à Tela de Início'.");
+        }
+    }
+
+    function aplicarTemaSalvo() {
+        try {
+            const claro = localStorage.getItem('fabiodmg_tema') === 'claro';
+            document.body.classList.toggle('light-theme', claro);
+            const btn = el('themeBtn');
+            if (btn) btn.textContent = claro ? '🌙' : '☀️';
+        } catch (err) {}
+    }
+
+    function alternarTema() {
+        const claro = document.body.classList.toggle('light-theme');
+        try {
+            localStorage.setItem('fabiodmg_tema', claro ? 'claro' : 'escuro');
+        } catch (err) {}
+        const btn = el('themeBtn');
+        if (btn) btn.textContent = claro ? '🌙' : '☀️';
+    }
+
+    function alternarStatus() {
+        const badge = el('statusToggle');
+        const text = el('statusText');
+        if (!badge || !text) return;
+        const off = badge.classList.toggle('offline');
+        text.textContent = off ? 'Em Atendimento' : 'Online';
+    }
+
+    function selecionarAba(tabId, btn) {
+        const panes = document.querySelectorAll('.tab-pane');
+        const tabs = document.querySelectorAll('.nav-tab');
+        const target = el(tabId);
+
+        if (!target) return;
+
+        panes.forEach(p => p.classList.remove('active'));
+        tabs.forEach(t => t.classList.remove('active'));
+
+        target.classList.add('active');
+        if (btn) {
+            btn.classList.add('active');
+            try {
+                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            } catch (err) {}
+        }
+
+        try {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+            window.scrollTo(0, 0);
+        }
+    }
+
+    function irParaAbaIndex(idx) {
+        const tabs = document.querySelectorAll('.nav-tab');
+        if (tabs[idx]) tabs[idx].click();
+    }
+
+    function abrirAnyDesk(event) {
+        if (event) event.preventDefault();
+        window.location.href = 'anydesk:';
+        setTimeout(() => {
+            if (confirm("Não possui o AnyDesk instalado? Clique em OK para baixar agora.")) {
+                window.open("https://anydesk.com/pt/downloads", "_blank", "noopener");
+            }
+        }, 1500);
+    }
+
+    function copiarProtocoloAtivo() {
+        const protoEl = el('protocoloAtivoTexto');
+        if (!protoEl) return;
+        const proto = protoEl.textContent.trim();
+        copiarTexto(proto, 'Protocolo copiado: ' + proto);
+    }
+
+    function gerarNovoProtocolo() {
+        const protoEl = el('protocoloAtivoTexto');
+        if (!protoEl) return;
+        protoEl.textContent = '#TI-2026-' + Math.floor(100 + Math.random() * 900);
+    }
+
+    function copiarTexto(texto, mensagemSucesso) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(texto).then(() => alert(mensagemSucesso)).catch(() => fallbackCopy(texto, mensagemSucesso));
+        } else {
+            fallbackCopy(texto, mensagemSucesso);
+        }
+    }
+
+    function fallbackCopy(texto, mensagemSucesso) {
+        const area = document.createElement('textarea');
+        area.value = texto;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        try {
+            document.execCommand('copy');
+            alert(mensagemSucesso);
+        } catch (err) {
+            alert('Copie manualmente: ' + texto);
+        }
+        document.body.removeChild(area);
+    }
+
+    function enviarChamadoWpp(e) {
+        e.preventDefault();
+        const proto = el('protocoloAtivoTexto') ? el('protocoloAtivoTexto').textContent.trim() : '#TI-2026';
+        const nome = el('chamadoNome') ? el('chamadoNome').value : '';
+        const tel = el('chamadoTel') ? el('chamadoTel').value : '';
+        const anydesk = el('chamadoAnydesk') ? el('chamadoAnydesk').value : '';
+        const tipo = el('chamadoTipo') ? el('chamadoTipo').value : '';
+        const urg = el('chamadoUrgencia') ? el('chamadoUrgencia').value : '';
+        const desc = el('chamadoDesc') ? el('chamadoDesc').value : '';
+
+        const msg = encodeURIComponent(
+            `*NOVO CHAMADO - FABIODMG $UPORT&*\n*Protocolo:* ${proto}\n*Cliente:* ${nome}\n*WhatsApp:* ${tel}\n*ID AnyDesk:* ${anydesk || 'Não informado'}\n*Tipo:* ${tipo}\n*Urgência:* ${urg}\n*Descrição:* ${desc}`
+        );
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank', 'noopener');
+    }
+
+    function enviarAgendamentoWpp(e) {
+        e.preventDefault();
+        const nome = el('agendaNome') ? el('agendaNome').value : '';
+        const dataVal = el('agendaData') ? el('agendaData').value : '';
+        const hora = el('agendaHora') ? el('agendaHora').value : '';
+        const mod = el('agendaModalidade') ? el('agendaModalidade').value : '';
+        const p = dataVal.split('-');
+        const dataBr = p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : dataVal;
+
+        const msg = encodeURIComponent(`*SOLICITAÇÃO DE AGENDAMENTO*\n*Cliente:* ${nome}\n*Data:* ${dataBr}\n*Horário:* ${hora}\n*Modalidade:* ${mod}`);
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank', 'noopener');
+    }
+
+    function selecionarDispositivo(nome, btn) {
+        dispositivoSelecionado = nome;
+        document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        const badge = el('deviceDetectedBadge');
+        if (badge) badge.textContent = `Dispositivo selecionado: ${nome}`;
+    }
+
+    function atualizarVisorAnyDesk(input) {
+        const d = input.value.replace(/\D/g, '').slice(0, 10);
+        input.value = d.replace(/(\d{3})(?=\d)/g, '$1 ').trim();
+        const visor = el('anydeskDigitsDisplay');
+        if (visor) visor.textContent = input.value || '--- --- ---';
+    }
+
+    function enviarAcessoRemotoWpp() {
+        const input = el('remotoAnydeskInput');
+        const check = el('remotoAutorizacaoCheck');
+        const cod = input ? input.value.trim() : '';
+        if (cod.replace(/\D/g, '').length < 9) return alert('Informe o endereço AnyDesk completo (9 ou 10 dígitos).');
+        if (!check || !check.checked) return alert('Marque a caixa de autorização para continuar.');
+        const msg = encodeURIComponent(`*ACESSO REMOTO - FABIODMG $UPORT&*\n*Dispositivo:* ${dispositivoSelecionado}\n*AnyDesk:* ${cod}`);
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank', 'noopener');
+    }
+
+    function enviarAcessoRemotoEmail() {
+        const input = el('remotoAnydeskInput');
+        const check = el('remotoAutorizacaoCheck');
+        const cod = input ? input.value.trim() : '';
+        if (cod.replace(/\D/g, '').length < 9) return alert('Informe o endereço AnyDesk completo (9 ou 10 dígitos).');
+        if (!check || !check.checked) return alert('Marque a caixa de autorização para continuar.');
+        window.location.href = `mailto:fabio.goncalves@outlook.com?subject=${encodeURIComponent('Acesso Remoto AnyDesk ' + cod)}`;
+    }
+
+    function selecionarFormaPagamento(forma, btn) {
+        formaPagamentoSelecionada = forma;
+        document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        const pix = forma === 'PIX Instantâneo';
+        const dPix = el('payDetailPix');
+        const dOutro = el('payDetailOutro');
+        if (dPix) dPix.style.display = pix ? 'flex' : 'none';
+        if (dOutro) dOutro.style.display = pix ? 'none' : 'flex';
+        if (!pix) {
+            const titulo = el('payOutroTitulo');
+            const link = el('btnAbrirLinkCartao');
+            if (titulo) titulo.textContent = `${forma} — R$ 50,00`;
+            if (link) link.href = `https://wa.me/5521995042184?text=${encodeURIComponent('Olá Fábio, gostaria de pagar via ' + forma + ' (R$ 50,00).')}`;
+        }
+    }
+
+    function copiarChavePix(valor) {
+        copiarTexto(valor, 'Chave PIX copiada: ' + valor);
+    }
+
+    function copiarPixCopiaECola() {
+        copiarTexto(PIX_BRCODE_50, 'Código PIX Copia e Cola (R$ 50,00) copiado!');
+    }
+
+    function confirmarPagamentoWpp() {
+        const check = el('payConcordanciaCheck');
+        if (!check || !check.checked) return alert('Marque a caixa de concordância com os termos.');
+        window.open(`https://wa.me/5521995042184?text=${encodeURIComponent('*CONFIRMAÇÃO DE PAGAMENTO*\nForma: ' + formaPagamentoSelecionada + '\nValor: R$ 50,00')}`, '_blank', 'noopener');
+    }
+
+    function confirmarPagamentoEmail() {
+        const check = el('payConcordanciaCheck');
+        if (!check || !check.checked) return alert('Marque a caixa de concordância com os termos.');
+        window.location.href = `mailto:fabio.goncalves@outlook.com?subject=${encodeURIComponent('Confirmação de Pagamento - ' + formaPagamentoSelecionada)}`;
+    }
+
+    function baixarVCard() {
+        const vcard = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:FABIODMG $UPORT& - Suporte TI\r\nTEL;TYPE=CELL:+5521995042184\r\nEMAIL:fabio.goncalves@outlook.com\r\nEND:VCARD";
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([vcard], { type: 'text/vcard' }));
+        a.download = 'FABIODMG_SUPORTE_TI.vcf';
+        a.click();
+    }
+
+    function compartilharApp() {
+        const url = window.location.href;
+        if (navigator.share) {
+            navigator.share({ title: 'FABIODMG $UPORT&', url }).catch(() => {});
+        } else {
+            copiarTexto(url, 'Link copiado: ' + url);
+        }
+    }
+
+    /* ABA 7: CADASTROS SEPARADOS */
+    const STORAGE_CLIENTES_KEY = 'fabiodmg_clientes_v1';
+    const STORAGE_TECNICOS_KEY = 'fabiodmg_tecnicos_v1';
+
+    function selecionarSubAbaCadastro(tipo) {
+        const isTec = tipo === 'tecnicos';
+        const bCli = el('subtabClientesBtn');
+        const bTec = el('subtabTecnicosBtn');
+        const sCli = el('cadSecClientes');
+        const sTec = el('cadSecTecnicos');
+
+        if (bCli) bCli.classList.toggle('active', !isTec);
+        if (bTec) bTec.classList.toggle('active', isTec);
+        if (sCli) sCli.classList.toggle('active', !isTec);
+        if (sTec) sTec.classList.toggle('active', isTec);
+    }
+
+    function lerLista(k) {
+        try { return JSON.parse(localStorage.getItem(k)) || []; } catch (err) { return []; }
+    }
+
+    function salvarLista(k, l) {
+        try { localStorage.setItem(k, JSON.stringify(l)); } catch (err) {}
+    }
+
+    function salvarCliente(e) {
+        e.preventDefault();
+        const l = lerLista(STORAGE_CLIENTES_KEY);
+        l.unshift({
+            nome: el('cliNome').value.trim(),
+            tel: el('cliTel').value.trim(),
+            email: el('cliEmail').value.trim(),
+            bairro: el('cliBairro').value.trim(),
+            anydesk: el('cliAnydesk').value.trim(),
+            equip: el('cliEquip').value.trim()
+        });
+        salvarLista(STORAGE_CLIENTES_KEY, l);
+        e.target.reset();
+        renderizarClientes();
+    }
+
+    function renderizarClientes() {
+        const container = el('listaClientes');
+        if (!container) return;
+        const l = lerLista(STORAGE_CLIENTES_KEY);
+        container.innerHTML = l.length ? l.map((i, idx) => `
+            <div class="cad-item">
+                <div class="cad-item-info">
+                    <span class="cad-badge-client">Cliente / Usuário</span>
+                    <div class="cad-item-name">${i.nome}</div>
+                    <div class="cad-item-meta">📞 ${i.tel}${i.email ? ' • ' + i.email : ''}${i.bairro ? '<br>📍 ' + i.bairro : ''}${i.anydesk ? ' • AnyDesk: ' + i.anydesk : ''}${i.equip ? '<br>💻 ' + i.equip : ''}</div>
+                </div>
+                <button type="button" class="btn-cad-del" onclick="removerCliente(${idx})">Remover</button>
+            </div>`).join('') : '<p class="panel-subtitle">Nenhum cliente cadastrado ainda.</p>';
+    }
+
+    function removerCliente(idx) {
+        const l = lerLista(STORAGE_CLIENTES_KEY);
+        l.splice(idx, 1);
+        salvarLista(STORAGE_CLIENTES_KEY, l);
+        renderizarClientes();
+    }
+
+    function enviarCadastroClienteWpp() {
+        const nome = el('cliNome') ? el('cliNome').value.trim() : '';
+        const tel = el('cliTel') ? el('cliTel').value.trim() : '';
+        const anydesk = el('cliAnydesk') ? el('cliAnydesk').value.trim() : '';
+        if (!nome || !tel) return alert('Preencha Nome e WhatsApp.');
+        window.open(`https://wa.me/5521995042184?text=${encodeURIComponent('*CADASTRO DE CLIENTE*\nNome: ' + nome + '\nWhatsApp: ' + tel + '\nAnyDesk: ' + (anydesk || 'N/I'))}`, '_blank', 'noopener');
+    }
+
+    function salvarTecnico(e) {
+        e.preventDefault();
+        const l = lerLista(STORAGE_TECNICOS_KEY);
+        l.unshift({
+            nome: el('tecNome').value.trim(),
+            tel: el('tecTel').value.trim(),
+            email: el('tecEmail').value.trim(),
+            regiao: el('tecRegiao').value.trim(),
+            esp: el('tecEspecialidade').value,
+            mod: el('tecModalidade').value,
+            obs: el('tecObs').value.trim()
+        });
+        salvarLista(STORAGE_TECNICOS_KEY, l);
+        e.target.reset();
+        renderizarTecnicos();
+    }
+
+    function renderizarTecnicos() {
+        const container = el('listaTecnicos');
+        if (!container) return;
+        const l = lerLista(STORAGE_TECNICOS_KEY);
+        container.innerHTML = l.length ? l.map((i, idx) => `
+            <div class="cad-item">
+                <div class="cad-item-info">
+                    <span class="cad-badge-tech">Técnico / Analista Parceiro</span>
+                    <div class="cad-item-name">${i.nome}</div>
+                    <div class="cad-item-meta">📞 ${i.tel}${i.email ? ' • ' + i.email : ''}<br>🛠️ ${i.esp} (${i.mod})${i.regiao ? '<br>📍 ' + i.regiao : ''}${i.obs ? '<br>📝 ' + i.obs : ''}</div>
+                </div>
+                <button type="button" class="btn-cad-del" onclick="removerTecnico(${idx})">Remover</button>
+            </div>`).join('') : '<p class="panel-subtitle">Nenhum técnico/analista cadastrado ainda.</p>';
+    }
+
+    function removerTecnico(idx) {
+        const l = lerLista(STORAGE_TECNICOS_KEY);
+        l.splice(idx, 1);
+        salvarLista(STORAGE_TECNICOS_KEY, l);
+        renderizarTecnicos();
+    }
+
+    function enviarCadastroTecnicoWpp() {
+        const nome = el('tecNome') ? el('tecNome').value.trim() : '';
+        const tel = el('tecTel') ? el('tecTel').value.trim() : '';
+        const esp = el('tecEspecialidade') ? el('tecEspecialidade').value : '';
+        if (!nome || !tel) return alert('Preencha Nome e WhatsApp.');
+        window.open(`https://wa.me/5521995042184?text=${encodeURIComponent('*PARCERIA TÉCNICA*\nProfissional: ' + nome + '\nWhatsApp: ' + tel + '\nEspecialidade: ' + esp)}`, '_blank', 'noopener');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        aplicarTemaSalvo();
+        renderizarClientes();
+        renderizarTecnicos();
+        const campoData = el('agendaData');
+        if (campoData) campoData.min = new Date().toISOString().split('T')[0];
+    });
+</script>
