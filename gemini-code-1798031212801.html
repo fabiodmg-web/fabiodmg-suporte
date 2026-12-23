@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1120">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FABIODMG TI">
+    <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAO8klEQVR42uVaeXhc1XU/59z7tnkzo5FmJNmyhHdjY2xMALPExQ3BARMg0EKA0ppgwvZhghuICSUs+ZKvpfnaFDAtBYfQNPnYigEHSFhMAZuCCVDjrZI3MLYlWetImn3eu/f0j9Eyo8WSQ2yTL/e7f7yZ9959v3PPfs5Fq2wy/DEPCYB/5AQg/alwAI8gqQwaGAB4VHgSEEfHjcjKU/kUszoSIodA0iZhAiJrNQoBeBBAiACocglWnuHGgjXzhBUC1oeTBgZA1n66tSHX0wjM0i4DJGB9yBxAFFrltZeJTD+ret4VobqThRnSfm5Ujn1uEhiFCeynDmxt3/p825bn2c8JK8jaHx6nXTFrMP+AkYTKJYUdmXrBfRUzFnVsf72z/jeZth35ZCuSBObDJzystbCCTmx6ZMqfVZ1wSa57384Xvpts2mQEylkXBJhLCYjOHrQDiELlk4Fxx8+67BEvFd/5wvLUgW2AgqSJJI+ICmvt51h5Rmjc5HPujs1evOvXd7Zt/i/pRFj7gwR4iBVC0soXdmTWZT/v2bthx3PfQRKGWwkAPLIg/uGNo+EAkPYy259dlmy8bvrF/5Tt2pvY/5E0g4NgCMOtxpJBOp+acfFKFEb9E0uE6QjpAGsARoAjNntlQUhpBeO73jJDNbULbmrf9CxrH1EgwgDc4hcRhcolI9POKp9x1s41y5EECZN7zc7RmAzMbIaq97z2I9Bcc8aNKptAEsXPUNFEIGKtquZd1rn9jXRLvbBCzLr0mSM+AZCkVtmmDauis86XTmQQpGIOkFbKcGOh2pM6t7+KZAAAAB217e9DxZqFGez6ZJ10Iu74OcrLIYpiDmBhIglW+UD1TGE6mfadKC1g6L97VCegML1Uu5fqCNXNZ50HGoAtsc8xISIwSyusleelOkiYhf++EANJZZJeusNwypEBC+iHmFEERGYGwF57P1b4CISj+ldgBqTerxV+HpKHQ4EkmVUhwOmHXRRO96syFOk38CiwEEFrnckeHD5KE6XUuSwwAzAaFgrR+/rYOACIAAyIfTh5OA4MUEYlFnmkQaTzOadu8oSltw7sKPXtiGYAZq1FwGpd83TX+29Ouu0+IxJFKZqfejTx8QZhu2N2jv1gBnuLkQjAMRIAWgu3rPzMM3pZxaBzvbSQCSiAFcgy6P7wfVA6NHe+VRVFA9pfrWSlgAgUj1mEhsdWosSFAb22B0dXYUYSUqcS8XXvFcQapQxMOw6ERMLU/+3wE92AKBwr3/QZGaZKJ/1UCA0JvkIkBByzCGEh7C+Yy1Il7l+i6N8BEzYqBaadO9C4+95lgMi+L8PhWSufFeFyMo3mXz7U/bt1IhhirVEICrjAgERIBIRj/kQpNhyMTQL0J4rUN4uvR2UxAwkKuAUCyHb7l0bLoUCQHJeZQQ2K5glAjG39vuexWH4GXpTD7/ohbA/2JlIwBAwXTcCS6gHCoXNAlFgkHFGJ4RCUeBhDgQe1HkMfxkNcHMeoxDgmJR4ipsWvlCxSuMAht8auxIXX+60L/kHM6IibBEOcCQ7HBDhEDgzrBwZ74uLrsSsZDPjIko8SIAEzIJdW0Kjkc2PyxINwDu+J+63Q5+CA1qw1az1053r/1xqYD5sOwO+vA4yISBRwhWuRAYWMonhJ6QSEa6IBaPTfOgQdwBKYB7NC+PtxAJFYq+TmjyjgopR+soeEMRBcMSS3fWw0x0AILx4naRw6B4aq1kh+oGC2ERFQyF4DrLXWWkshAMH3NQAjkhBUCEuV1iAE+f6+++9VvkJCadlGMMjMijWgEABND/8EWGvNLCXZASJCIXxfAbAQAhF9XwGAEFRITjSz1ro3EBpwUDQWT1zgOimletq7QGnQDI5VFnbjnT3AHIqEECmX83KpDCgFQtihgGnIeGePsMxgMOR5flc8Ab4CywyHg0qpeFc3aAZEGbBdw9RKdcUToHWwLEQkuuIJUDoYCRFRV3cSsnlAFAHbDdjMXASsH+qInrhX05HIUzpWUXb7LVdGy8O2bb7z/pb/fPKV7y3/64BjP7hqdTqZPmHujIsWL4hFyz7b3/Lk6jeamtruuPWqHZ/s//WaN6smVN209KLJE2veemfjcy+tG1cd/f7yKyNloWQy89Lr7234cFvAsf/2pssjZcEHVz2XSKaXXX/JhHGx+x95tqOz5y8v/MpXFpyYyeR+u3bDux9sM02DB6LRwRygwelnEQVK6fKy8F23LqmKlX/62YHOzsSsYyf/5J4b7l3xrQXz5+Q6EqfMm3nH8itbWuM3XnXhk4/elU1n77ptyfmLThdIa1f/9PolF5gATz5614/uuMaU8gffXTJ9cu3M6cesf/HBv7n0nGRP+pbrLrn7tqsWnn7C+Kroyn+45fu3XGlI46c/Xvb0z+4J2GZZyP2L8xf6SvcFn9inCiWAR4qFetVda53N5XN5DxH37D2w9Mrz1q776EBL/Iarv/HiU6/m8p7vKyLK+/7W+j3AEO9ONrV0nHXOGTOnHzP3zGu2rN/Q3Nm9Ytnlq19a7yt1/yOrX3nmxZdf//kPb7/6V8+ujXcn8p5/+cVnnXnGCTt277ctY9qUCTd/++Kb71j50Krnzl54kq9UKBjwfY1UpANUEkTR8EWx/qAPERFj0UhNdfSYY8Z9Y/GX2zt6Wtrii/785EBNdS7vI6Jpmfsa2+pqq2w3wJoBMOQGACDenQKwWtq6pJSWaSKgbVsAuqU1HghYhBQJB59Z89bkiTU3Lb3o/kdWu65jWRYA7NnXMiFWvupfbnvmsXsESeaCCaUiZzV8Yavg7ajEKyNaprHyZy/cuHSFIeWUieMn1lXP/9JMQ4rLL/lqPu8LQa/89wf7m9sWLTzJCQZs24xFy95866Nc3nvoH79zxbcu/OHtV/127e8OtMWFoDNOOW753y27+q/OffyJV/LpbGU0kst7K1c9/8Cq53d+2hgtDzfs2rd+w5bHH/jemace/9a7m8Ihl4t9/KB8HQmQhFU+s09iSCvPjtRFpny5beuLrD1mDNjWvDnT1r23ZX9j1zcvXbS3se38K+58/D9eilZVRMLBjVt2T5k8/utfO80yrTvve/zjTbvmnzxrS8Oe11/b8O7G7aefctw55572yhsfLP/Bw5ZlzJk9ZcbU2unTalc+tuaf/321YVtzZk/Z1rDnsV+8/NrbH9bWVE+dXPPMmreffuHtaEXZNy89WxA9sOr5jVt2ExEgse/FZp+XT7T17P1AGIF+X45lUy/qbyX5uWTZpFMnfnVF/VPXqVwSSWrWmUzOskxpiHzO8zw/5DooKJFIC0DDMdJdGc0MAsHT4WgwGU8LRifsZFQ+n8lDVgNwsDpMGpLxlNYMBoKng24ACdPprBm2LJLsaSU5m/fcgK2UTibSKKgAMBwK9NaFcsljL3kw2bx1//p/6+sVDFcXGuSMiSgUdJmZNVumaVuWBua0Hwy5oszIN6Zic8YBs9eSsaeXpXd2VS+oExEr+1kP7E6ExrnO3CgnvcTGdlFh1Zw6DiWlN3dYdUEIG+zpsKD0x+2i0jbHBzINXUbW0MBSyopohJkLcb1S6uC5Cg2u7yKV1ohIMxTMMANqAPZZVjmVN8yKLZ0pok54cV3ZRZPZFlUr5smYU71iHksaf/uJgZMrq26dK8YFgovrKi6bZk8JR6+dJWvc8feelO/KhxbWxK6Z6fd4EJA1d58kYg4wKk8DEgMozZpBaVC6uBBEA7tcUtwttqogSk1q8d2+8nWO7amR8Nm1Oqt1VrFinVHss077AKjTPgDorHLmRI3xbttj27vW7A2fPQFtqZMeCPTbc6kP2zL1XV5juueNRmd2hRGzyRbuadWhM2t0SiGJUkNfhAGGosJRRGiYDD4g01virY80xJZM1xlfJTxrUlBGHbIF+yxChgibzfdtRoPKFtfZU8P2sWV+Z44Vi4glK2wKGhS2RNAQYRMtGTnvmI6nPwmcWBk8tfLTa9ejIXj4LGdkEcIhozicHjIINMiIJWN2dntX6oP2nlebVNwrv3Bi+y926m4/vTne/WqT15zxGtNtq7ZXXD7NrA22PlSvE37qw/aWB7dBnp0ZkfyeZHZHN7lGx692GzEnt7snsb4FBSH1ln2GHTCQUQ6MQ0zqGdAQXnOm++X9ybCRbehGR7T8az0axHlNjmj++81oCwoYANCztjmxrgV8BgK/PdfaUE+usf/u/yVHeC3Z5LttstzO1ndnG7oBkT0tXImG6C1hjFT+GFqZG5Kq0SgpJTPaUsU9vzNPYRM0YEAUCAMGdAgYCrVFChqgAYw+ym0CBnIJNKMkMAA0oy1775qCNfflnzhCvtofzI1e3B05oUEEBpCIAKBhcFGIYaAur0uLRf0PIA5cFN/tj3ZGSWhGKu72q3mhFoUHTZcOW6t75EMPAIXuWImxKc6JAQmJtUISwnB1Lo30RTlKxAwkLTKc3jYrDFfcZQCUZja+j5nt8tp8opnIOpLN7YMlxNqXTsR0Y6nWHSRLukelfWJheql4puOz4IS5WmlAcbRblL3da1ZeoGqGVl66dRdKmxmG7xMjCgDo2v1OxYyFhluhlQcojnKfGIkRNeuqORckm7f56XjhHNGwfWJk1sIKxnf/j5fsmHD61TqfQRJHt1WMZKhMT2zWuU5sUsvHz5HpDCr8DHF7JID13rcfjkw5vXLuBX6qExGJ5EEc5OEZhCSQpJ/pcscdV7fg200bfpmL7yfpDAoUhFP1peK2OACTtPKJFi/ZUbvgaiNQ0bNvk85nkAiRjpBEAbLW2s+xl40d97XJi25ur3+zZeNqYYf68pgBJmDF8dcO0zhC4eeS7rhjJy68kRnatv4msX+zn+5SfhYRD995J8DCiS3DsMNO5dTK2YudWF3T+090NLwhzGBfs6TEuGPF8deNdNZPeWlhuJVzvx6ZNF9Yrp9N+JkeJILDSQBrLQzbCEa1n08eaGjdtCYb39d3Vm+4NyrmXH+Q84qsfZVPC9N1ohPd6mOFFYTD7RkQWfmptl2Ztt1eOk7SJmkexB1hdM4No9aFufcMmM+gj8xJXyKJ0iSSDKMcShj13ChyoTlqBvCIHlJmZuaCxOPnPbmLvQse6QhuTG2oP6Wz01/M8f8oZVY6Sp75eAAAAABJRU5ErkJggg==">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="shortcut icon" type="image/png" href="./icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <meta property="og:title" content="FABIODMG $UPORT& | Central de Atendimento & Suporte TI">
+    <meta property="og:description" content="Suporte Técnico Remoto via AnyDesk, Chamados, Agendamento e Pagamento PIX.">
+    <meta property="og:image" content="https://fabinhonit-web.github.io/fabiodmg-suporte/icon-512.png">
+    <title>FABIODMG $UPORT& | Central de Atendimento & Suporte TI</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root {
+            --bg-body: #0b1120;
+            --bg-wrapper: #0f172a;
+            --bg-card: #131c31;
+            --bg-input: #1e293b;
+            --border-color: #26334d;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-blue: #2563eb;
+            --accent-blue-hover: #1d4ed8;
+            --accent-amber: #f59e0b;
+            --accent-amber-hover: #d97706;
+            --accent-red: #dc2626;
+            --accent-red-hover: #b91c1c;
+            --accent-green: #16a34a;
+            --accent-green-hover: #15803d;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        body.light-theme {
+            --bg-body: #f1f5f9;
+            --bg-wrapper: #ffffff;
+            --bg-card: #f8fafc;
+            --bg-input: #ffffff;
+            --border-color: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+        }
+
+        body.light-theme .brand-info h1,
+        body.light-theme .panel-title,
+        body.light-theme .install-instructions strong {
+            color: #0f172a;
+        }
+
+        body.light-theme .form-label,
+        body.light-theme .service-list,
+        body.light-theme .install-instructions {
+            color: #334155;
+        }
+
+        body.light-theme .input-control {
+            color: #0f172a;
+            border-color: #94a3b8;
+            background-color: #ffffff;
+        }
+
+        body.light-theme .input-control optgroup,
+        body.light-theme .input-control option {
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+
+        body.light-theme input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0);
+        }
+
+        body.light-theme .install-instructions,
+        body.light-theme .pix-box,
+        body.light-theme .file-upload-box {
+            background-color: #eff6ff;
+            border-color: #93c5fd;
+            color: #1e293b;
+        }
+
+        body.light-theme .pix-box.secondary {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        body.light-theme .pix-key {
+            color: #1d4ed8;
+        }
+
+        body.light-theme .pix-box.secondary .pix-key {
+            color: #0f172a;
+        }
+
+        body.light-theme .btn-dark-outline {
+            background-color: #e2e8f0;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        body.light-theme .btn-dark-outline:hover {
+            background-color: #cbd5e1;
+        }
+
+        body.light-theme .nav-tab:hover {
+            color: #0f172a;
+            background-color: rgba(15, 23, 42, 0.05);
+        }
+
+        body.light-theme .nav-tab.active {
+            color: #1d4ed8;
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: max(1rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+            transition: background-color 0.25s ease;
+        }
+
+        .app-wrapper {
+            width: 100%;
+            max-width: 760px;
+            background-color: var(--bg-wrapper);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.15rem 1.35rem;
+            background-color: var(--bg-wrapper);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .brand-info h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .brand-info p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 3px;
+            line-height: 1.35;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-shrink: 0;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: rgba(22, 163, 74, 0.16);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            color: #4ade80;
+            font-size: 0.78rem;
+            font-weight: 600;
+            height: 34px;
+            padding: 0 0.8rem;
+            border-radius: 999px;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #22c55e;
+            box-shadow: 0 0 6px #22c55e;
+            flex-shrink: 0;
+        }
+
+        .status-badge.offline {
+            background-color: rgba(239, 68, 68, 0.16);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #f87171;
+        }
+
+        .status-badge.offline .status-dot {
+            background-color: #ef4444;
+            box-shadow: 0 0 6px #ef4444;
+        }
+
+        .theme-btn {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: #fbbf24;
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            border-color: #60a5fa;
+        }
+
+        /* BANNER INSTALAÇÃO */
+        .install-banner {
+            background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
+            padding: 0.75rem 1.35rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .install-banner-text {
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            line-height: 1.35;
+        }
+
+        .btn-install-top {
+            background-color: #ffffff;
+            color: #1d4ed8;
+            border: none;
+            border-radius: 7px;
+            padding: 0.45rem 0.95rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-install-top:hover {
+            background-color: #eff6ff;
+        }
+
+        /* NAVEGAÇÃO POR ABAS - DESKTOP (6 COLUNAS IGUAIS) E MOBILE (GRADE 3x2 ALINHADA) */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            background-color: var(--bg-body);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .nav-tab {
+            width: 100%;
+            min-height: 46px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-secondary);
+            padding: 0.65rem 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            text-align: center;
+            transition: all 0.2s ease;
+            line-height: 1.2;
+        }
+
+        .nav-tab:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+
+        .nav-tab.active {
+            color: #60a5fa;
+            border-bottom-color: #3b82f6;
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        .main-content {
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .tab-pane {
+            display: none;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .tab-pane.active {
+            display: flex;
+            animation: fadeIn 0.22s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARDS PADRONIZADOS */
+        .panel-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin: 0;
+        }
+
+        .panel-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .panel-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .panel-subtitle {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        /* LISTA DE SERVIÇOS ALINHADA */
+        .service-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 0.84rem;
+            color: #cbd5e1;
+        }
+
+        .service-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+            line-height: 1.4;
+        }
+
+        .service-list li::before {
+            content: "✓";
+            color: #38bdf8;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* FORMULÁRIOS E CAMPOS ALINHADOS */
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            width: 100%;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .input-control {
+            width: 100%;
+            min-height: 44px;
+            background-color: var(--bg-input);
+            border: 1px solid #334155;
+            border-radius: var(--radius-sm);
+            padding: 0.65rem 0.85rem;
+            color: #f8fafc;
+            font-size: 16px;
+            line-height: 1.4;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea.input-control {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .input-control optgroup {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-weight: 700;
+        }
+
+        .input-control option {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 0.45rem;
+        }
+
+        .input-control::placeholder {
+            color: #94a3b8;
+            font-size: 0.88rem;
+        }
+
+        .input-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        /* ABA REMOTO - DETECÇÃO DE DISPOSITIVO E CARD ANYDESK */
+        .device-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: rgba(37, 99, 235, 0.18);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            color: #60a5fa;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            align-self: flex-start;
+        }
+
+        body.light-theme .device-pill {
+            background-color: #dbeafe;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+        }
+
+        .device-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.65rem;
+        }
+
+        .device-btn {
+            min-height: 44px;
+            background-color: var(--bg-input);
+            border: 1px solid #334155;
+            border-radius: var(--radius-sm);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.6rem;
+            transition: all 0.18s ease;
+        }
+
+        .device-btn:hover {
+            border-color: #60a5fa;
+        }
+
+        .device-btn.active {
+            background-color: var(--accent-blue);
+            border-color: #3b82f6;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+
+        body.light-theme .device-btn {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        body.light-theme .device-btn.active {
+            background-color: var(--accent-blue);
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .anydesk-card-box {
+            background-color: rgba(220, 38, 38, 0.06);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        body.light-theme .anydesk-card-box {
+            background-color: #fff5f5;
+            border-color: #fca5a5;
+        }
+
+        .anydesk-card-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #f87171;
+            line-height: 1.3;
+        }
+
+        body.light-theme .anydesk-card-title {
+            color: #dc2626;
+        }
+
+        .anydesk-digits-display {
+            background-color: #0f172a;
+            border: 1px solid #26334d;
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1rem;
+            text-align: center;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #f87171;
+            user-select: all;
+        }
+
+        body.light-theme .anydesk-digits-display {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+            color: #dc2626;
+        }
+
+        .payment-guarantee-box {
+            background-color: rgba(22, 163, 74, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1rem;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        .payment-guarantee-box strong {
+            color: #4ade80;
+        }
+
+        body.light-theme .payment-guarantee-box {
+            background-color: #f0fdf4;
+            border-color: #86efac;
+            color: #1e293b;
+        }
+
+        body.light-theme .payment-guarantee-box strong {
+            color: #15803d;
+        }
+
+        .auth-consent-box {
+            background-color: rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .auth-consent-box:hover {
+            border-color: #f87171;
+        }
+
+        .auth-consent-box input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: #2563eb;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .auth-consent-text {
+            font-size: 0.81rem;
+            color: #f1f5f9;
+            line-height: 1.5;
+        }
+
+        body.light-theme .auth-consent-box {
+            background-color: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        body.light-theme .auth-consent-text {
+            color: #1e293b;
+        }
+
+        .terms-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+
+        .terms-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            line-height: 1.45;
+        }
+
+        .terms-list li::before {
+            content: "•";
+            color: #60a5fa;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        body.light-theme .terms-list {
+            color: #334155;
+        }
+
+        @media (max-width: 480px) {
+            .device-selector-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* AVISO TAXA DE ATENDIMENTO REMOTO (ABA CHAMADO) */
+        .remote-fee-notice {
+            background-color: rgba(37, 99, 235, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            border-left: 4px solid #3b82f6;
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1rem;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .remote-fee-notice strong {
+            color: #93c5fd;
+        }
+
+        .remote-fee-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: none;
+            border: none;
+            padding: 0;
+            color: #60a5fa;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: underline;
+            align-self: flex-start;
+            transition: color 0.15s ease;
+        }
+
+        .remote-fee-link:hover {
+            color: #93c5fd;
+        }
+
+        body.light-theme .remote-fee-notice {
+            background-color: #eff6ff;
+            border-color: #93c5fd;
+            border-left-color: #2563eb;
+            color: #1e293b;
+        }
+
+        body.light-theme .remote-fee-notice strong {
+            color: #1d4ed8;
+        }
+
+        body.light-theme .remote-fee-link {
+            color: #1d4ed8;
+        }
+
+        body.light-theme .remote-fee-link:hover {
+            color: #1e40af;
+        }
+
+        /* ÁREA DE UPLOAD DE FOTO / PRINT DA TELA */
+        .file-upload-box {
+            background-color: #0f172a;
+            border: 1px dashed #3b82f6;
+            border-radius: var(--radius-sm);
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .file-upload-box:hover {
+            border-color: #60a5
