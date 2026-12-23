@@ -111,6 +111,23 @@
             background-color: rgba(37, 99, 235, 0.1);
         }
 
+        body.light-theme .cad-item {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+        }
+
+        body.light-theme .cad-subtab-btn {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        body.light-theme .cad-subtab-btn.active {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -138,7 +155,7 @@
 
         .app-wrapper {
             width: 100%;
-            max-width: 760px;
+            max-width: 820px;
             background-color: var(--bg-wrapper);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
@@ -283,10 +300,10 @@
             background-color: #eff6ff;
         }
 
-        /* NAVEGAÇÃO POR ABAS - DESKTOP (6 COLUNAS IGUAIS) E MOBILE (GRADE 3x2 ALINHADA) */
+        /* NAVEGAÇÃO POR ABAS - 7 ABAS */
         .nav-tabs {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
+            grid-template-columns: repeat(7, 1fr);
             background-color: var(--bg-body);
             border-bottom: 1px solid var(--border-color);
             width: 100%;
@@ -299,14 +316,14 @@
             border: none;
             border-bottom: 2px solid transparent;
             color: var(--text-secondary);
-            padding: 0.65rem 0.4rem;
-            font-size: 0.8rem;
+            padding: 0.65rem 0.3rem;
+            font-size: 0.78rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.35rem;
+            gap: 0.25rem;
             text-align: center;
             transition: all 0.2s ease;
             line-height: 1.2;
@@ -379,6 +396,136 @@
             font-size: 0.82rem;
             color: var(--text-secondary);
             line-height: 1.45;
+        }
+
+        /* SUB-ABAS DA ABA 7 (SEPARAÇÃO CLIENTES x TÉCNICOS) */
+        .cad-subtabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+        }
+
+        .cad-subtab-btn {
+            min-height: 46px;
+            background-color: var(--bg-input);
+            border: 1px solid #334155;
+            border-radius: var(--radius-sm);
+            color: #cbd5e1;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .cad-subtab-btn:hover {
+            border-color: #60a5fa;
+        }
+
+        .cad-subtab-btn.active {
+            background-color: var(--accent-blue);
+            border-color: #3b82f6;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+
+        .cad-subtab-btn.partner.active {
+            background-color: var(--accent-amber);
+            border-color: #fbbf24;
+            color: #0b1120;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .cad-section {
+            display: none;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .cad-section.active {
+            display: flex;
+        }
+
+        .cad-item {
+            background-color: #0f172a;
+            border: 1px solid #26334d;
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .cad-item-info {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .cad-badge-client {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            background-color: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+        }
+
+        .cad-badge-tech {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            background-color: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+
+        .cad-item-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .cad-item-meta {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .cad-item-actions {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn-cad-del {
+            background-color: rgba(220, 38, 38, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #f87171;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.42rem 0.7rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-cad-del:hover {
+            background-color: rgba(220, 38, 38, 0.28);
         }
 
         /* LISTA DE SERVIÇOS ALINHADA */
@@ -684,7 +831,8 @@
         }
 
         @media (max-width: 480px) {
-            .device-selector-grid {
+            .device-selector-grid,
+            .cad-subtabs {
                 grid-template-columns: 1fr;
             }
         }
@@ -1020,7 +1168,6 @@
             background-color: var(--bg-body);
         }
 
-
         /* CARD PROTOCOLO ATIVO (ABA CHAMADO) */
         .protocol-active-bar {
             background-color: #0b1324;
@@ -1188,7 +1335,7 @@
             border-color: #cbd5e1;
         }
 
-        /* ABA PAGAMENTO - LAYOUT IDÊNTICO AOS PRINTS */
+        /* ABA PAGAMENTO */
         .pay-guarantee-card {
             background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(19, 28, 49, 0.95) 100%);
             border: 1px solid rgba(16, 185, 129, 0.45);
@@ -1516,20 +1663,23 @@
                 padding: 0.55rem;
             }
 
-            /* Grade 3x2 perfeita no celular: todas as 6 abas visíveis sem precisar arrastar */
             .nav-tabs {
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(4, 1fr);
             }
 
             .nav-tab {
-                font-size: 0.76rem;
-                padding: 0.6rem 0.25rem;
+                font-size: 0.73rem;
+                padding: 0.55rem 0.2rem;
                 border-right: 1px solid rgba(38, 51, 77, 0.5);
                 border-bottom: 1px solid rgba(38, 51, 77, 0.5);
             }
 
-            .nav-tab:nth-child(3n) {
+            .nav-tab:nth-child(4n) {
                 border-right: none;
+            }
+
+            .nav-tab:last-child {
+                grid-column: span 1;
             }
 
             .nav-tab.active {
@@ -1588,6 +1738,7 @@
         <button type="button" class="nav-tab" onclick="selecionarAba('tab-remoto', this)">🖥️ 4. Remoto</button>
         <button type="button" class="nav-tab" onclick="selecionarAba('tab-pagamento', this)">💳 5. Pagamento</button>
         <button type="button" class="nav-tab" onclick="selecionarAba('tab-mais', this)">➕ 6. Contato</button>
+        <button type="button" class="nav-tab" onclick="selecionarAba('tab-cadastros', this)">👥 7. Cadastros</button>
     </nav>
 
     <main class="main-content">
@@ -1897,7 +2048,6 @@
 
         <!-- ABA 5: PAGAMENTO -->
         <section id="tab-pagamento" class="tab-pane">
-            <!-- CARD 1: PAGAMENTO & GARANTIA DE ATENDIMENTO -->
             <div class="pay-guarantee-card">
                 <div class="panel-header">
                     <h2 class="panel-title">💳 Pagamento &amp; Garantia de Atendimento</h2>
@@ -1918,7 +2068,6 @@
                 </div>
             </div>
 
-            <!-- CARD 2: ESCOLHA A FORMA DE PAGAMENTO -->
             <div class="panel-card">
                 <div class="panel-header">
                     <h2 class="panel-title">Escolha a Forma de Pagamento</h2>
@@ -1947,7 +2096,6 @@
                     </button>
                 </div>
 
-                <!-- DETALHE DINÂMICO DA FORMA SELECIONADA -->
                 <div id="payDetailPix" class="pay-detail-panel">
                     <div class="pay-detail-label">QR Code PIX &amp; Chave (Celular / WhatsApp):</div>
 
@@ -1996,7 +2144,6 @@
                     </div>
                 </div>
 
-                <!-- CHECKBOX DE ACEITE -->
                 <label class="pay-consent-box" for="payConcordanciaCheck">
                     <input type="checkbox" id="payConcordanciaCheck">
                     <span class="pay-consent-text">
@@ -2004,7 +2151,6 @@
                     </span>
                 </label>
 
-                <!-- BOTÕES DE CONFIRMAÇÃO -->
                 <div class="action-stack">
                     <button type="button" class="btn-block btn-green" onclick="confirmarPagamentoWpp()">
                         Confirmar Opção e Enviar Comprovante no WhatsApp
@@ -2060,6 +2206,147 @@
             </div>
         </section>
 
+        <!-- ABA 7: CADASTROS (SEPARADOS: CLIENTES/USUÁRIOS vs. TÉCNICOS/ANALISTAS) -->
+        <section id="tab-cadastros" class="tab-pane">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">👥 Central de Cadastros</h2>
+                    <p class="panel-subtitle">Selecione abaixo a área desejada. Os cadastros ficam separados e salvos neste dispositivo.</p>
+                </div>
+                <div class="cad-subtabs" role="tablist" aria-label="Separar cadastros">
+                    <button type="button" id="subtabClientesBtn" class="cad-subtab-btn active" onclick="selecionarSubAbaCadastro('clientes')">
+                        👤 Clientes &amp; Usuários
+                    </button>
+                    <button type="button" id="subtabTecnicosBtn" class="cad-subtab-btn partner" onclick="selecionarSubAbaCadastro('tecnicos')">
+                        🤝 Técnicos &amp; Analistas (Parceria)
+                    </button>
+                </div>
+            </div>
+
+            <!-- ÁREA 1: CLIENTES & USUÁRIOS -->
+            <div id="cadSecClientes" class="cad-section active">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h3 class="panel-title">👤 Cadastro de Clientes &amp; Usuários</h3>
+                        <p class="panel-subtitle">Registre seus dados de contato e equipamento para agilizar próximos atendimentos.</p>
+                    </div>
+                    <form class="form-stack" onsubmit="salvarCliente(event)">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="cliNome">Nome Completo / Empresa</label>
+                                <input type="text" id="cliNome" class="input-control" required placeholder="Ex: João Silva">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cliTel">WhatsApp</label>
+                                <input type="tel" id="cliTel" class="input-control" required placeholder="(21) 99999-0000">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="cliEmail">E-mail (Opcional)</label>
+                                <input type="email" id="cliEmail" class="input-control" placeholder="cliente@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cliBairro">Bairro / Cidade</label>
+                                <input type="text" id="cliBairro" class="input-control" placeholder="Ex: Ipiíba, São Gonçalo - RJ">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="cliAnydesk">ID AnyDesk (Opcional)</label>
+                                <input type="text" id="cliAnydesk" class="input-control" placeholder="Ex: 123 456 789">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cliEquip">Equipamento Principal</label>
+                                <input type="text" id="cliEquip" class="input-control" placeholder="Ex: Notebook Dell / Windows 11">
+                            </div>
+                        </div>
+                        <div class="action-stack">
+                            <button type="submit" class="btn-block btn-blue">💾 Salvar Cliente / Usuário</button>
+                            <button type="button" class="btn-block btn-green" onclick="enviarCadastroClienteWpp()">💬 Enviar Ficha de Cliente via WhatsApp</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h3 class="panel-title">📂 Clientes &amp; Usuários Cadastrados</h3>
+                        <p class="panel-subtitle">Lista exclusiva de clientes e usuários salvos neste aparelho.</p>
+                    </div>
+                    <div id="listaClientes" class="form-stack"></div>
+                </div>
+            </div>
+
+            <!-- ÁREA 2: TÉCNICOS & ANALISTAS (PARCERIA) -->
+            <div id="cadSecTecnicos" class="cad-section">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h3 class="panel-title">🤝 Cadastro de Técnicos &amp; Analistas (Parceria)</h3>
+                        <p class="panel-subtitle">Área exclusiva para profissionais de TI interessados em parceria técnica e demandas conjuntas.</p>
+                    </div>
+                    <form class="form-stack" onsubmit="salvarTecnico(event)">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="tecNome">Nome do Profissional</label>
+                                <input type="text" id="tecNome" class="input-control" required placeholder="Ex: Carlos Eduardo">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="tecTel">WhatsApp Profissional</label>
+                                <input type="tel" id="tecTel" class="input-control" required placeholder="(21) 98888-0000">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="tecEmail">E-mail Profissional</label>
+                                <input type="email" id="tecEmail" class="input-control" placeholder="tecnico@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="tecRegiao">Cidade / Bairro de Atuação</label>
+                                <input type="text" id="tecRegiao" class="input-control" placeholder="Ex: Niterói / São Gonçalo / Remoto">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="tecEspecialidade">Especialidade Principal</label>
+                                <select id="tecEspecialidade" class="input-control" required>
+                                    <option value="Suporte N1 / N2 / Windows">Suporte N1 / N2 / Windows</option>
+                                    <option value="Hardware / Manutenção / Upgrades">Hardware / Manutenção / Upgrades</option>
+                                    <option value="Redes / Wi-Fi / Cabeamento">Redes / Wi-Fi / Cabeamento</option>
+                                    <option value="Servidores / Active Directory / Cloud">Servidores / Active Directory / Cloud</option>
+                                    <option value="CFTV / Segurança Eletrônica">CFTV / Segurança Eletrônica</option>
+                                    <option value="Desenvolvimento / Web / Sistemas">Desenvolvimento / Web / Sistemas</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="tecModalidade">Modelo de Parceria</label>
+                                <select id="tecModalidade" class="input-control">
+                                    <option value="Remoto &amp; Presencial">Remoto &amp; Presencial</option>
+                                    <option value="Somente Remoto (AnyDesk)">Somente Remoto (AnyDesk)</option>
+                                    <option value="Somente Presencial / Campo">Somente Presencial / Campo</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="tecObs">Resumo de Experiência / Disponibilidade</label>
+                            <textarea id="tecObs" rows="2" class="input-control" placeholder="Informe horários disponíveis, ferramentas que domina ou certificações..."></textarea>
+                        </div>
+                        <div class="action-stack">
+                            <button type="submit" class="btn-block btn-amber">💾 Salvar Técnico / Analista Parceiro</button>
+                            <button type="button" class="btn-block btn-green" onclick="enviarCadastroTecnicoWpp()">💬 Enviar Proposta de Parceria via WhatsApp</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h3 class="panel-title">🛠️ Técnicos &amp; Analistas Parceiros Cadastrados</h3>
+                        <p class="panel-subtitle">Lista exclusiva de parceiros técnicos salvos neste aparelho.</p>
+                    </div>
+                    <div id="listaTecnicos" class="form-stack"></div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="app-footer">
@@ -2089,7 +2376,7 @@
 
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js?v=20261211r11').then((reg) => {
+            navigator.serviceWorker.register('./sw.js?v=20261223r1').then((reg) => {
                 reg.update();
             }).catch(() => {});
         });
@@ -2199,18 +2486,11 @@
 
         const assunto = encodeURIComponent(`Solicitação de Acesso Remoto AnyDesk (${codigo}) - FABIODMG $UPORT&`);
         const corpo = encodeURIComponent(
-            `Olá Fábio,
-
-` +
-            `Solicito conexão de suporte remoto com os dados abaixo:
-` +
-            `- Dispositivo: ${dispositivoSelecionado}
-` +
-            `- Endereço AnyDesk: ${codigo}
-` +
-            `- Autorização e Ciência: Autorizo o acesso remoto temporário neste dispositivo e declaro ciência da taxa antecipada de R$ 50,00 (com devolução imediata caso a demanda não seja concluída com sucesso).
-
-` +
+            `Olá Fábio,\n\n` +
+            `Solicito conexão de suporte remoto com os dados abaixo:\n` +
+            `- Dispositivo: ${dispositivoSelecionado}\n` +
+            `- Endereço AnyDesk: ${codigo}\n` +
+            `- Autorização e Ciência: Autorizo o acesso remoto temporário neste dispositivo e declaro ciência da taxa antecipada de R$ 50,00 (com devolução imediata caso a demanda não seja concluída com sucesso).\n\n` +
             `Atenciosamente,`
         );
 
@@ -2267,6 +2547,8 @@
         aplicarTemaSalvo();
         atualizarBotaoLinkCartao('Cartão de Crédito');
         detectarDispositivoInicial();
+        renderizarClientes();
+        renderizarTecnicos();
         const hoje = new Date().toISOString().split('T')[0];
         const campoData = document.getElementById('agendaData');
         if (campoData) {
@@ -2279,7 +2561,8 @@
             '#remoto': 3,
             '#pagamento': 4,
             '#contato': 5,
-            '#mais': 5
+            '#mais': 5,
+            '#cadastros': 6
         };
         if (window.location.hash && hashMap[window.location.hash] !== undefined) {
             irParaAbaIndex(hashMap[window.location.hash]);
@@ -2435,7 +2718,6 @@
         window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
     }
 
-
     let formaPagamentoSelecionada = 'PIX Instantâneo';
 
     function selecionarFormaPagamento(forma, btn) {
@@ -2456,7 +2738,6 @@
             if (panelOutro) panelOutro.style.display = 'flex';
             if (outroTitulo) outroTitulo.textContent = `${forma} — Valor: R$ 50,00`;
             const cardBox = document.getElementById('payCardLinkContainer');
-            const btnLinkCartao = document.getElementById('btnAbrirLinkCartao');
             if (outroDesc) {
                 if (forma === 'Transferência') {
                     if (cardBox) cardBox.style.display = 'none';
@@ -2548,7 +2829,6 @@
         const fileName = "FABIODMG_SUPORTE_TI.vcf";
         const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
 
-        // Suporte aprimorado para iPhone (iOS Safari) e Android via compartilhamento nativo de arquivo
         try {
             const vcfFile = new File([blob], fileName, { type: "text/vcard" });
             if (navigator.canShare && navigator.canShare({ files: [vcfFile] })) {
@@ -2647,8 +2927,6 @@
         });
     }
 
-    
-    // Cole aqui entre aspas o seu link fixo de checkout (ex: Mercado Pago, InfinitePay, PagBank) se quiser deixá-lo fixo no código:
     const LINK_CARTAO_PROPRIO_PADRAO = "";
 
     function obterLinkCartaoAtivo() {
@@ -2723,6 +3001,199 @@
         }).catch(() => {
             prompt('Copie o link abaixo:', linkUrl);
         });
+    }
+
+    /* ======================================================
+       ABA 7: CADASTROS SEPARADOS (CLIENTES vs. TÉCNICOS)
+    ====================================================== */
+    const STORAGE_CLIENTES_KEY = 'fabiodmg_clientes_v1';
+    const STORAGE_TECNICOS_KEY = 'fabiodmg_tecnicos_v1';
+
+    function selecionarSubAbaCadastro(tipo) {
+        const btnCli = document.getElementById('subtabClientesBtn');
+        const btnTec = document.getElementById('subtabTecnicosBtn');
+        const secCli = document.getElementById('cadSecClientes');
+        const secTec = document.getElementById('cadSecTecnicos');
+
+        if (tipo === 'tecnicos') {
+            if (btnCli) btnCli.classList.remove('active');
+            if (btnTec) btnTec.classList.add('active');
+            if (secCli) secCli.classList.remove('active');
+            if (secTec) secTec.classList.add('active');
+        } else {
+            if (btnTec) btnTec.classList.remove('active');
+            if (btnCli) btnCli.classList.add('active');
+            if (secTec) secTec.classList.remove('active');
+            if (secCli) secCli.classList.add('active');
+        }
+    }
+
+    function lerStorageLista(chave) {
+        try {
+            return JSON.parse(localStorage.getItem(chave)) || [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function salvarStorageLista(chave, lista) {
+        localStorage.setItem(chave, JSON.stringify(lista));
+    }
+
+    function salvarCliente(e) {
+        e.preventDefault();
+        const nome = document.getElementById('cliNome').value.trim();
+        const tel = document.getElementById('cliTel').value.trim();
+        const email = document.getElementById('cliEmail').value.trim();
+        const bairro = document.getElementById('cliBairro').value.trim();
+        const anydesk = document.getElementById('cliAnydesk').value.trim();
+        const equip = document.getElementById('cliEquip').value.trim();
+
+        const lista = lerStorageLista(STORAGE_CLIENTES_KEY);
+        lista.unshift({ nome, tel, email, bairro, anydesk, equip });
+        salvarStorageLista(STORAGE_CLIENTES_KEY, lista);
+
+        e.target.reset();
+        renderizarClientes();
+        alert('Cliente / Usuário salvo com sucesso!');
+    }
+
+    function renderizarClientes() {
+        const container = document.getElementById('listaClientes');
+        if (!container) return;
+        const lista = lerStorageLista(STORAGE_CLIENTES_KEY);
+
+        if (lista.length === 0) {
+            container.innerHTML = '<p class="panel-subtitle">Nenhum cliente ou usuário cadastrado ainda.</p>';
+            return;
+        }
+
+        container.innerHTML = lista.map((item, idx) => `
+            <div class="cad-item">
+                <div class="cad-item-info">
+                    <span class="cad-badge-client">Cliente / Usuário</span>
+                    <div class="cad-item-name">${item.nome}</div>
+                    <div class="cad-item-meta">
+                        📞 ${item.tel}${item.email ? ' • ✉️ ' + item.email : ''}<br>
+                        ${item.bairro ? '📍 ' + item.bairro + ' ' : ''}${item.anydesk ? '• 🖥️ AnyDesk: ' + item.anydesk : ''}${item.equip ? '<br>💻 ' + item.equip : ''}
+                    </div>
+                </div>
+                <div class="cad-item-actions">
+                    <button type="button" class="btn-cad-del" onclick="removerCliente(${idx})">Remover</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function removerCliente(idx) {
+        const lista = lerStorageLista(STORAGE_CLIENTES_KEY);
+        lista.splice(idx, 1);
+        salvarStorageLista(STORAGE_CLIENTES_KEY, lista);
+        renderizarClientes();
+    }
+
+    function enviarCadastroClienteWpp() {
+        const nome = document.getElementById('cliNome').value.trim();
+        const tel = document.getElementById('cliTel').value.trim();
+        if (!nome || !tel) {
+            alert('Preencha pelo menos Nome e WhatsApp do cliente/usuário.');
+            return;
+        }
+        const email = document.getElementById('cliEmail').value.trim() || 'Não informado';
+        const bairro = document.getElementById('cliBairro').value.trim() || 'Não informado';
+        const anydesk = document.getElementById('cliAnydesk').value.trim() || 'Não informado';
+        const equip = document.getElementById('cliEquip').value.trim() || 'Não informado';
+
+        const msg = encodeURIComponent(
+            `*CADASTRO DE CLIENTE / USUÁRIO - FABIODMG $UPORT&*\n` +
+            `*Nome:* ${nome}\n` +
+            `*WhatsApp:* ${tel}\n` +
+            `*E-mail:* ${email}\n` +
+            `*Localidade:* ${bairro}\n` +
+            `*ID AnyDesk:* ${anydesk}\n` +
+            `*Equipamento:* ${equip}`
+        );
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
+    }
+
+    function salvarTecnico(e) {
+        e.preventDefault();
+        const nome = document.getElementById('tecNome').value.trim();
+        const tel = document.getElementById('tecTel').value.trim();
+        const email = document.getElementById('tecEmail').value.trim();
+        const regiao = document.getElementById('tecRegiao').value.trim();
+        const especialidade = document.getElementById('tecEspecialidade').value;
+        const modalidade = document.getElementById('tecModalidade').value;
+        const obs = document.getElementById('tecObs').value.trim();
+
+        const lista = lerStorageLista(STORAGE_TECNICOS_KEY);
+        lista.unshift({ nome, tel, email, regiao, especialidade, modalidade, obs });
+        salvarStorageLista(STORAGE_TECNICOS_KEY, lista);
+
+        e.target.reset();
+        renderizarTecnicos();
+        alert('Técnico / Analista parceiro salvo com sucesso!');
+    }
+
+    function renderizarTecnicos() {
+        const container = document.getElementById('listaTecnicos');
+        if (!container) return;
+        const lista = lerStorageLista(STORAGE_TECNICOS_KEY);
+
+        if (lista.length === 0) {
+            container.innerHTML = '<p class="panel-subtitle">Nenhum técnico ou analista parceiro cadastrado ainda.</p>';
+            return;
+        }
+
+        container.innerHTML = lista.map((item, idx) => `
+            <div class="cad-item">
+                <div class="cad-item-info">
+                    <span class="cad-badge-tech">Técnico / Analista Parceiro</span>
+                    <div class="cad-item-name">${item.nome}</div>
+                    <div class="cad-item-meta">
+                        📞 ${item.tel}${item.email ? ' • ✉️ ' + item.email : ''}<br>
+                        🛠️ ${item.especialidade} (${item.modalidade})<br>
+                        ${item.regiao ? '📍 ' + item.regiao : ''}${item.obs ? '<br>📝 ' + item.obs : ''}
+                    </div>
+                </div>
+                <div class="cad-item-actions">
+                    <button type="button" class="btn-cad-del" onclick="removerTecnico(${idx})">Remover</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function removerTecnico(idx) {
+        const lista = lerStorageLista(STORAGE_TECNICOS_KEY);
+        lista.splice(idx, 1);
+        salvarStorageLista(STORAGE_TECNICOS_KEY, lista);
+        renderizarTecnicos();
+    }
+
+    function enviarCadastroTecnicoWpp() {
+        const nome = document.getElementById('tecNome').value.trim();
+        const tel = document.getElementById('tecTel').value.trim();
+        if (!nome || !tel) {
+            alert('Preencha pelo menos Nome e WhatsApp do técnico/analista.');
+            return;
+        }
+        const email = document.getElementById('tecEmail').value.trim() || 'Não informado';
+        const regiao = document.getElementById('tecRegiao').value.trim() || 'Não informado';
+        const especialidade = document.getElementById('tecEspecialidade').value;
+        const modalidade = document.getElementById('tecModalidade').value;
+        const obs = document.getElementById('tecObs').value.trim() || 'Não informado';
+
+        const msg = encodeURIComponent(
+            `*CADASTRO DE PARCERIA (TÉCNICO / ANALISTA) - FABIODMG $UPORT&*\n` +
+            `*Profissional:* ${nome}\n` +
+            `*WhatsApp:* ${tel}\n` +
+            `*E-mail:* ${email}\n` +
+            `*Especialidade:* ${especialidade}\n` +
+            `*Modalidade:* ${modalidade}\n` +
+            `*Região:* ${regiao}\n` +
+            `*Observações:* ${obs}`
+        );
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
     }
 </script>
 
