@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08182E" />
+  <meta name="description" content="FABIODMG $UPORT& — Atendimento, Suporte Remoto (AnyDesk) e Manutenção em TI" />
+  <link rel="manifest" href="manifest.json" />
+  <title>FABIODMG $UPORT&amp; — Atendimento &amp; Manutenção em TI</title>
+  <style>
+    :root {
+      --bg-body: #08182E;
+      --bg-surface: #0b2342;
+      --bg-card: rgba(8, 24, 46, 0.80);
+      --bg-glass: rgba(11, 35, 66, 0.72);
+      --border: rgba(56, 189, 248, 0.28);
+      --border-strong: rgba(56, 189, 248, 0.55);
+      --text: #eef6ff;
+      --muted: #9bc0e2;
+      --accent: #18a0fb;
+      --accent-2: #38bdf8;
+      --red: #c6362c;
+      --green: #1b8f48;
+      --amber: #c77b16;
+      --blue: #1256b8;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg-body);
+    }
+
+    /* Camada fixa compatível com iOS/Android sem travar a rolagem */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--bg-body);
+      background-image:
+        linear-gradient(180deg, rgba(8, 24, 46, 0.55) 0%, rgba(8, 24, 46, 0.82) 100%),
+        url("wallpaper-circuit.jpg?v=2");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      background: linear-gradient(160deg, #1256b8, #08182E);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .brand-badge .ti { font-size: 16px; color: var(--accent-2); }
+    .brand-badge .sub { font-size: 7px; color: #e2f1ff; letter-spacing: 0.4px; }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .btn-ghost {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(8, 24, 46, 0.78);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tabs-wrap {
+      position: relative;
+      margin: 14px 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(56, 189, 248, 0.4) transparent;
+    }
+
+    .tabs::-webkit-scrollbar { height: 5px; }
+    .tabs::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.4);
+      border-radius: 999px;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      min-width: 112px;
+      scroll-snap-align: start;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-glass);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: 0.15s ease;
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      background: linear-gradient(180deg, rgba(24, 160, 251, 0.36), rgba(8, 24, 46, 0.94));
+      border-color: var(--accent-2);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 2px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .card h2 { font-size: 16px; margin-bottom: 6px; }
+    .card h3 { font-size: 14px; margin: 14px 0 6px; color: #dbeafe; }
+    .card p { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+    .qr-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0 14px;
+    }
+
+    .qr-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #bae6fd;
+      background: rgba(18, 86, 184, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .qr-frame {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(8, 24, 46, 0.9);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .qr-fallback {
+      display: none;
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-red { background: var(--red); }
+    .btn-green { background: var(--green); }
+    .btn-amber { background: var(--amber); }
+    .btn-blue { background: var(--blue); }
+    .btn-dark { background: rgba(8, 24, 46, 0.88); border-color: var(--border); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(5, 18, 36, 0.85);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    .preview-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--border-strong);
+      background: rgba(5, 18, 36, 0.72);
+      font-size: 12.5px;
+      color: #dbeafe;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+
+    .highlight-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(18, 86, 184, 0.22);
+      font-size: 13px;
+      color: #e0f2fe;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(6, 20, 39, 0.78);
+      margin-top: 8px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .list-item.done {
+      opacity: 0.65;
+      border-color: rgba(110, 231, 183, 0.3);
+    }
+
+    .list-item-body {
+      flex: 1 1 200px;
+      line-height: 1.4;
+    }
+
+    .list-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 6px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+    }
+
+    .badge-ok {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 18px;
+      padding: 10px;
+      background: transparent;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0b2e59;
+      color: #fff;
+      border: 1px solid var(--accent-2);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 999;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <span class="ti">TI</span>
+          <span class="sub">FABIODMG</span>
+        </div>
+        <div>
+          <h1>FABIODMG $UPORT&amp;</h1>
+          <p>Atendimento &amp; Manutenção em TI</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="status-pill"><span class="status-dot"></span>Online</span>
+        <button class="btn-ghost" type="button" data-action="share-qr">Compartilhar ↗</button>
+      </div>
+    </header>
+
+    <div class="tabs-wrap">
+      <nav class="tabs" role="tablist" aria-label="Seções do aplicativo">
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-inicio" data-tab="inicio" type="button">1. Início</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-chamado" data-tab="chamado" type="button">2. Chamado</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-agenda" data-tab="agenda" type="button">3. Agenda</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-remoto" data-tab="remoto" type="button">4. Remoto</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-pagamento" data-tab="pagamento" type="button">5. Pagamento</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-contato" data-tab="contato" type="button">6. Contato</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-cadastros" data-tab="cadastros" type="button">7. Cadastros</button>
+      </nav>
+    </div>
+
+    <!-- 1. INÍCIO -->
+    <section id="tab-inicio" role="tabpanel" class="panel active">
+      <div class="card">
+        <div class="qr-hero">
+          <span class="qr-tag">QR Code Oficial — Clientes, Técnicos e Analistas Parceiros</span>
+          <div class="qr-frame">
+            <img id="qr-img" src="logo.png_3.jpeg.jpeg?v=2" alt="QR Code Oficial FABIODMG TI Aplicativo" />
+            <div id="qr-fallback" class="qr-fallback">
+              Imagem do QR Code indisponível no momento.<br />
+              Use o botão abaixo para copiar o link direto do aplicativo.
+            </div>
+          </div>
+        </div>
+
+        <div class="share-grid">
+          <button class="action-btn btn-blue" type="button" data-action="share-qr">
+            Compartilhar QR Code
+          </button>
+          <a class="action-btn btn-dark" href="logo.png_3.jpeg.jpeg?v=2" download="FABIODMG-QRCode.jpeg">
+            Baixar Imagem do QR
+          </a>
+        </div>
+
+        <div class="action-stack">
+          <button class="action-btn btn-red" type="button" data-open-tab="remoto">
+            Iniciar Sessão Remota (AnyDesk)
+          </button>
+          <a class="action-btn btn-green" href="https://wa.me/5521995042184" target="_blank" rel="noopener noreferrer">
+            Suporte via WhatsApp: (21) 99504-2184
+          </a>
+          <button class="action-btn btn-amber" type="button" data-open-tab="agenda">
+            Agendar Atendimento Técnico
+          </button>
+          <button class="action-btn btn-dark" type="button" data-action="copy-invite">
+            Copiar Link + Convite p/ Parceiros
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CHAMADO -->
+    <section id="tab-chamado" role="tabpanel" class="panel">
+      <div class="card">
+        <h2>Abrir Chamado Técnico</h2>
+        <p>Preencha os detalhes para agilizar a triagem técnica e enviar o resumo pronto pelo WhatsApp.</p>
+        <form id="form-chamado">
+          <div class="grid-2">
+            <div>
+              <label for="ch-nome">Nome / Empresa</label>
+              <input id="ch-nome" required placeholder="Ex.: Fábio / Escritório" />
+            </div>
+            <div>
+              <label for="ch-urgencia">Urgência</label>
+              <select id="ch-urgencia">
+                <option value="Normal">Normal</option>
+                <option value="Alta">Alta</option>
+                <option value="Crítica (Parado)">Crítica (Parado)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="ch-tipo">Tipo de Serviço</label>
+              <select id="ch-tipo">
+                <option value="Suporte Remoto / Diagnóstico">Suporte Remoto / Diagnóstico</option>
+                <option value="Formatação / Imagem Personalizada">Formatação / Imagem Personalizada</option>
+                <option value="Limpeza Preventiva / Hardware">Limpeza Preventiva / Hardware</option>
+                <option value="Rede / Wi-Fi / Impressora">Rede / Wi-Fi / Impressora</option>
+                <option value="Backup / Recuperação de Dados">Backup / Recuperação de Dados</option>
+              </select>
+            </div>
+            <div>
+              <label for="ch-so">Sistema Operativo / Modelo</label>
+              <input id="ch-so" placeholder="Ex.: Windows 11 / Notebook Dell Inspiron" />
+            </div>
+          </div>
+
+          <label for="ch-anydesk">ID do AnyDesk (opcional)</label>
+          <div class="input-group">
+            <input id="ch-anydesk" placeholder="Ex.: 123 456 789" />
+            <button class="btn-ghost" type="button" id="btn-paste-anydesk">Colar</button>
+            <button class="btn-ghost" type="button" id="btn-copy-anydesk">Copiar</button>
+          </div>
+
+          <label for="ch-desc">Descrição do problema</label>
+          <textarea id="ch-desc" required placeholder="Ex.: Lentidão no Windows, impressora offline, falha de rede..."></textarea>
+
+          <div id="chamado-preview" class="preview-box" aria-live="polite"></div>
+
+          <div class="action-row">
+            <button class="action-btn btn-green" type="submit">Salvar &amp; Enviar no WhatsApp</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h3>Histórico Recente de Chamados</h3>
+          <button class="btn-ghost btn-sm" type="button" data-action="clear-chamados">Limpar histórico</button>
+        </div>
+        <div id="lista-chamados"></div>
+      </div>
+    </section>
+
+    <!-- 3. AGENDA -->
+    <section id="tab-agenda" role="tabpanel" class="panel">
+      <div class="card">
+        <h2>Agendar Atendimento Técnico</h2>
+        <form id="form-agenda">
+          <div class="grid-2">
+            <div>
+              <label for="ag-cliente">Cliente / Referência</label>
+              <input id="ag-cliente" required placeholder="Ex.: João Silva" />
+            </div>
+            <div>
+              <label for="ag-tipo">Modalidade</label>
+              <select id="ag-tipo">
+                <option value="Remoto (AnyDesk)">Remoto (AnyDesk)</option>
+                <option value="Presencial (São Gonçalo / Niterói / RJ)">Presencial (São Gonçalo / Niterói / RJ)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="ag-data">Data</label>
+              <input id="ag-data" type="date" required />
+            </div>
+            <div>
+              <label for="ag-hora">Horário</label>
+              <input id="ag-hora" type="time" required />
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="action-btn btn-amber" type="submit">Salvar Agendamento</button>
+          </div>
+        </form>
+
+        <div id="proximo-atendimento" class="highlight-banner" style="display:none;"></div>
+
+        <div class="action-row">
+          <button class="btn-ghost btn-sm" type="button" data-action="export-agenda-json">Exportar JSON</button>
+          <button class="btn-ghost btn-sm" type="button" data-action="export-agenda-csv">Exportar CSV</button>
+        </div>
+
+        <div id="lista-agenda"></div>
+      </div>
+    </section>
+
+    <!-- 4. REMOTO -->
+    <section id="tab-remoto" role="tabpanel" class="panel">
+      <div class="card">
+        <h2>Acesso Remoto — AnyDesk</h2>
+        <p>Solicite o código AnyDesk do cliente durante o atendimento para suporte remoto rápido e seguro.</p>
+        <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+          <a class="action-btn btn-red" href="https://anydesk.com/pt/downloads" target="_blank" rel="noopener noreferrer">
+            Baixar / Abrir AnyDesk
+          </a>
+          <a class="action-btn btn-green" href="https://wa.me/5521995042184?text=Ol%C3%A1%2C%20preciso%20iniciar%20uma%20sess%C3%A3o%20remota%20pelo%20AnyDesk." target="_blank" rel="noopener noreferrer">
+            Enviar Código AnyDesk no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PAGAMENTO -->
+    <section id="tab-pagamento" role="tabpanel" class="panel">
+      <div class="card">
+        <h2>Pagamento &amp; Condições (PIX)</h2>
+        <p>
+          Taxa de deslocamento/avaliação antecipada via PIX: <strong>R$ 50,00</strong>
+          (valor integralmente abatido no orçamento aprovado). Envie o comprovativo pelo WhatsApp para confirmar o atendimento.
+        </p>
+
+        <div class="action-stack" style="margin-top:12px;">
+          <button class="action-btn btn-dark" type="button" data-action="copy-pix">
+            Copiar Chave PIX (21995042184)
+          </button>
+          <a class="action-btn btn-green" href="https://wa.me/5521995042184?text=Ol%C3%A1%2C%20segue%20o%20comprovativo%20do%20PIX%20para%20confirma%C3%A7%C3%A3o%20do%20atendimento." target="_blank" rel="noopener noreferrer">
+            Enviar Comprovativo no WhatsApp
+          </a>
+        </div>
+
+        <label for="pix-copia-cola" style="margin-top:14px;">Código PIX Copia e Cola (configurável localmente)</label>
+        <textarea id="pix-copia-cola" placeholder="Cole aqui o código PIX Copia e Cola gerado pelo seu banco..."></textarea>
+        <div class="action-row">
+          <button class="btn-ghost btn-sm" type="button" data-action="save-pix-code">Salvar código</button>
+          <button class="btn-ghost btn-sm" type="button" data-action="copy-pix-code">Copiar código PIX</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTATO -->
+    <section id="tab-contato" role="tabpanel" class="panel">
+      <div class="card">
+        <h2>Contato Direto</h2>
+        <p><strong>WhatsApp:</strong> (21) 99504-2184</p>
+        <p style="margin-top:6px;"><strong>Base:</strong> Arsenal, São Gonçalo — RJ (atendimento regional e viagens)</p>
+        <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+          <a class="action-btn btn-green" href="https://wa.me/5521995042184" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+          <button class="action-btn btn-dark" type="button" data-action="download-vcard">Baixar Contato (vCard .vcf)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CADASTROS -->
+    <section id="tab-cadastros" role="tabpanel" class="panel">
+      <div class="card">
+        <h2>Cadastro de Cliente / Equipamento</h2>
+        <form id="form-cadastro">
+          <div class="grid-2">
+            <div>
+              <label for="cad-cliente">Cliente</label>
+              <input id="cad-cliente" required placeholder="Nome completo" />
+            </div>
+            <div>
+              <label for="cad-equip">Equipamento / AnyDesk ID</label>
+              <input id="cad-equip" required placeholder="Ex.: Notebook Dell / ID 123 456 789" />
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="action-btn btn-dark" type="submit">Salvar Cadastro Local</button>
+          </div>
+        </form>
+
+        <label for="cad-filtro" style="margin-top:14px;">Filtrar por cliente ou equipamento</label>
+        <input id="cad-filtro" type="search" placeholder="Digite para filtrar..." />
+
+        <div class="action-row">
+          <button class="btn-ghost btn-sm" type="button" data-action="export-cad-json">Exportar JSON</button>
+          <button class="btn-ghost btn-sm" type="button" data-action="export-cad-csv">Exportar CSV</button>
+          <label class="btn-ghost btn-sm" style="margin:0; cursor:pointer; display:inline-flex; align-items:center;">
+            Importar JSON
+            <input id="import-cad-json" type="file" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+
+        <div id="lista-cadastros"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      FABIODMG $UPORT&amp; © 2026 — Suporte Técnico Especializado
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const AGENDA_KEY = 'fabiodmg_agenda_v2';
+    const CAD_KEY = 'fabiodmg_cadastros_v2';
+    const CHAMADOS_KEY = 'fabiodmg_chamados_v1';
+    const PIX_CODE_KEY = 'fabiodmg_pix_copia_cola_v1';
+
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+
+    function openTab(tabName) {
+      tabButtons.forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach(panel => panel.classList.toggle('active', panel.id === 'tab-' + tabName));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabButtons.forEach(btn => btn.addEventListener('click', () => openTab(btn.dataset.tab)));
+    document.querySelectorAll('[data-open-tab]').forEach(btn => {
+      btn.addEventListener('click', () => openTab(btn.dataset.openTab));
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    async function copyText(text, msg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(msg || 'Copiado!');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(msg || 'Copiado!');
+      }
+    }
+
+    function loadList(key) {
+      try {
+        const data = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(data) ? data : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveList(key, list) {
+      localStorage.setItem(key, JSON.stringify(list));
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function toCSV(rows, headers) {
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      return [headers.join(','), ...rows.map(r => headers.map(h => esc(r[h])).join(','))].join('
+');
+    }
+
+    // Fallback visual da imagem do QR Code
+    const qrImg = document.getElementById('qr-img');
+    const qrFallback = document.getElementById('qr-fallback');
+    qrImg.addEventListener('error', () => {
+      qrImg.style.display = 'none';
+      qrFallback.style.display = 'block';
+    });
+
+    function copyInviteMessage() {
+      const url = window.location.href.split('?')[0];
+      const msg = `FABIODMG $UPORT& — Suporte & Manutenção em TI
+Acesse o app / QR Code: ${url}
+WhatsApp: (21) 99504-2184`;
+      copyText(msg, 'Convite e link copiados!');
+    }
+
+    async function shareQrCard() {
+      const url = window.location.href.split('?')[0];
+      const title = 'FABIODMG $UPORT& — QR Code Oficial';
+      const text = 'Acesse o aplicativo de atendimento e suporte técnico FABIODMG $UPORT&.';
+      try {
+        if (navigator.canShare && navigator.share) {
+          const response = await fetch('logo.png_3.jpeg.jpeg?v=2');
+          if (response.ok) {
+            const blob = await response.blob();
+            const file = new File([blob], 'FABIODMG-QRCode.jpeg', { type: blob.type || 'image/jpeg' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ title, text, url, files: [file] });
+              return;
+            }
+          }
+          await navigator.share({ title, text, url });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+      copyInviteMessage();
+    }
+
+    function downloadVCard() {
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Gonçalves;Fábio;;;',
+        'FN:FABIODMG $UPORT&',
+        'ORG:FABIODMG $UPORT&',
+        'TEL;TYPE=CELL,VOICE:+5521995042184',
+        'END:VCARD'
+      ].join('
+');
+      downloadFile(vcf, 'FABIODMG-SUPORT.vcf', 'text/vcard');
+    }
+
+    // ---------- CHAMADOS ----------
+    function buildChamadoText() {
+      const nome = document.getElementById('ch-nome').value.trim() || '(não informado)';
+      const urg = document.getElementById('ch-urgencia').value;
+      const tipo = document.getElementById('ch-tipo').value;
+      const so = document.getElementById('ch-so').value.trim() || '(não informado)';
+      const anydesk = document.getElementById('ch-anydesk').value.trim() || '(não informado)';
+      const desc = document.getElementById('ch-desc').value.trim() || '(sem descrição)';
+      return `*Chamado FABIODMG $UPORT&*
+Cliente: ${nome}
+Urgência: ${urg}
+Serviço: ${tipo}
+Sistema/Modelo: ${so}
+AnyDesk ID: ${anydesk}
+Problema: ${desc}`;
+    }
+
+    function updateChamadoPreview() {
+      document.getElementById('chamado-preview').textContent = buildChamadoText();
+    }
+
+    ['ch-nome', 'ch-urgencia', 'ch-tipo', 'ch-so', 'ch-anydesk', 'ch-desc'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateChamadoPreview);
+      document.getElementById(id).addEventListener('change', updateChamadoPreview);
+    });
+    updateChamadoPreview();
+
+    document.getElementById('btn-paste-anydesk').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        document.getElementById('ch-anydesk').value = text.trim();
+        updateChamadoPreview();
+        showToast('ID AnyDesk colado!');
+      } catch {
+        showToast('Cole manualmente no campo.');
+      }
+    });
+
+    document.getElementById('btn-copy-anydesk').addEventListener('click', () => {
+      const val = document.getElementById('ch-anydesk').value.trim();
+      if (!val) return showToast('Nenhum ID para copiar.');
+      copyText(val, 'ID AnyDesk copiado!');
+    });
+
+    function renderChamados() {
+      const target = document.getElementById('lista-chamados');
+      const items = loadList(CHAMADOS_KEY);
+      target.textContent = '';
+      if (!items.length) {
+        const p = document.createElement('p');
+        p.style.marginTop = '8px';
+        p.textContent = 'Nenhum chamado salvo neste aparelho ainda.';
+        target.appendChild(p);
+        return;
+      }
+      items.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'list-item';
+
+        const body = document.createElement('div');
+        body.className = 'list-item-body';
+        const strong = document.createElement('strong');
+        strong.textContent = `${item.nome} — ${item.tipo}`;
+        const meta = document.createElement('div');
+        meta.style.color = '#9bc0e2';
+        meta.textContent = `${item.criadoEm} | Urgência: ${item.urgencia} | AnyDesk: ${item.anydesk || '-'}`;
+        body.append(strong, meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'list-item-actions';
+
+        const btnSend = document.createElement('button');
+        btnSend.type = 'button';
+        btnSend.className = 'action-btn btn-green btn-sm';
+        btnSend.textContent = 'Reenviar';
+        btnSend.addEventListener('click', () => {
+          window.open(`https://wa.me/5521995042184?text=${encodeURIComponent(item.texto)}`, '_blank', 'noopener,noreferrer');
+        });
+
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.className = 'btn-ghost btn-sm';
+        btnDel.textContent = 'Excluir';
+        btnDel.addEventListener('click', () => {
+          const list = loadList(CHAMADOS_KEY);
+          list.splice(idx, 1);
+          saveList(CHAMADOS_KEY, list);
+          renderChamados();
+        });
+
+        actions.append(btnSend, btnDel);
+        row.append(body, actions);
+        target.appendChild(row);
+      });
+    }
+
+    document.getElementById('form-chamado').addEventListener('submit', e => {
+      e.preventDefault();
+      const texto = buildChamadoText();
+      const list = loadList(CHAMADOS_KEY);
+      list.unshift({
+        nome: document.getElementById('ch-nome').value.trim(),
+        urgencia: document.getElementById('ch-urgencia').value,
+        tipo: document.getElementById('ch-tipo').value,
+        anydesk: document.getElementById('ch-anydesk').value.trim(),
+        criadoEm: new Date().toLocaleString('pt-BR'),
+        texto
+      });
+      saveList(CHAMADOS_KEY, list.slice(0, 20));
+      renderChamados();
+      window.open(`https://wa.me/5521995042184?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    // ---------- AGENDA ----------
+    function renderAgenda() {
+      const target = document.getElementById('lista-agenda');
+      const nextBanner = document.getElementById('proximo-atendimento');
+      const items = loadList(AGENDA_KEY);
+      target.textContent = '';
+
+      const now = Date.now();
+      const pendentesFuturos = items
+        .filter(i => !i.concluido && new Date(`${i.data}T${i.hora}`).getTime() >= now)
+        .sort((a, b) => new Date(`${a.data}T${a.hora}`) - new Date(`${b.data}T${b.hora}`));
+
+      if (pendentesFuturos.length) {
+        nextBanner.style.display = 'block';
+        const prox = pendentesFuturos[0];
+        nextBanner.textContent = `Próximo atendimento: ${prox.cliente} em ${prox.data} às ${prox.hora} (${prox.tipo})`;
+      } else {
+        nextBanner.style.display = 'none';
+      }
+
+      if (!items.length) {
+        const p = document.createElement('p');
+        p.style.marginTop = '8px';
+        p.textContent = 'Nenhum agendamento registado.';
+        target.appendChild(p);
+        return;
+      }
+
+      items.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'list-item' + (item.concluido ? ' done' : '');
+
+        const body = document.createElement('div');
+        body.className = 'list-item-body';
+        const strong = document.createElement('strong');
+        strong.textContent = `${item.data} às ${item.hora} — ${item.cliente}`;
+        const badge = document.createElement('span');
+        badge.className = 'badge' + (item.concluido ? ' badge-ok' : '');
+        badge.textContent = item.concluido ? 'Concluído' : 'Pendente';
+        const meta = document.createElement('div');
+        meta.style.color = '#9bc0e2';
+        meta.textContent = item.tipo;
+        body.append(strong, badge, meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'list-item-actions';
+
+        const btnToggle = document.createElement('button');
+        btnToggle.type = 'button';
+        btnToggle.className = 'btn-ghost btn-sm';
+        btnToggle.textContent = item.concluido ? 'Reabrir' : 'Concluir';
+        btnToggle.addEventListener('click', () => {
+          const list = loadList(AGENDA_KEY);
+          list[idx].concluido = !list[idx].concluido;
+          saveList(AGENDA_KEY, list);
+          renderAgenda();
+        });
+
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.className = 'btn-ghost btn-sm';
+        btnDel.textContent = 'Excluir';
+        btnDel.addEventListener('click', () => {
+          const list = loadList(AGENDA_KEY);
+          list.splice(idx, 1);
+          saveList(AGENDA_KEY, list);
+          renderAgenda();
+        });
+
+        actions.append(btnToggle, btnDel);
+        row.append(body, actions);
+        target.appendChild(row);
+      });
+    }
+
+    document.getElementById('form-agenda').addEventListener('submit', e => {
+      e.preventDefault();
+      const data = document.getElementById('ag-data').value;
+      const hora = document.getElementById('ag-hora').value;
+      const dt = new Date(`${data}T${hora}`).getTime();
+      if (Number.isNaN(dt) || dt < Date.now() - 60000) {
+        return showToast('Escolha uma data e hora futuras.');
+      }
+      const list = loadList(AGENDA_KEY);
+      list.unshift({
+        cliente: document.getElementById('ag-cliente').value.trim(),
+        data,
+        hora,
+        tipo: document.getElementById('ag-tipo').value,
+        concluido: false
+      });
+      saveList(AGENDA_KEY, list);
+      e.target.reset();
+      renderAgenda();
+      showToast('Agendamento salvo!');
+    });
+
+    // ---------- CADASTROS ----------
+    function renderCadastros() {
+      const target = document.getElementById('lista-cadastros');
+      const filtro = (document.getElementById('cad-filtro').value || '').toLowerCase().trim();
+      const items = loadList(CAD_KEY);
+      target.textContent = '';
+
+      const filtered = items
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => !filtro || `${item.cliente} ${item.equip}`.toLowerCase().includes(filtro));
+
+      if (!filtered.length) {
+        const p = document.createElement('p');
+        p.style.marginTop = '8px';
+        p.textContent = filtro ? 'Nenhum registo encontrado para esse filtro.' : 'Nenhum cadastro salvo.';
+        target.appendChild(p);
+        return;
+      }
+
+      filtered.forEach(({ item, idx }) => {
+        const row = document.createElement('div');
+        row.className = 'list-item';
+
+        const body = document.createElement('div');
+        body.className = 'list-item-body';
+        const strong = document.createElement('strong');
+        strong.textContent = item.cliente;
+        const meta = document.createElement('div');
+        meta.style.color = '#9bc0e2';
+        meta.textContent = item.equip;
+        body.append(strong, meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'list-item-actions';
+
+        const btnCopy = document.createElement('button');
+        btnCopy.type = 'button';
+        btnCopy.className = 'btn-ghost btn-sm';
+        btnCopy.textContent = 'Copiar';
+        btnCopy.addEventListener('click', () => copyText(`${item.cliente} — ${item.equip}`, 'Cadastro copiado!'));
+
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.className = 'btn-ghost btn-sm';
+        btnDel.textContent = 'Excluir';
+        btnDel.addEventListener('click', () => {
+          const list = loadList(CAD_KEY);
+          list.splice(idx, 1);
+          saveList(CAD_KEY, list);
+          renderCadastros();
+        });
+
+        actions.append(btnCopy, btnDel);
+        row.append(body, actions);
+        target.appendChild(row);
+      });
+    }
+
+    document.getElementById('form-cadastro').addEventListener('submit', e => {
+      e.preventDefault();
+      const list = loadList(CAD_KEY);
+      list.unshift({
+        cliente: document.getElementById('cad-cliente').value.trim(),
+        equip: document.getElementById('cad-equip').value.trim()
+      });
+      saveList(CAD_KEY, list);
+      e.target.reset();
+      renderCadastros();
+      showToast('Cadastro salvo!');
+    });
+
+    document.getElementById('cad-filtro').addEventListener('input', renderCadastros);
+
+    document.getElementById('import-cad-json').addEventListener('change', async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!Array.isArray(parsed)) throw new Error('Formato inválido');
+        const valid = parsed.filter(i => i && i.cliente && i.equip).map(i => ({
+          cliente: String(i.cliente),
+          equip: String(i.equip)
+        }));
+        saveList(CAD_KEY, valid);
+        renderCadastros();
+        showToast(`${valid.length} cadastro(s) importado(s)!`);
+      } catch {
+        showToast('Erro ao importar JSON.');
+      }
+      e.target.value = '';
+    });
+
+    // ---------- PIX COPIA E COLA ----------
+    const pixInput = document.getElementById('pix-copia-cola');
+    pixInput.value = localStorage.getItem(PIX_CODE_KEY) || '';
+
+    // ---------- AÇÕES GERAIS ----------
+    document.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.action;
+        if (act === 'share-qr') shareQrCard();
+        if (act === 'copy-invite') copyInviteMessage();
+        if (act === 'copy-pix') copyText('21995042184', 'Chave PIX copiada!');
+        if (act === 'save-pix-code') {
+          localStorage.setItem(PIX_CODE_KEY, pixInput.value.trim());
+          showToast('Código PIX salvo!');
+        }
+        if (act === 'copy-pix-code') {
+          const code = pixInput.value.trim();
+          if (!code) return showToast('Nenhum código PIX salvo.');
+          copyText(code, 'Código PIX Copia e Cola copiado!');
+        }
+        if (act === 'download-vcard') downloadVCard();
+        if (act === 'clear-chamados') {
+          saveList(CHAMADOS_KEY, []);
+          renderChamados();
+          showToast('Histórico limpo!');
+        }
+        if (act === 'export-agenda-json') {
+          downloadFile(JSON.stringify(loadList(AGENDA_KEY), null, 2), 'fabiodmg-agenda.json', 'application/json');
+        }
+        if (act === 'export-agenda-csv') {
+          downloadFile(toCSV(loadList(AGENDA_KEY), ['cliente', 'data', 'hora', 'tipo', 'concluido']), 'fabiodmg-agenda.csv', 'text/csv;charset=utf-8');
+        }
+        if (act === 'export-cad-json') {
+          downloadFile(JSON.stringify(loadList(CAD_KEY), null, 2), 'fabiodmg-cadastros.json', 'application/json');
+        }
+        if (act === 'export-cad-csv') {
+          downloadFile(toCSV(loadList(CAD_KEY), ['cliente', 'equip']), 'fabiodmg-cadastros.csv', 'text/csv;charset=utf-8');
+        }
+      });
+    });
+
+    // Registro opcional do Service Worker (PWA)
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('service-worker.js').catch(() => {});
+    }
+
+    renderChamados();
+    renderAgenda();
+    renderCadastros();
+  </script>
+</body>
+</html>
